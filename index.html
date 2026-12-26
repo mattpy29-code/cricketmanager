@@ -891,7 +891,7 @@ const BIND=(()=>{const o=[];const set=(i,F)=>o[i]=F,m=p=>[-p[0],p[1],p[2]];set(0
 [3,6].forEach((b,s)=>{const f=s?m:x=>x;set(b,frame(f(J0.S),f(J0.E),FW));set(b+1,frame(f(J0.E),f(J0.W),FW));set(b+2,frame(f(J0.W),f(add(J0.W,J0.dir)),FW))});[9,12].forEach((b,s)=>{const f=s?m:x=>x;set(b,frame(f(J0.H),f(J0.K),FW));set(b+1,frame(f(J0.K),f(J0.A),FW));set(b+2,frame(f(J0.A),below(f(J0.A)),FW))});return o})();
 const LEN=[['S','E'],['E','W'],['H','K'],['K','A']].map(([a,b])=>Math.hypot(...sub(J0[a],J0[b])));
 // two bones of fixed length towards a target, bending towards the hint: limbs never stretch
-function ik(a,t,hint,l1,l2){let d=sub(t,a),L=Math.hypot(...d);const m=(l1+l2)*.995;if(L>m){d=mul(d,m/L);L=m}const n=norm(d),c=clamp(((l1*l1+L*L-l2*l2)/(2*l1*L)+1)/2)*2-1,h=sub(hint,a);let s=sub(h,mul(n,dp(h,n)));if(Math.hypot(...s)<.004)s=[0,0,-.01];s=norm(s);
+function ik(a,t,hint,l1,l2){let d=sub(t,a),L=Math.hypot(...d);const m=(l1+l2)*.995;if(L>m){d=mul(d,m/L);L=m}const n=norm(d),c=clamp(((l1*l1+L*L-l2*l2)/(2*l1*L)+1)/2)*2-1,h=sub(hint,a);let s=sub(h,mul(n,dp(h,n)));if(Math.hypot(...s)<.004){const k=Math.abs(n[2])<.9?[0,0,-1]:[0,-1,0];s=sub(k,mul(n,dp(k,n)))}s=norm(s);
 return[add(a,add(mul(n,c*l1),mul(s,Math.sqrt(Math.max(0,1-c*c))*l1))),add(a,d),s]}
 // writes one person's bones and colours into the bone texture. o.pose is one of the simple poses below
 function boneRow(out,row,x,z,yaw,o){const J=o.pose,m=p=>[-p[0],p[1],p[2]],F=[],pel=[0,J.hip+.02,J.hz||0],cp=m(J.chest),d=sub(cp,pel);
