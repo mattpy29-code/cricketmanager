@@ -92,3 +92,5 @@ them. Saves store the position in that list, so only add to the end.
   separate. Where no figure is given for a format it is worked out from the player's role and style (`rates()`).
 - Fixture dates outside the Big Bash are made for the game, and the leagues use simplified finals.
 - `node tests/formats.js` plays every competition for two seasons and prints scoring averages.
+- Test squads are picked before each series. The pool is every player listed for that nation, plus locals in its own league,
+  with a Test rating of 70 or more for Australia, England, India, New Zealand and South Africa, or 60 or more for the rest.
