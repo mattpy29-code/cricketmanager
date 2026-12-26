@@ -1173,7 +1173,7 @@ dot(318+160*run,200,bc);bat(326+160*run,200);dot(478-160*run,222,bc);
 const bx=t<.5?600-t*2*120:478;dot(t<.3?600-t*300:510,210,fc);
 g.fillStyle='#fff';for(let i=-1;i<2;i++){const out=o=='W'&&hit;g.fillRect(305-(out?hit*25*(i+2):0),208+i*7+(out?i*hit*30:0),out?14:4,4)}
 let x=bx,y=210,h=0;if(t<.5){x=510-t*2*190;const kd=M.kind,b=kd==1?.92:kd==2?.45:kd==4?2:.72,u=t*2;h=u<b?16*(1-u/b)**.8:(kd==2?26:13)*Math.sin((u-b)/(1-b||1)*1.5)}
-if(t>.12&&M.kind&&t<1){g.font="italic 900 24px 'Barlow Condensed','Arial Narrow',sans-serif";g.textAlign='center';g.fillStyle='#07102bcc';g.fillRect(330,20,140,32);g.fillStyle='#ffc72c';g.fillText(KIND[M.kind].toUpperCase(),400,44)}
+if(t>.12&&M.kind&&t<1){g.font="italic 900 24px 'Barlow Condensed','Arial Narrow',sans-serif";g.textAlign='center';g.fillStyle='#07102bcc';g.fillRect(330,20,140,32);g.fillStyle='#ffc72c';g.fillText(KIND[M.kind].toUpperCase(),400,44,132)}
 if(t>=.5)if(o!='W'){x=320+(tx-320)*hit;y=210+(ty-210)*hit;h=(o==6?90:o==4?6:12)*Math.sin(hit*Math.PI)}else x=305;
 if(t>0)dot(x,y-h,'#fff',5+h/25);
 if(t>=1&&(o=='W'||o>3)){g.fillStyle='#ffd23f';g.font="800 72px 'Barlow Condensed',sans-serif";g.textAlign='center';g.fillText(o=='W'?'WICKET':o==6?'SIX':'FOUR',400,110)}}
