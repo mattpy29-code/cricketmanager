@@ -8,6 +8,7 @@ game still works, but the TV camera shows simpler players and grass.
 To host it: repository Settings > Pages > Deploy from a branch > `main`, root folder.
 
 ## Test
+- `node tests/bugs/live.js`: joining real matches, from a saved copy of the feed (`tests/data/feed.json`).
 - `node tests/basics.js`: a second or two. Every screen, scores, saves, player models. Run it after any change.
 - `node tests/smoke.js`: longer. Plays whole seasons.
 
@@ -31,9 +32,17 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - Usual batting positions (T20 and long form): general knowledge for well-known players, guessed from role for the rest.
 - Pre-match music is original. It is not the real national anthems.
 - Salaries, salary cap, international fixture dates, new injuries: made up for the game.
-- Big Bash fixtures and dates are the real 2026-27 list. `data/live.py` holds a dated snapshot of real results,
-  ladder, injuries and any match in progress for the optional Live start. It does not update itself: edit it and
-  run `python3 data/live.py`. Some return dates are estimates.
+- Big Bash fixtures and dates are the real 2026-27 list. `data/live.py` holds a snapshot of real results, ladder and
+  injuries for the optional Live start. The page adds newer results and net run rates by itself from the score feed.
+  Injuries and leading scorers are still from the snapshot. Some return dates are estimates.
+- Real matches box: the page reads ESPN's free public cricket feed when it opens, every 45 seconds while a match is on,
+  and on Refresh. No AI, key or account. Any live men's match with squads in the game can be taken over as either side:
+  `joinLive` fetches that match's scorecard, `readDetail` reads it, `realInn` puts the real XIs, batters, bowlers and
+  figures into the match. Without a scorecard it starts from the score alone and says so. Players the game has no ratings for
+  get estimates and are named on screen.
+- Use `site.web.api.espn.com`: `site.api.espn.com` refuses requests from web pages. The feed is not an official,
+  documented one, so it could change. If it cannot be reached the page uses the copy that `data/scores.mjs` puts in the `live`
+  branch (GitHub Action, about every 10 minutes), and shows the time of that copy.
 - Test duty uses the published Australia and England squads; New Zealand and South Africa names are likely picks.
 - Playing styles (such as Death-overs specialist) are general knowledge or guessed from role.
 - To change ratings, edit `data/ratings.py` and run `python3 data/ratings.py`.
@@ -72,7 +81,7 @@ several teams at once. All typed names go through the word filter `bad()` in `in
 scrambled so they are not readable in the source. Add good names it blocks, or bad ones it misses, to the tests.
 Leagues with an extra team use a generated fixture list, so the real fixtures and Live start need the usual eight clubs.
 
-## Refreshing the live data
+## Refreshing the live data (optional now: results and scores come from the feed)
 1. Edit `LIVE` in `data/live.py`: add finished results in fixture order (home runs, wickets, away runs, wickets, winner),
    the net run rates, leading run scorers and wicket takers, injuries, `asOf` and `date`. Set `now=None` if no match is on.
 2. Only enter scores found in a source. Leave out anything that cannot be confirmed.
