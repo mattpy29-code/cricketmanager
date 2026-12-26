@@ -70,3 +70,19 @@ Leagues with an extra team use a generated fixture list, so the real fixtures an
    the net run rates, leading run scorers and wicket takers, injuries, `asOf` and `date`. Set `now=None` if no match is on.
 2. Only enter scores found in a source. Leave out anything that cannot be confirmed.
 3. Run `python3 data/live.py`, `node tests/basics.js` and `node tests/smoke.js`, then commit `data/live.py` and `index.html`.
+
+## Competitions and formats
+Big Bash, International T20, IPL, The Hundred, Super Smash, Bangladesh Premier League, SA20, Pakistan Super League, Major
+League Cricket, West Indies Breakout League, Test Championship and one-day internationals. `COMPS` in `index.html` lists
+them. Saves store the position in that list, so only add to the end.
+
+- `data/squads.txt` holds the squads. Edit it, then run `python3 data/leagues.py` (always after `data/ratings.py`).
+- Squad sources, read 26 Dec 2026: crickettimes.com (IPL 2027, SA20 2027, MLC 2026), wisden.com (The Hundred 2026),
+  mykhel.com (BPL 2026, PSL 2026), nzc.nz (2026-27 domestic contracts, used for Super Smash), windiescricket.com (Breakout
+  League 2025 draft, the latest full list found). Overseas flags were added by hand.
+- Test squads: the latest announcements from abc.net.au, crictracker.com, ewn.co.za, thenews.pk, srilankacricket.lk and
+  bssnews.net, plus regulars who were out of those squads.
+- **Most league ratings are estimates.** Lesser-known players sit around 58 to 71. T20, one-day and Test ratings are
+  separate. Where no figure is given for a format it is worked out from the player's role and style (`rates()`).
+- Fixture dates outside the Big Bash are made for the game, and the leagues use simplified finals.
+- `node tests/formats.js` plays every competition for two seasons and prints scoring averages.
