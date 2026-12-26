@@ -303,9 +303,9 @@ function tField(m){const I=m.in[m.n],d=sumT(m,otherT(m,I.t))-sumT(m,I.t);return 
 function ballT(m){const I=m.in[m.n],p=I.bat[I.on],q=bowler(m),F=field(m),left=m.tot-m.bt,d=dayT(m),need=m.chase?m.chase-I.s:0,lead=sumT(m,I.t)-sumT(m,otherT(m,I.t));
 const rr=need?need*6/Math.max(6,left):0,ai=need?(rr>7.5&&left>90?0:rr>7.5?-1:rr>4.4?2:I.w>6&&need>70?-1:1):m.n>1&&lead>220?2:I.w>7&&(I.f[p.n]||0)<20?0:I.s>420?2:1,a=m.live&&!m.auto&&(S.pc?p.you:I.t==S.me)?m.plan:ai;I.f[p.n]=(I.f[p.n]||0)+1;const f=I.f[p.n];
 m.lastOut=outN(m);const fp=fieldPlan(m);m.ring=fp==3;const k_=Math.max(0,fp+1),bp=!m.live?0:I.t!=S.me?(S.pc||m.auto?0:m.bp||0):R()<.05?1:q.t=='F'&&R()<.14?2:0,rd=bp&&(m.same=m.lastBp==bp?(m.same||0)+1:0)>=4?1.25:1;m.lastBp=bp;m.kind=bp;
-const age_=I.b-I.nb,ft=x=>.88+.12*x.fit/100,sp=(m.sp[q.n]||0),tired=Math.max(0,sp-(q.t=='S'?12:6))*.8,g=(p.bat*ft(p)-q.bowl*ft(q)+tired+((p.form??50)-(q.form??50))*.05+(cf0(p)-cf0(q))*.05)/100+(m.live?lvl().e*(I.t==S.me?1:-1):0);
-const cond=q.t=='F'?(age_<120?1.26:age_<240?1.02:age_>420?.82:.9):q.t=='S'?.8+.1*d:.86,set=f<15?1.38:f<50?1.08:f<150?.9:.82;
-const W=clip(.0096*Math.exp(-g*2.1)*[.62,.8,1,1.55,2.6][a+1]*[.66,.82,1,1.18,.95][k_]*cond*set*(m.live&&I.t!=S.me?m.gl||1:1)*[1,.95,1.08,.92][bp]/rd,.002,.2),rm=Math.exp(clip(g,-.5,.3)*.85)*[.42,.72,1,1.42,1.9][a+1]*rd;
+const age_=I.b-I.nb,ft=x=>.88+.12*x.fit/100,sp=(m.sp[q.n]||0),tired=Math.max(0,sp-(q.t=='S'?12:6))*.8,g=(evenR(p.bat,.8)*ft(p)-evenR(q.bowl,.8)*ft(q)+tired+((p.form??50)-(q.form??50))*.05+(cf0(p)-cf0(q))*.05)/100+(m.live?lvl().e*.7*(I.t==S.me?1:-1):0);
+const cond=q.t=='F'?(age_<120?1.26:age_<240?1.02:age_>420?.82:.9):q.t=='S'?.8+.1*d:.86,set=f<15?1.34:f<50?1.08:f<130?.93:f<200?1:f<280?1.2:1.5;
+const W=clip(.0096*Math.exp(-g*2.1)*[.62,.8,1,1.55,2.6][a+1]*[.66,.82,1,1.18,.95][k_]*cond*set*(m.live&&I.t!=S.me?m.gl||1:1)*(I.s>400?1.2:1)*(lead<-120&&!need?.84:1)*[1,.95,1.08,.92][bp]/rd,.002,.2),rm=Math.exp(clip(g,-.5,.3)*.85)*[.42,.72,1,1.42,1.9][a+1]*rd;
 const four=clip(.066*rm*[.62,.78,1,1.24,1.08][k_]*(age_<120?1.1:1),.004,.25),six=clip(.0062*rm*[.4,.6,1,2.6,5][a+1],0,.09),two=.043*rm,one=.165*rm*[1.25,1.15,1,.88,.62][k_];
 let x=R(),o;if((x-=W)<0)o='W';else if((x-=six)<0)o=6;else if((x-=four)<0)o=4;else if((x-=two)<0)o=2;else if((x-=one)<0)o=1;else o=0;
 I.b++;m.bt++;if(o!='W')q.run=0;else q.run=(q.run||0)+1;I.bw[q.n]=(I.bw[q.n]||0)+1;
@@ -347,13 +347,16 @@ function pickBowl(n){M.in[M.n].cur=field(M).xi.find(p=>p.n==n);draw()}
 const fieldPlan=m=>{const I=m.in[m.n];return m.live&&!m.auto&&(S.pc?I.cur?.you:I.t!=S.me)?m.plan:m.T?tField(m):ph(I)<24?2:ph(I)>=90?0:1};
 const outN=m=>(m.T?[4,3,2,3]:ph(m.in[m.n])<24?[2,2,1,1]:[5,4,2,2])[Math.max(0,fieldPlan(m))];
 function mv(i,d){const x=myXI().map(p=>p.n),a=S.xi.indexOf(x[i]),b=S.xi.indexOf(x[i+d]);[S.xi[a],S.xi[b]]=[S.xi[b],S.xi[a]];save();draw()}
+// Strong sides should win most of the time without crushing people, so the gap between good players is squeezed.
+// Ratings above 60 are pulled towards 78; tailenders stay tailenders.
+const evenR=(v,k)=>v>=60?78+(v-78)*k:v+(v-20)/40*18*(1-k);
 function ball(m){if(m.T)return ballT(m);const LIM=F_().lim,OV=F_().ov,OD=LIM>200;const I=m.in[m.n],p=I.bat[I.on],q=bowler(m),need=m.n?m.in[0].s+1-I.s:0;
 const rr=m.n?need*6/(LIM-I.b)*(OD?1.45:1):0,hat=(q.run||0)>=2,must=m.n&&rr>=11.5&&LIM-I.b<=42;
 const ai=must?3:hat||(I.w>=8&&ph(I)<90&&!m.n)?-1:m.n&&rr<5?0:ph(I)>=96||rr>9?2:(I.f[p.n]||0)<5||(I.w>=6&&ph(I)<84)?0:1;
 let a=m.live&&!m.auto&&(S.pc?p.you:I.t==S.me)?m.plan:ai;I.f[p.n]=(I.f[p.n]||0)+1;
 const out=m.lastOut=outN(m),fp=fieldPlan(m),def=(1.3-out*.08)*(fp<0?.84:fp==3?1.14:1),wk=[.68,.9,1,1.25,1.08][fp+1];m.ring=fp==3;
 const r0=R(),bp=!m.live?0:I.t!=S.me?(S.pc||m.auto?0:m.bp||0):ph(I)>=96?(r0<.24?1:r0<.4?3:0):q.t=='S'?0:r0<.14?2:r0<.24?3:0,loose=bp==1&&R()<.14,read=bp&&(m.same=m.lastBp==bp?(m.same||0)+1:0)>=2?1.3:1,_=(m.lastBp=bp,0),[bw,b4,b6]=loose?[.6,1.8,2]:[[1,1,1],[1,.76,.5],[1.3,1.08,1.35],a>1?[1.42,.82,.95]:[.85,1.2,1.05]][bp];m.kind=loose?4:bp;
-const f=x=>.85+.15*x.fit/100,fm=x=>((x.form??50)-50)*.06+(cf0(x)-50)*.06,d=(p.bat*f(p)+fm(p)-q.bowl*f(q)-fm(q))/100+edge(p,q,I)/100+(m.live?lvl().e*(I.t==S.me?1:-1):0);
+const f=x=>.85+.15*x.fit/100,fm=x=>((x.form??50)-50)*.06+(cf0(x)-50)*.06,d=(evenR(p.bat,.9)*f(p)+fm(p)-evenR(q.bowl,.9)*f(q)-fm(q))/100+edge(p,q,I)/100+(m.live?lvl().e*(I.t==S.me?1:-1):0);
 const W=Math.max(.015,.05*(1-d*1.3))*[.32,.6,1,1.6,2.1][a+1]*wk*bw*(OD?.47:1)*(m.live&&I.t!=S.me?m.gl||1:1),four=Math.max(.03,.125*(1+d*1.4))*[.28,.65,1,1.3,1.5][a+1]*def*b4*read*(OD?.74:1),six=Math.max(.008,.063*(1+d*2))*[.06,.4,1,1.8,2.6][a+1]*def*b6*read*(hat&&!must?.35:1)*(OD?.34:1);
 let x=R(),o;if((x-=W)<0)o='W';else if((x-=six)<0)o=6;else if((x-=four)<0)o=4;else if((x-=.08)<0)o=2;else if((x-=a<0?.27:fp<0?.46:fp==3?.22:.39)<0)o=1;else o=0;
 I.b++;if(o!='W')q.run=0;else q.run=(q.run||0)+1;I.bw[q.n]=(I.bw[q.n]||0)+1;
