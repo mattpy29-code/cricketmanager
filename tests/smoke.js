@@ -8,7 +8,7 @@ eval(h.split('<script>')[1].split('</script>')[0]+`
 const season=()=>{let gd=0;while(S.champ==null){if(++gd>30)throw Error('season never ends');if(S.fired){moveTo(S.fired.offers[0]);if(S.champ!=null)break}if(!S.pc)S.xi=best(S.me);toMatch();if(!M)throw Error('match did not start');
 if(!M.in.length)begin(M,0);view='tv';play();view='ground';play();skip();skip(true);if(!M.over)throw Error('match unfinished');finish()}
 ['Home','Calendar','Ladder'].forEach(t=>{tab=t;draw()})};
-const career=(c,mode,k)=>{S=null;setComp(c);pmode=mode=='player';own=mode=='own';squads=mode=='auction'?'auction':'real';pick=k%8;start();
+const career=(c,mode,k)=>{S=null;setComp(c);pmode=mode=='player';own=false;MK=mode=='own'?[{...(newTeam(),MK.pop()),start:['auction','fake','none'][k%3],rep:k%2?k%8:-1,use:true}]:[];mkI=-1;squads=mode=='auction'?'auction':'real';pick=mode=='own'?100:k%8;start();
 for(let z=0;z<3;z++){if(z){if(S.fired)moveTo(S.fired.offers[0]);else nextSeason()}if(S.auc)autoAuction();if(S.win)closeWin();season()}};
 let n=0;for(let k=0;k<6;k++){for(const m of['real','auction','own','player'])career(0,m,k),n++;for(const m of['real','player'])career(1,m,k),n++}
 console.log('passed: '+n+' careers, 3 seasons each')`);
@@ -59,3 +59,17 @@ if(LIVE.now){S=null;pick=LIVE.now.bat;liveNow();if(M.in[0].s!=LIVE.now.s)throw E
 S=null;setComp(0);pick=0;start();closeWin();S.bd.conf=5;S.rd=4;S.sack=true;let f0=0;for(let i=0;i<9&&!S.fired&&S.champ==null;i++){S.bd.conf=5;S.xi=best(S.me);toMatch();begin(M,0);skip(true);finish()}if(!S.fired)throw Error('never sacked');draw();moveTo(S.fired.offers[0]);if(S.fired)throw Error('still sacked');
 const cs=S.sq.flat().map(p=>cf0(p));if(new Set(cs).size<15)throw Error('confidence flat');
 console.log('live start, finals, duty and board ok')`);
+
+eval(h.split('<script>')[1].split('</script>')[0]+`
+// created teams, several teams at once, word filter, potential
+const must=(v,m)=>{if(!v)throw Error(m)};const r13=t=>t.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97));
+for(const w of['shpx','s h p x','fuvg','avttre','Gur phagf','uvgyre'.toUpperCase(),'sh*x','qvpxurnqf'])must(bad(r13(w.toLowerCase())),'missed a bad word');
+must(bad(r13('fu')+'1t')&&bad(r13('sh')+'(k'.replace('(','c')),'missed a disguised word');
+for(const w of['Scunthorpe','Harshit Rana','Wankhede Stars','Pakistan Lions','Sussex','Essex Eagles','Dickson','Hancock','Perth Scorchers','Mumbai Titans','Assassins','Nazir','Fukuoka','Class of 26','Cockburn','Titans','Grapes','Analysts','Therapists'])must(!bad(w),'blocked a good name: '+w);
+mkI=-1;MK=[];newTeam();draw();must(els.app.innerHTML.includes('Create a team'),'creator missing');mkSet('n',r13('shpx')+' XI');mkDone();must(mkI==0,'bad name was saved');mkSet('n','Kings of Freo');mkSet('code','KOF');mkDone();must(mkI==-1,'good name refused: '+mkErr);
+newTeam();MK[1].n='Second XI';MK[1].pl=fakes(2);mkDone();newTeam();MK[2].n='Third XI';MK[2].start='none';mkDone();must(MK.length==3,'three teams');
+S=null;setComp(0);pmode=false;squads='real';multi=true;manage=[100,101,5];start();must(S.sq.length==11,'teams added: '+S.sq.length);must(S.mg.length==3,'managing '+S.mg.length);['Home','Squad','Calendar','Ladder'].forEach(t=>{tab=t;draw();must(!/undefined|NaN/.test(els.app.innerHTML),t+' shows undefined')});if(S.win)closeWin();
+let g=0;const seen=new Set();S.sack=false;while(S.champ==null&&g++<60){if(!nextFx())break;S.xi=best(S.me);toMatch();if(!M)continue;seen.add(S.me);begin(M,0);skip(true);finish()}must(S.champ!=null,"multi season did not finish "+JSON.stringify({g,me:S.me,mg:S.mg,left:S.fx.filter(f=>!f.r),stage:S.fx.length,lad:S.lad.map(l=>l.p)}).slice(0,700));must(seen.size==3,'only played with '+seen.size);must(S.lad.every(l=>l.p==10),'uneven '+S.lad.map(l=>l.p));
+nextSeason();if(S.win)closeWin();must(S.sq.every(q=>q.length>=11),'short squad');
+S.sq.flat().forEach(p=>{must(pot(p)>=ovr(p)&&pot(p)<=96,'potential '+p.n);S.dif=0;must(!potTxt(p).includes('-'),'easy should be exact');S.dif=3;const t=potTxt(p).split('-').map(Number);must(pot(p)>=t[0]&&pot(p)<=t.at(-1),'range misses the truth '+p.n+' '+pot(p)+' '+potTxt(p));Object.values(skills(p)).forEach(o=>Object.values(o).forEach(v=>must(v>0&&v<98,'skill')))});
+MK=[];multi=false;console.log('team creator, several teams, filter and potential ok')`);
