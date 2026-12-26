@@ -1,0 +1,26 @@
+# Free live scores: reads a public score feed every few minutes and keeps the latest in the "live" branch. No AI involved.
+name: Live scores
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['data/scores.mjs', '.github/workflows/scores.yml']
+permissions:
+  contents: write
+concurrency: { group: scores, cancel-in-progress: true }
+jobs:
+  scores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node data/scores.mjs
+      - run: |
+          cd out
+          git init -q -b live
+          git config user.name "Live scores"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -qm "Live scores"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
