@@ -23,6 +23,9 @@ ok(['Jhye Richardson','Lance Morris'].includes(B.bat[B.on].n)&&['Jhye Richardson
 {const d=JSON.parse(JSON.stringify(J.d['1525672'])),p=d.rosters.flatMap(t=>t.roster).find(p=>p.athlete.displayName=='Marques Ackerman').linescores[0].linescores[0].statistics;p.categories[0].stats.find(s=>s.name=='outs').value=0;delete p.batting;d.header.competitions[0].competitors[0].score='183/5 (60.5 ov)';const m=readDetail(FEED.list.find(m=>m.id=='1525672'),d);lvStart(m,0);const I=M.in[0];eq(I.w,5,'five out');eq(I.bat[10].n,'Marques Ackerman','back at the end');eq(I.sc['Marques Ackerman'],25,'keeps his runs');play_();leaveScn(false)}
 // an unknown player gets an estimate, and it says so
 {const d=JSON.parse(JSON.stringify(J.d['1545510']));lvStart(readDetail(FEED.list[0],d),1);ok(/no ratings for/.test(M.scn.d),'estimates are named');leaveScn(false)}
+// a tie goes to a Super Over, and the league's own powerplay is used
+{lvStart({...FEED.list[0],inn:[]},0);ok(inPP(M.in[0]),'powerplay on');M.in[0].b=24;ok(!inPP(M.in[0]),'four overs in the Big Bash');M.in[0].b=0;leaveScn(false);
+lvStart(FEED.list[0],0);const B=M.in[1];ok(!surgeOk(M,{...B,b:66,sg:-99}),'no second surge');B.s=179;B.b=120;closeM(M);ok(M.main,'level scores start a Super Over');play_();ok(/Super Over/.test(lvOver()),'result names it');leaveScn(false)}
 // your career is untouched
 S=null;pick=2;start();closeWin();const was=JSON.stringify(S);lvStart(FEED.list[1],0);ok(M.scn.lv,'joined');play_();leaveScn(false);eq(JSON.stringify(S),was,'career');M=null;S=null;
 // washed-out match: a point each, the Live start moves on
