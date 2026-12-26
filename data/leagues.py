@@ -4,6 +4,7 @@ Squad lists: data/squads.txt. Ratings: anyone already rated in ratings.py keeps 
 Everyone in RATE below is my own estimate. Players I know little about sit near 58 to 63.
 Test ratings are separate estimates (TEST), so white-ball specialists are not good Test players just by name.
 """
+from adjust import adjust
 import json,os,re
 H=os.path.dirname(os.path.abspath(__file__))
 ALIAS={'Shaheen Afridi':'Shaheen Shah Afridi','Salman Agha':'Salman Ali Agha','Allah Ghazanfar':'AM Ghazanfar','Varun Chakravarthy':'Varun Chakaravarthy','Mitchell Owen':'Mitch Owen','Mohammad Wasim Jr':'Mohammad Wasim','Will O\u2019Rourke':'Will O\u2019Rourke'}
@@ -79,6 +80,7 @@ def main():
             bb,ww=b,w
             if tt=='A' and t=='B':ww=b-6
             assert n not in rate or rate[n]==(tt,bb,ww),('rated twice',n);rate[n]=(tt,bb,ww)
+    rate={n:adjust(n,*r) for n,r in rate.items()}
     teams={};cur=None;miss=[];used=set()
     for l in open(os.path.join(H,'squads.txt')):
         l=l.strip()

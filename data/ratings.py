@@ -10,6 +10,7 @@ Sources (read 26 Dec 2026):
 Cricket 26's own ratings are NOT used: no readable official list was found.
 """
 import json,re,os
+from adjust import adjust
 BASE={
 'BBL':[
 ('Adelaide Strikers','#1677d2',"Lachie Bangs A58/56,Alex Carey W82,Mark Chapman* B79/45,Mackenzie Harvey B68,Thomas Kelly B67/25,Nathan McAndrew A56/74,Harry Nielsen W64,Mitch Perry F32/68,Lloyd Pope S22/75,Haris Rauf* F22/84,Jason Sangha B71/40,Liam Scott A75/66,Harjas Singh B66,Matt Short A81/70,Ben Stokes* A83/80,Tom Straker F25/62,Henry Thornton F20/75,Jerrssis Wadia A60/62"),
@@ -210,7 +211,7 @@ for n,(t,bat,bowl) in base.items():
     if n in ICCBOWL:w+=.5*(89+(ICCBOWL[n]-687)*.05-w)
     if n in WCBAT:a,sr=WCBAT[n];b+=.25*(clamp(74+9*(.55*(a-24)/12+.45*(sr-140)/20),70,96)-b);f.append(.8)
     if n in WCBOWL:wk,a=WCBOWL[n];w+=.25*(clamp(76+7*(.5*(24-a)/7+.5*(wk-6)/4),70,96)-w);f.append(.8)
-    out[n]=(t,round(clamp(b,5,95)),round(clamp(w,5,95)))
+    out[n]=adjust(n,t,round(clamp(b,5,95)),round(clamp(w,5,95)))
     form[n]=round(clamp(50+13*(sum(f)/len(f)),15,88)) if f else 50
 def club(t):
     rows=[]
