@@ -2,7 +2,7 @@
 name: Live scores
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
   push:
     paths: ['data/scores.mjs', '.github/workflows/scores.yml']
