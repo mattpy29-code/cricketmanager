@@ -94,3 +94,8 @@ them. Saves store the position in that list, so only add to the end.
 - `node tests/formats.js` plays every competition for two seasons and prints scoring averages.
 - Test squads are picked before each series. The pool is every player listed for that nation, plus locals in its own league,
   with a Test rating of 70 or more for Australia, England, India, New Zealand and South Africa, or 60 or more for the rest.
+- Test cricket follows the real 2026-27 tours (`TESTS`, `PLAYED`, `TAB0`, `TAB1` and `TLIVE` in `data/live.py`), with the World
+  Test Championship table ranked by points percentage and a final in June. Dates marked `~` had not been published and are
+  guesses. Sources: Wikipedia (International cricket in 2026-27 and in 2027), cricinfo.com results, theopenpress.in (table),
+  thesportstak.com and dainikjagranmpcg.com (live scores). Tours after the 2027 Ashes are made by `testCal()`.
+- To refresh live Tests: add finished results to `PLAYED`, update `TAB1` and `TASOF`, and set `TLIVE` (empty list if none are on).

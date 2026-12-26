@@ -14,11 +14,35 @@ LIVE=dict(asOf='26 Dec 2026, about 5:05 pm Perth time',date='1226',
  out={'Harjas Singh':[99,'Out for season'],'Henry Thornton':[3,'Knee'],'Thomas Kelly':[1,'Concussion'],'Marcus Stoinis':[99,'Out for season'],'Campbell Kellaway':[99,'Out for season'],'Mark Steketee':[99,'Out for season'],'Finn Allen':[3,'ILT20'],'Ryan Hadley':[99,'Out for season'],'Jason Behrendorff':[99,'Out for season'],'Ollie Peake':[2,'Injured'],'Nathan Ellis':[2,'Side strain'],'Corey Rocchiccioli':[3,'Finger'],'Chris Jordan':[3,'ILT20'],'Xavier Bartlett':[5,'Knee'],'Mahli Beardman':[4,'Quad']},
  # a match in progress: fixture number, team batting, score, and tgt (the target) if it is the second innings. Set to None when nothing is on.
  now=dict(i=11,bat='BH',s=15,w=2,b=18,tgt=170))
+# Test cricket: order of nations as in TEST in leagues.py. PLAYED and TABLE hold what has really happened.
+N=dict(AUS=0,ENG=1,IND=2,NZ=3,PAK=4,SA=5,SL=6,WI=7,BAN=8)
+# date, home, away; ~ marks a date that has not been found, so it is a guess
+TESTS="""20261009 SA AUS,20261018 SA AUS,20261027 SA AUS,20261028 BAN WI,20261105 BAN WI,20261109 PAK SL,20261117 PAK SL,20261115 SA BAN,20261123 SA BAN,20261119 NZ IND,20261127 NZ IND,20261209 AUS NZ,20261217 AUS NZ,20261226 AUS NZ,20270104 AUS NZ,20261217 SA ENG,20261226 SA ENG,20270103 SA ENG,20270121 IND AUS,20270129 IND AUS,20270211 IND AUS,20270219 IND AUS,20270227 IND AUS,20270204 NZ SL,20270212 NZ SL,20270220 BAN ENG ~,20270228 BAN ENG ~,20270305 PAK NZ ~,20270313 PAK NZ ~,20270305 SL SA ~,20270313 SL SA ~,20270311 AUS ENG,20270528 ENG BAN"""
+# result of each match above, in order: winner (D for a draw) and how
+PLAYED=[('AUS','won the first Test'),('SA','won by an innings and 31 runs'),('SA','won by 176 runs'),('WI','won by 8 wickets'),('D',''),('D',''),('PAK','won by 8 wickets'),('SA','won the first Test'),('SA','won by an innings and 219 runs'),('D',''),('D',''),('D',''),('NZ','won by 77 runs'),None,None,('ENG','won by 218 runs')]
+# championship table: played, won, lost, drawn, points. First as it stood before October 2026, then on 23 December 2026
+TAB0=dict(AUS=(10,8,2,0,96),ENG=(16,7,8,1,74),IND=(11,5,4,2,68),NZ=(6,4,1,1,52),PAK=(9,2,7,0,5),SA=(4,3,1,0,36),SL=(6,1,2,3,24),WI=(12,2,8,2,30),BAN=(6,3,2,1,40))
+TAB1=dict(AUS=(15,9,5,1,112),ENG=(17,8,8,1,86),IND=(13,5,4,4,76),NZ=(10,5,1,4,76),PAK=(11,3,7,1,16),SA=(10,7,3,0,84),SL=(8,1,3,4,13),WI=(14,3,8,3,46),BAN=(10,3,5,2,44))
+# Tests going on now. m: match number in TESTS. gone: balls of the five days used, counting time lost to rain. bat: name, runs, balls; * not out
+TLIVE=[dict(m=13,bat='AUS',s=81,w=3,b=174,gone=540,t='stumps on day 1',
+  xi={'AUS':'Travis Head,Jake Weatherald,Jack Clayton,Steve Smith,Cameron Green,Josh Inglis,Alex Carey,Pat Cummins,Scott Boland,Todd Murphy,Josh Hazlewood','NZ':'Tom Latham,Devon Conway,Henry Nicholls,Rachin Ravindra,Daryl Mitchell,Tom Blundell,Glenn Phillips,Nathan Smith,Matt Henry,Kyle Jamieson,Michael Rae'},
+  cards=[['Travis Head',48,0,'Kyle Jamieson'],['Jake Weatherald',4,0,'Kyle Jamieson'],['Jack Clayton',1,0,'Matt Henry'],['Steve Smith',14,67,'*'],['Cameron Green',4,0,'*']],
+  bowl=[['Matt Henry',54,1],['Kyle Jamieson',54,2],['Michael Rae',36,0],['Nathan Smith',30,0]]),
+ dict(m=16,bat='SA',s=40,w=3,b=78,gone=78,t='13 overs into day 1',
+  xi={'SA':'Aiden Markram,Marques Ackerman,David Bedingham,Temba Bavuma,Tony de Zorzi,Ryan Rickelton,Wiaan Mulder,Marco Jansen,Kagiso Rabada,Anrich Nortje,Dane Paterson','ENG':'Emilio Gay,Ben Duckett,Jamie Smith,Joe Root,Harry Brook,Dan Lawrence,Jordan Cox,Gus Atkinson,Ollie Robinson,Jofra Archer,Sonny Baker'},
+  cards=[['Aiden Markram',0,4,'Ollie Robinson'],['Marques Ackerman',25,28,'Jofra Archer'],['David Bedingham',6,11,'Ollie Robinson'],['Temba Bavuma',7,24,'*'],['Tony de Zorzi',1,11,'*']],
+  bowl=[['Ollie Robinson',42,2],['Gus Atkinson',18,0],['Jofra Archer',18,1]])]
+TASOF='26 Dec 2026, about 5:20 pm Perth time'
 if __name__=='__main__':
     L=dict(LIVE);L['res']=[r[:4]+[T[r[4]]] for r in L['res']];L['nrr']=[L['nrr'][k] for k in T]
     if L['now']:L['now']={**L['now'],'bat':T[L['now']['bat']]}
     fx=[[x.split()[0],T[x.split()[1]],T[x.split()[2]]] for x in FIX.split(',')]
     js='// Real BBL 2026-27 fixtures [MMDD, home, away] and the latest real-world snapshot\nconst FX='+json.dumps(fx,separators=(',',':'))+';\nconst LIVE='+json.dumps(L,ensure_ascii=False,separators=(',',':'))+';\n'
+    cal=[]
+    for i,x in enumerate(TESTS.split(',')):
+        y=x.split();r=PLAYED[i] if i<len(PLAYED) else None;cal.append([y[0],N[y[1]],N[y[2]],(None if not r else -1 if r[0]=='D' else N[r[0]]),r[1] if r else '',1 if len(y)>3 else 0])
+    tl=[{**t,'bat':N[t['bat']],'xi':{N[k]:v.split(',') for k,v in t['xi'].items()}} for t in TLIVE]
+    js+='// Real Test tours [date, home, away, winner, how, date is a guess], the championship table, and Tests in progress\nconst TCAL='+json.dumps(cal,separators=(',',':'))+';\nconst TTAB='+json.dumps([[t[k] for k in N] for t in(TAB0,TAB1)],separators=(',',':'))+';\nconst TLIVE='+json.dumps(dict(asOf=TASOF,m=tl),ensure_ascii=False,separators=(',',':'))+';\n'
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html');s=open(p).read()
     a,b='/*LIVE*/\n','/*END LIVE*/'
     if a not in s:s=s.replace('/*END PLAYERS*/','/*END PLAYERS*/\n/*LIVE*/\n/*END LIVE*/',1)
