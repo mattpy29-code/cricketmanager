@@ -28,7 +28,12 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - Starting form: from BBL 2025-26 and World Cup results where available, otherwise neutral. It then follows match results.
 - Usual batting positions (T20 and long form): general knowledge for well-known players, guessed from role for the rest.
 - Pre-match music is original. It is not the real national anthems.
-- Salaries, salary cap, fixture dates, injuries: made up for the game.
+- Salaries, salary cap, international fixture dates, new injuries: made up for the game.
+- Big Bash fixtures and dates are the real 2026-27 list. `data/live.py` holds a dated snapshot of real results,
+  ladder, injuries and any match in progress for the optional Live start. It does not update itself: edit it and
+  run `python3 data/live.py`. Some return dates are estimates.
+- Test duty uses the published Australia and England squads; New Zealand and South Africa names are likely picks.
+- Playing styles (such as Death-overs specialist) are general knowledge or guessed from role.
 - To change ratings, edit `data/ratings.py` and run `python3 data/ratings.py`.
 
 ## Known limits

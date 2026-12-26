@@ -5,11 +5,11 @@ const els={};global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>
 global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
 global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9000);console.warn=()=>{};
 eval(h.split('<script>')[1].split('</script>')[0]+`
-const season=()=>{while(S.champ==null){if(!S.pc)S.xi=best(S.me);toMatch();if(!M)throw Error('match did not start');
+const season=()=>{let gd=0;while(S.champ==null){if(++gd>30)throw Error('season never ends');if(S.fired){moveTo(S.fired.offers[0]);if(S.champ!=null)break}if(!S.pc)S.xi=best(S.me);toMatch();if(!M)throw Error('match did not start');
 if(!M.in.length)begin(M,0);view='tv';play();view='ground';play();skip();skip(true);if(!M.over)throw Error('match unfinished');finish()}
 ['Home','Calendar','Ladder'].forEach(t=>{tab=t;draw()})};
 const career=(c,mode,k)=>{S=null;setComp(c);pmode=mode=='player';own=mode=='own';squads=mode=='auction'?'auction':'real';pick=k%8;start();
-for(let z=0;z<3;z++){if(z)nextSeason();if(S.auc)autoAuction();if(S.win)closeWin();season()}};
+for(let z=0;z<3;z++){if(z){if(S.fired)moveTo(S.fired.offers[0]);else nextSeason()}if(S.auc)autoAuction();if(S.win)closeWin();season()}};
 let n=0;for(let k=0;k<6;k++){for(const m of['real','auction','own','player'])career(0,m,k),n++;for(const m of['real','player'])career(1,m,k),n++}
 console.log('passed: '+n+' careers, 3 seasons each')`);
 eval(h.split('<script>')[1].split('</script>')[0]+`
@@ -47,3 +47,15 @@ for(const c of[0,1]){S=null;setComp(c);pick=5;own=false;squads='real';pmode=fals
 for(let i=0;i<600;i++){const a=i%8,g=quick(a,(a+1+i%7)%8);g.in.forEach((I,k)=>{const F=g.in[1-k];for(const p of F.xi){const b=I.bw[p.n]||0;if(b>24)throw Error('over four overs '+p.n);all+=b;if('FS'.includes(p.t))sp+=b;if(p.t=='A'&&age(p)>33){old+=b;oldN++}if(b&&'BW'.includes(p.t))mk[p.n]=(mk[p.n]||0)+b/6}})}
 console.log(c?'INTL':'BBL','specialists bowl',Math.round(100*sp/all)+'%','older all-rounders average',(old/6/oldN).toFixed(1),'overs; batters used',JSON.stringify(mk));if(sp/all<.6)throw Error('specialists underused')}
 console.log('bowling plans ok')`);
+
+eval(h.split('<script>')[1].split('</script>')[0]+`
+// real fixtures, finals, live start, Test duty, board
+for(let k=0;k<8;k++){S=null;setComp(0);pick=k;own=false;squads='real';pmode=false;liveStart=true;start();if(S.fx.filter(f=>f.r).length<LIVE.res.length)throw Error('live results missing');
+const L=S.lad.reduce((a,l)=>a+l.p,0);if(L%2)throw Error('ladder uneven');['Home','Squad','Calendar','Ladder'].forEach(t=>{tab=t;draw()});
+let g=0;while(S.champ==null&&g++<20){if(S.fired){moveTo(S.fired.offers[0]);if(S.champ!=null)break}S.xi=best(S.me);toMatch();if(!M)throw Error('live: no match');if(M.x.flat().some(p=>gone(p)))throw Error('unavailable player picked');begin(M,0);skip(true);finish()}
+if(S.fx.filter(f=>f.po).length!=4||S.lad.some(l=>l.p!=10))throw Error('season shape wrong '+S.lad.map(l=>l.p));tab='Calendar';draw()}
+liveStart=false;S=null;pick=6;start();if(!S.sq[6].find(p=>p.n=='Steve Smith').away&&duty(S.sq[6].find(p=>p.n=='Steve Smith'),matchDay(0))==1)throw Error('duty');
+if(LIVE.now){S=null;pick=LIVE.now.bat;liveNow();if(M.in[0].s!=LIVE.now.s)throw Error('live match score');while(!M.over)ball(M);draw();leaveScn(false)}
+S=null;setComp(0);pick=0;start();closeWin();S.bd.conf=5;S.rd=4;S.sack=true;let f0=0;for(let i=0;i<9&&!S.fired&&S.champ==null;i++){S.bd.conf=5;S.xi=best(S.me);toMatch();begin(M,0);skip(true);finish()}if(!S.fired)throw Error('never sacked');draw();moveTo(S.fired.offers[0]);if(S.fired)throw Error('still sacked');
+const cs=S.sq.flat().map(p=>cf0(p));if(new Set(cs).size<15)throw Error('confidence flat');
+console.log('live start, finals, duty and board ok')`);
