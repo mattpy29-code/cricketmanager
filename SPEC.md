@@ -26,5 +26,4 @@ Make the TV camera graphics as realistic as possible, and more realistic with ea
 - Deeper tactics, balancing, browser-driven tests of every screen
 - Proper project structure (the preferred stack was React, TypeScript, Vite, Tailwind;
   the game is currently one HTML file)
-- TV camera next steps: smoother skinned player models, real shadows, replays,
-  more camera angles, crowd movement
+- TV camera next steps: replays, more camera angles, different ways of getting out, day matches
