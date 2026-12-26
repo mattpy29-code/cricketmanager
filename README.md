@@ -92,6 +92,10 @@ them. Saves store the position in that list, so only add to the end.
   bssnews.net, plus regulars who were out of those squads.
 - **Most league ratings are estimates.** Lesser-known players sit around 58 to 71. T20, one-day and Test ratings are
   separate. Where no figure is given for a format it is worked out from the player's role and style (`rates()`).
+- **Retirements** are the game's own estimate, not news about real people. From 31 the chance rises with age and falling
+  ability (`stopAge`, `quitP`): fast bowlers stop first, keepers and spinners last, nobody plays past 44. A last season is
+  settled a year ahead and shown on Home. Players with no known age use a hidden guess that is never shown. Clubs run by the
+  computer replace the players they lose, and new players keep the wider pool full. Your own player stops when you choose, or at 45.
 - Fixture dates outside the Big Bash are made for the game. Finals follow each league's own system.
 - **Rules.** `RULES` in `index.html` is the one table: powerplay, Power Surge, overseas limit, points, level matches, finals.
   The matches, the computer sides, the match screen and the "Rules" note all read it. Taken from search results read 26 Dec
