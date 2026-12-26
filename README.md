@@ -17,6 +17,7 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - Signing window and negotiations, training, fitness, injuries, job offers
 - Ball-by-ball matches: powerplay, field settings, batting order, bowler choice,
   designated batter and fielder (Big Bash)
+- Each competition's own rules: powerplays, the Power Surge, points, Super Overs and finals
 - Tactical scenarios, difficulty levels, dressing room talks and player confidence
 - Skippable pre-match scenes and a three-person commentary team (invented names)
 - Ground view and a 3D TV camera (WebGL), commentary with optional voice
@@ -91,7 +92,33 @@ them. Saves store the position in that list, so only add to the end.
   bssnews.net, plus regulars who were out of those squads.
 - **Most league ratings are estimates.** Lesser-known players sit around 58 to 71. T20, one-day and Test ratings are
   separate. Where no figure is given for a format it is worked out from the player's role and style (`rates()`).
-- Fixture dates outside the Big Bash are made for the game, and the leagues use simplified finals.
+- Fixture dates outside the Big Bash are made for the game. Finals follow each league's own system.
+- **Rules.** `RULES` in `index.html` is the one table: powerplay, Power Surge, overseas limit, points, level matches, finals.
+  The matches, the computer sides, the match screen and the "Rules" note all read it. Taken from search results read 26 Dec
+  2026 (most pages could not be opened in full):
+  - Big Bash 2026-27: cricket.com.au, espncricinfo.com, crictracker.com (four-over powerplay, two-over Power Surge from the
+    11th over, designated players, three overseas, four-team finals). One Super Over in a league match and repeated ones in
+    finals is from older conditions, not confirmed for this season.
+  - International T20 and one-day matches: icc-cricket.com, espncricinfo.com, wisden.com, outlookindia.com (six-over
+    powerplay; 10, 30 and 10 overs with two, four and five men out; Super Overs repeated until someone wins; who bats and bowls in them).
+    Points and finals of these two leagues are made for the game.
+  - IPL 2026: outlookindia.com, crictracker.com, rajasthanroyals.com, timesofsports.com. The 2027 rules were not out.
+  - The Hundred: thehundred.com, skysports.com, crictracker.com, inkl.com, thequint.com (four points for a win and two for a tie,
+    25-ball powerplay, Super Five in knockouts, semi-finals from 2027). The five or ten balls in a row and 20-ball limits
+    are long-standing rules that no page read here repeated. Other 2027 rules were not confirmed.
+  - Super Smash 2026-27: 1news.co.nz, nzc.nz, odt.co.nz (elimination final and final, no Super Over in the league). Points,
+    powerplay, overseas limit and a tied final were not confirmed.
+  - BPL 2025-26: thedailystar.net, thefinancialexpress.com.bd, espncricinfo.com, cricket97.com. A 2026-27 season was in doubt.
+  - SA20 2025-26: espncricinfo.com, thefederal.com, supersport.com, khelnow.com, outlookindia.com (four points, bonus point at
+    1.25 times the run rate, bonus points before net run rate). The 2026-27 rules were not found.
+  - PSL 2026: wisden.com, propakistani.pk, dunyanews.tv, dailytimes.com.pk, espncricinfo.com. Powerplay length not confirmed.
+  - Major League Cricket 2026: espncricinfo.com, wisden.com, mykhel.com, newsx.com. Powerplay length and level matches not
+    confirmed. One guide implies five overseas players, others say six; the game uses six.
+  - West Indies Breakout League 2025, the only edition: windiescricket.com, crictracker.com, jamaica-gleaner.com (top three go
+    through). Powerplay length and level matches not confirmed.
+  - Tests: icc-cricket.com, espncricinfo.com, business-standard.com, wisden.com (12, 6 and 4 points, follow-on at 200 or 150
+    if the first day is lost). The shared title after a drawn or tied final is from the 2021 and 2025 finals, assumed for 2027.
+  - Left out: minimum numbers of overseas or young players (BPL, PSL), SA20's 13 names at the toss, over-rate penalties.
 - `node tests/formats.js` plays every competition for two seasons and prints scoring averages.
 - Test squads are picked before each series. The pool is every player listed for that nation, plus locals in its own league,
   with a Test rating of 70 or more for Australia, England, India, New Zealand and South Africa, or 60 or more for the rest.
