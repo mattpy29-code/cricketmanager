@@ -3,7 +3,8 @@
 A browser cricket management and player career game. Unofficial fan project.
 
 ## Play
-Open `index.html` in a desktop browser. No install or build step.
+Open `index.html` in a desktop browser. No install or build step. Keep `tv-assets.js` in the same folder: without it the
+game still works, but the TV camera shows simpler players and grass.
 To host it: repository Settings > Pages > Deploy from a branch > `main`, root folder.
 
 ## Test
@@ -44,7 +45,12 @@ See the "Not built yet" list in `SPEC.md`.
 Everything is in `index.html`. Search for these names:
 - `// ---- 3D broadcast camera`: the WebGL 2 renderer. `GLSL` and the `_FS` / `_VS` strings are the shaders
   (people, ground, stands, crowd, sky, flames, lens). `init3` builds the stadium and everything it needs.
-- `buildPeople`: the player models (body, kit, helmet, pads, gloves, bat), made in code when the TV view first opens.
+- `tv-assets.js`: the realistic people (sculpted body, draped shirt and trousers, cap, hair), eight faces, and photographed
+  grass, clay and concrete (Poly Haven, CC0). It was made by a script, so don't edit it by hand. `unpack` reads it.
+- `TURF` and `GROUND_FS`: the grass, the square, the used strips, today's pitch and the creases. `BLADE_VS`: single blades near the camera.
+- `AO_FS`: the soft dark where things touch.
+- `buildPeople`: the older player models (body, kit, helmet, pads, gloves, bat), made in code when the TV view first opens.
+  Helmets, pads, gloves and bats still come from here; the rest is only used when `tv-assets.js` is missing.
   `boneRow` bends them to fit a pose; `ik` keeps arms and legs the right length.
 - `// ---- poses`: `stand`, `run`, `crouch`... The same simple points as before, so new poses are easy to add.
 - `scene(t, o)` animates one ball (`t` runs 0 to 1, `o` is the result: 0, 1, 2, 4, 6 or 'W'). It lists things with

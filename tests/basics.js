@@ -31,5 +31,11 @@ let lo=9,hi=-9;for(let q=0;q<v.length;q+=11){if(v[q+9]==10)continue;let y=0;for(
 must(lo>-.13,n+': lowest point '+lo.toFixed(2)+' m');must(hi>1&&hi<2.4,n+': highest point '+hi.toFixed(2)+' m')}});
 test('arms and legs never stretch',()=>{for(let k=0;k<300;k++){const r=()=>Math.random()*3-1.5,a=[r(),r(),r()],[e,w]=ik(a,[r(),r(),r()],[r(),r(),r()],.285,.255);must(Math.abs(Math.hypot(...sub(e,a))-.285)<1e-6&&Math.abs(Math.hypot(...sub(w,e))-.255)<1e-3,'limb changed length')}});
 test('the camera sees the middle of the pitch in the middle of the picture',()=>{const p=project(view3([0,10.5,74],[0,.9,1.4],9.6),[0,.9,1.4]);must(Math.abs(p[0]-400)<1&&Math.abs(p[1]-210)<1,'at '+p)});
+
+// ---- tv-assets.js: the sculpted people, faces and photographed surfaces ----
+const T_=new Function(require('fs').readFileSync(__dirname+'/../tv-assets.js','utf8')+';return TVA')();
+test('tv-assets.js is whole',()=>{for(const k of['body','hands','shirt','legs','cap','hair'])for(const l of[0,1]){const s=T_[k+l];must(s,k+l+' is missing');const{v,i}=unpack(s),n=v.length/16;must(v.every(Number.isFinite),k+l+' has broken points');must(i.length>300&&i.every(x=>x<n),k+l+' has a stray index');
+for(let q=1;q<v.length;q+=16)must(v[q]>-.1&&v[q]<1.95,k+l+' has a point at '+v[q]+' m')}for(const j of['S','E','W','H'])must(T_.J[j]&&T_.J[j].every(Number.isFinite),'no joint '+j);for(const k of['faces','scan'])must(T_.img[k].startsWith('data:image/'),'no picture '+k)});
+test('index.html loads tv-assets.js before the game',()=>{const a=h.indexOf('src="tv-assets.js"');must(a>0&&a<h.indexOf('<script>'),'script tag missing or too late')});
 `);
 console.log(failed?failed+' failed':'all passed');process.exit(failed?1:0);
