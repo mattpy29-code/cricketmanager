@@ -18,7 +18,9 @@ Make the TV camera graphics as realistic as possible, and more realistic with ea
 
 ## Not built yet
 - IPL, PSL, SA20, BPL, The Hundred, ILT20, Super Smash, CPL, MLC and domestic cricket
-- Tests (with controls, not instant), one-dayers, the Ashes
+- Tests (with controls, not instant), one-dayers, a full Ashes series
+- Leaderboards with gold caps, player of the tournament voting, other matches' scorecards
+- Agent career, playing as an existing player, a ratings editor, custom team badges
 - Academy, scouting, agent mode, pre-season training camps
 - Player ages, potential, batting hand, bowling style, detailed attributes
 - Deeper tactics, balancing, browser-driven tests of every screen

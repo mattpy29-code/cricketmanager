@@ -147,6 +147,15 @@ for comp in BASE.values():
         for x in t[2].split(','):
             m=re.match(r"(.+?)(\*?) ([BWAFS])(\d+)(?:/(\d+))?$",x)
             if m:base[m[1]]=(m[3],int(m[4]),int(m[5] or 20))
+# Usual batting position: T20 / first-class. From general knowledge, 0 = rarely plays it. Others are guessed from role.
+POS={}
+for x in '''Alex Carey 4/7,Mark Chapman 4/5,Mackenzie Harvey 3/5,Thomas Kelly 5/5,Jason Sangha 4/4,Liam Scott 5/6,Harjas Singh 3/3,Matt Short 1/5,Ben Stokes 4/6,Harry Nielsen 7/7,Nathan McAndrew 8/8,Max Bryant 5/3,Usman Khawaja 1/1,Marnus Labuschagne 3/3,Nathan McSweeney 3/2,Matt Renshaw 3/1,Jimmy Peirson 7/7,Tim Robinson 1/3,Bevon Jacobs 5/5,Hugh Weibgen 3/3,Jack Wildermuth 6/7,Michael Neser 8/8,Tom Curran 7/8,Lachlan Hearne 4/4,Tim David 5/0,Nick Hobson 6/5,Shai Hope 3/4,Ben McDermott 3/4,Mitch Owen 1/6,Tim Ward 1/1,Jake Weatherald 2/1,Beau Webster 4/6,Nikhil Chaudhary 5/7,Jonny Bairstow 1/5,Michael Bracewell 6/7,Josh Brown 1/3,Harry Dixon 2/1,Jake Fraser-McGurk 3/4,Caleb Jewell 3/1,Chris Lynn 1/4,Ollie Peake 5/4,Will Sutherland 7/7,Ben Manenti 7/7,Finn Allen 1/2,Hilton Cartwright 5/4,Sam Harper 3/7,Campbell Kellaway 4/1,Blake Macdonald 5/5,Glenn Maxwell 4/6,Marcus Stoinis 5/6,Jamie Overton 7/8,Craig Overton 8/8,Thomas Rogers 2/3,Ashton Agar 7/8,Cooper Connolly 3/5,Zak Crawley 1/1,Joel Curtis 6/7,Aneurin Donald 1/5,Sam Fanning 3/1,Aaron Hardie 4/5,Mitchell Marsh 1/4,Ashton Turner 5/5,Joel Davies 6/7,Ollie Davies 4/5,Jack Edwards 6/6,Josh Philippe 1/7,Tim Seifert 1/5,Lachlan Shaw 5/7,Jordan Silk 5/5,Steve Smith 2/4,Sean Abbott 7/8,Hayden Kerr 7/7,Cameron Bancroft 3/1,Sam Billings 5/6,Matt Gilkes 2/1,Sam Konstas 2/1,Nic Maddinson 4/4,David Warner 1/1,Chris Green 7/7,Daniel Sams 6/7,Cameron Green 4/6,Travis Head 1/5,Josh Inglis 3/6,Harry Brook 4/5,Tom Banton 5/4,Jacob Bethell 3/3,Jos Buttler 2/7,Sam Curran 6/7,Liam Dawson 7/7,Ben Duckett 1/1,Will Jacks 6/7,Phil Salt 1/3,Rehan Ahmed 7/3,Suryakumar Yadav 4/4,Abhishek Sharma 1/2,Sanju Samson 1/4,Tilak Varma 3/4,Hardik Pandya 5/7,Shivam Dube 6/5,Axar Patel 7/7,Rinku Singh 6/5,Washington Sundar 7/7,Ishan Kishan 2/6,Mitchell Santner 7/7,Cole McConchie 6/6,Devon Conway 1/2,Daryl Mitchell 4/5,Kyle Jamieson 8/8,Jimmy Neesham 6/6,Glenn Phillips 4/6,Rachin Ravindra 3/4,Salman Ali Agha 3/7,Babar Azam 3/4,Faheem Ashraf 7/8,Fakhar Zaman 4/1,Khawaja Nafay 4/5,Mohammad Nawaz 6/7,Sahibzada Farhan 1/1,Saim Ayub 2/1,Shadab Khan 7/7,Usman Khan 5/4,Aiden Markram 1/1,Corbin Bosch 8/8,Dewald Brevis 4/5,Quinton de Kock 2/7,Marco Jansen 7/7,George Linde 7/7,David Miller 5/0,Ryan Rickelton 3/2,Jason Smith 6/5,Tristan Stubbs 5/4,Dasun Shanaka 6/7,Pathum Nissanka 1/1,Kamil Mishara 2/3,Kusal Mendis 3/6,Kamindu Mendis 5/5,Kusal Perera 2/5,Charith Asalanka 4/5,Janith Liyanage 6/6,Pavan Rathnayake 4/5,Dunith Wellalage 8/8,Shimron Hetmyer 4/5,Johnson Charles 1/4,Roston Chase 4/5,Matthew Forde 9/8,Jason Holder 7/7,Brandon King 1/3,Rovman Powell 5/6,Sherfane Rutherford 5/5,Quentin Sampson 5/5,Romario Shepherd 7/8'''.split(','):
+    n,v=x.rsplit(' ',1);POS[n]=[int(i) for i in v.split('/')]
+def pos(n,t,b):
+    if n in POS:return POS[n]
+    if t in'BW':return[4,4] if t=='B' else[6,7]
+    if t=='A':return[6,6] if b>=62 else[7,7] if b>=54 else[8,8]
+    return[8,8] if b>=42 else[9,9] if b>=30 else[10,10] if b>=20 else[11,11]
 clamp=lambda v,a,b:max(a,min(b,v))
 out={};form={}
 for n,(t,bat,bowl) in base.items():
@@ -173,7 +182,7 @@ def club(t):
         n=re.sub(r"( [BWAFS]\d+(/\d+)?)$",'',x);star='*' if n.endswith('*') else '';n=n.rstrip('*');T,b,w=out[n];rows.append(f"{n}{star} {T}{b}/{w}")
     return[t[0],t[1],','.join(rows)]
 if __name__=='__main__':
-    js='const BBL='+json.dumps([club(t) for t in BASE['BBL']],ensure_ascii=False)+';\nconst INTL='+json.dumps([club(t) for t in BASE['INTL']],ensure_ascii=False)+';\n// name: [born, starting form out of 100]\nconst INFO='+json.dumps({n:[born.get(n,''),form[n]] for n in out},ensure_ascii=False,separators=(',',':'))+';\n'
+    js='const BBL='+json.dumps([club(t) for t in BASE['BBL']],ensure_ascii=False)+';\nconst INTL='+json.dumps([club(t) for t in BASE['INTL']],ensure_ascii=False)+';\n// name: [born, starting form out of 100, usual batting position in T20s, in first-class]\nconst INFO='+json.dumps({n:[born.get(n,''),form[n],*pos(n,out[n][0],out[n][1])] for n in out},ensure_ascii=False,separators=(',',':'))+';\n'
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html');s=open(p).read()
     a,b='/*PLAYERS*/\n','/*END PLAYERS*/';i=s.index(a)+len(a);s=s[:i]+js+s[s.index(b):];open(p,'w').write(s)
     print(len(out),'players,',sum(n in stats for n in out),'with BBL stats,',sum(n not in born for n in out),'without a birth date')

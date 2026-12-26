@@ -23,3 +23,27 @@ if(!legal(x0).includes('wicketkeeper'))throw Error('keeper rule missing');S.db=x
 // every player has usable numbers
 base.flat().forEach(p=>{if(!(p.bat>0&&p.bowl>0&&p.form>=0&&p.fit==100))throw Error('bad data '+p.n)});
 console.log('toss, keeper and data ok')`);
+eval(h.split('<script>')[1].split('</script>')[0]+`
+// scenarios: finish, never touch the career, and stay winnable but not trivial
+S=null;setComp(0);pick=5;own=false;squads='real';pmode=false;start();closeWin();const before=JSON.stringify(S);
+SCN.forEach((c,i)=>{const res=[0,1,2,3].map(plan=>{let w=0;for(let k=0;k<400;k++){playScn(i);const I=M.in[M.n];
+if((I.t==S.me)!=!!c.bat)throw Error('wrong side in '+c.n);if(k==0){draw();play()}
+while(!M.over){M.plan=plan;M.bp=plan==3?1:0;ball(M);if(Object.values(M.in[M.n].bw).some(b=>b>24))throw Error('over limit '+c.n)}
+w+=M.pass?1:0;draw();leaveScn(k%2==0)}return Math.round(w/4)});
+if(Math.max(...res)<6||Math.min(...res)>95)throw Error('unbalanced '+c.n+' '+res);console.log(c.n+': win % defend/balanced/attack/'+(c.bat?'all out':'attack+yorkers')+' '+res.join('/'))});
+if(JSON.stringify(S)!=before)throw Error('scenario changed the career');console.log('scenarios ok')`);
+
+eval(h.split('<script>')[1].split('</script>')[0]+`
+// team talks keep confidence in range; ultra defend scores slower and loses fewer wickets
+S=null;setComp(0);pick=2;own=false;squads='real';pmode=false;start();closeWin();cutOff=true;
+for(const w of['pre','break','post'])for(const k of ROOMS[w][1]){S.xi=best(S.me);toMatch();begin(M,0);if(w!='pre')skip(true);M.room=w;draw();giveTalk(k);if(!els.app.innerHTML.includes('left more confident'))throw Error('talk result missing');S.sq[S.me].forEach(p=>{if(!((p.conf??50)>=5&&(p.conf??50)<=95))throw Error('confidence out of range')});M=null}
+const run1=pl=>{let r=0,w=0;for(let i=0;i<300;i++){S.xi=best(S.me);toMatch();begin(M,0);M.plan=pl;while(!M.n&&!M.over)ball(M);r+=M.in[0].s;w+=M.in[0].w;M=null}return[r/300,w/300]};
+const u=run1(-1),d=run1(0),b=run1(1);if(!(u[0]<d[0]&&d[0]<b[0]&&u[1]<d[1]&&d[1]<b[1]))throw Error('intent order wrong '+[u,d,b]);
+console.log('runs/wickets ultra defend',u.map(Math.round),'defend',d.map(Math.round),'balanced',b.map(Math.round));console.log('talks and intents ok')`);
+
+eval(h.split('<script>')[1].split('</script>')[0]+`
+// specialists do most of the bowling, nobody goes over four, older all-rounders are used sparingly
+for(const c of[0,1]){S=null;setComp(c);pick=5;own=false;squads='real';pmode=false;start();if(S.win)closeWin();let sp=0,all=0,old=0,oldN=0,mk={};
+for(let i=0;i<600;i++){const a=i%8,g=quick(a,(a+1+i%7)%8);g.in.forEach((I,k)=>{const F=g.in[1-k];for(const p of F.xi){const b=I.bw[p.n]||0;if(b>24)throw Error('over four overs '+p.n);all+=b;if('FS'.includes(p.t))sp+=b;if(p.t=='A'&&age(p)>33){old+=b;oldN++}if(b&&'BW'.includes(p.t))mk[p.n]=(mk[p.n]||0)+b/6}})}
+console.log(c?'INTL':'BBL','specialists bowl',Math.round(100*sp/all)+'%','older all-rounders average',(old/6/oldN).toFixed(1),'overs; batters used',JSON.stringify(mk));if(sp/all<.6)throw Error('specialists underused')}
+console.log('bowling plans ok')`);
