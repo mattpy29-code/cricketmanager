@@ -5,15 +5,16 @@ Results: home score/wickets, away score/wickets, winner. Teams are listed home f
 import json,os
 T=dict(AS=0,BH=1,HH=2,MR=3,MS=4,PS=5,SS=6,ST=7)
 FIX="""1212 MR PS,1215 BH SS,1216 ST AS,1217 HH BH,1218 MS AS,1219 ST SS,1220 PS HH,1221 MS BH,1222 SS MR,1223 AS ST,1224 MR HH,1226 SS BH,1226 PS MS,1227 ST MR,1228 BH AS,1229 HH MS,1230 PS ST,1231 AS MS,0101 MR SS,0101 BH HH,0102 ST PS,0103 SS AS,0104 MS MR,0104 PS BH,0105 HH ST,0106 AS MR,0107 MS SS,0108 BH PS,0109 HH AS,0110 SS PS,0110 MR BH,0111 ST MS,0112 AS HH,0113 PS MR,0114 MS HH,0115 SS ST,0116 AS PS,0116 MR MS,0117 HH SS,0117 BH ST"""
-LIVE=dict(asOf='26 Dec 2026, about 5:05 pm Perth time',date='1226',
- res=[[163,6,164,6,'PS'],[169,10,225,4,'SS'],[205,8,223,3,'AS'],[157,8,158,5,'BH'],[157,5,155,5,'MS'],[163,6,163,7,'ST'],[131,4,130,10,'PS'],[149,10,152,5,'BH'],[203,8,228,9,'MR'],[135,6,133,9,'AS'],[134,4,153,8,'MR']],
- nrr=dict(AS=.553,BH=-.520,HH=-1.397,MR=.343,MS=-.264,PS=2.040,SS=.456,ST=-.653),
+LIVE=dict(asOf='26 Dec 2026, about 8:20 pm Perth time',date='1226',
+ res=[[163,6,164,6,'PS'],[169,10,225,4,'SS'],[205,8,223,3,'AS'],[157,8,158,5,'BH'],[157,5,155,5,'MS'],[163,6,163,7,'ST'],[131,4,130,10,'PS'],[149,10,152,5,'BH'],[203,8,228,9,'MR'],[135,6,133,9,'AS'],[134,4,153,8,'MR'],[169,7,142,6,'SS']],
+ # Sixers and Heat net run rates after match 12 are worked out here, not taken from a published table
+ nrr=dict(AS=.553,BH=-.728,HH=-1.397,MR=.343,MS=-.264,PS=2.040,SS=.680,ST=-.653),
  runs={'Jake Fraser-McGurk':179,'Josh Philippe':176,'Shai Hope':136,'Mark Chapman':110,'Matt Short':107},
  wkts={'Haris Rauf':9,'Ben Dwarshuis':8,'Lance Morris':7,'Thomas Rogers':0,'Tom Rogers':6,'Callum Vidler':6},
  # matches still to miss (estimates unless out for the season = 99), and why
- out={'Harjas Singh':[99,'Out for season'],'Henry Thornton':[3,'Knee'],'Thomas Kelly':[1,'Concussion'],'Marcus Stoinis':[99,'Out for season'],'Campbell Kellaway':[99,'Out for season'],'Mark Steketee':[99,'Out for season'],'Finn Allen':[3,'ILT20'],'Ryan Hadley':[99,'Out for season'],'Jason Behrendorff':[99,'Out for season'],'Ollie Peake':[2,'Injured'],'Nathan Ellis':[2,'Side strain'],'Corey Rocchiccioli':[3,'Finger'],'Chris Jordan':[3,'ILT20'],'Xavier Bartlett':[5,'Knee'],'Mahli Beardman':[4,'Quad']},
+ out={'Harjas Singh':[99,'Out for season'],'Henry Thornton':[3,'Knee'],'Thomas Kelly':[1,'Concussion'],'Marcus Stoinis':[99,'Out for season'],'Campbell Kellaway':[99,'Out for season'],'Mark Steketee':[99,'Out for season'],'Finn Allen':[3,'ILT20'],'Ryan Hadley':[99,'Out for season'],'Jason Behrendorff':[99,'Out for season'],'Ollie Peake':[2,'Injured'],'Nathan Ellis':[2,'Side strain'],'Corey Rocchiccioli':[3,'Finger'],'Chris Jordan':[3,'ILT20'],'Xavier Bartlett':[5,'Knee'],'Mahli Beardman':[4,'Quad'],'Jafer Chohan':[2,'Collision']},
  # a match in progress: fixture number, team batting, score, and tgt (the target) if it is the second innings. Set to None when nothing is on.
- now=dict(i=11,bat='BH',s=15,w=2,b=18,tgt=170))
+ now=None)
 # Test cricket: order of nations as in TEST in leagues.py. PLAYED and TABLE hold what has really happened.
 N=dict(AUS=0,ENG=1,IND=2,NZ=3,PAK=4,SA=5,SL=6,WI=7,BAN=8)
 # date, home, away; ~ marks a date that has not been found, so it is a guess
@@ -28,11 +29,12 @@ TLIVE=[dict(m=13,bat='AUS',s=81,w=3,b=174,gone=540,t='stumps on day 1',
   xi={'AUS':'Travis Head,Jake Weatherald,Jack Clayton,Steve Smith,Cameron Green,Josh Inglis,Alex Carey,Pat Cummins,Scott Boland,Todd Murphy,Josh Hazlewood','NZ':'Tom Latham,Devon Conway,Henry Nicholls,Rachin Ravindra,Daryl Mitchell,Tom Blundell,Glenn Phillips,Nathan Smith,Matt Henry,Kyle Jamieson,Michael Rae'},
   cards=[['Travis Head',48,0,'Kyle Jamieson'],['Jake Weatherald',4,0,'Kyle Jamieson'],['Jack Clayton',1,0,'Matt Henry'],['Steve Smith',14,67,'*'],['Cameron Green',4,0,'*']],
   bowl=[['Matt Henry',54,1],['Kyle Jamieson',54,2],['Michael Rae',36,0],['Nathan Smith',30,0]]),
- dict(m=16,bat='SA',s=40,w=3,b=78,gone=78,t='13 overs into day 1',
+ # Bavuma was 24 and Rickelton 1 at lunch (72/4); how the runs since then were shared is an estimate, as are balls bowled after lunch
+ dict(m=16,bat='SA',s=128,w=4,b=271,gone=271,t='after lunch on day 1',
   xi={'SA':'Aiden Markram,Marques Ackerman,David Bedingham,Temba Bavuma,Tony de Zorzi,Ryan Rickelton,Wiaan Mulder,Marco Jansen,Kagiso Rabada,Anrich Nortje,Dane Paterson','ENG':'Emilio Gay,Ben Duckett,Jamie Smith,Joe Root,Harry Brook,Dan Lawrence,Jordan Cox,Gus Atkinson,Ollie Robinson,Jofra Archer,Sonny Baker'},
-  cards=[['Aiden Markram',0,4,'Ollie Robinson'],['Marques Ackerman',25,28,'Jofra Archer'],['David Bedingham',6,11,'Ollie Robinson'],['Temba Bavuma',7,24,'*'],['Tony de Zorzi',1,11,'*']],
-  bowl=[['Ollie Robinson',42,2],['Gus Atkinson',18,0],['Jofra Archer',18,1]])]
-TASOF='26 Dec 2026, about 5:20 pm Perth time'
+  cards=[['Aiden Markram',0,4,'Ollie Robinson'],['Marques Ackerman',25,28,'Jofra Archer'],['David Bedingham',6,11,'Ollie Robinson'],['Temba Bavuma',52,120,'*'],['Tony de Zorzi',14,33,'Gus Atkinson'],['Ryan Rickelton',29,75,'*']],
+  bowl=[['Ollie Robinson',78,2],['Gus Atkinson',73,1],['Jofra Archer',72,1],['Sonny Baker',48,0]])]
+TASOF='26 Dec 2026, about 8:20 pm Perth time'
 if __name__=='__main__':
     L=dict(LIVE);L['res']=[r[:4]+[T[r[4]]] for r in L['res']];L['nrr']=[L['nrr'][k] for k in T]
     if L['now']:L['now']={**L['now'],'bat':T[L['now']['bat']]}

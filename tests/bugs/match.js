@@ -12,13 +12,13 @@ const at_=f=>COMPS.findIndex(c=>c.f==f),TEST_=at_('T'),HUN=at_('H'),ODI_=at_('OD
 const fresh_=(c=0,p=5)=>{S=null;M=null;liveStart=false;setComp(c);pick=p;squads='real';own=false;pmode=amode=false;start();if(S.win)closeWin();S.sack=false};
 const live_=(first=0)=>{if(needSel()){openSel();selAuto();selDone()}S.xi=best(S.me);toMatch();must(M,'match did not start');begin(M,first);M.room=null};
 // R is a const taken from Math.random, so a ball is forced by asking until it comes and putting everything back in between
-const clone=(m,I)=>JSON.stringify([I.s,I.w,I.b,I.on,I.off,I.next,I.bw,I.f,I.sc,I.wk,I.rc,I.how||{},m.bt,m.balls,m.n]);
+const clone=(m,I)=>JSON.stringify([I.s,I.w,I.b,I.on,I.off,I.next,I.bw,I.f,I.sc,I.wk,I.rc,I.how||{},m.bt,m.balls,m.n,I.ex||0,I.ro||0]);
 const force=(m,want)=>{const I=m.in[m.n],q=bowler(m),last=I.last,p=I.bat[I.on],k=[p.r,q.w,q.run,p.conf,q.conf];for(let z=0;z<9000;z++){const s=clone(m,I),n=m.in.length;if(ball(m)===want)return want;must(m.in.length==n&&!m.over,'cannot take that ball back');
-[I.s,I.w,I.b,I.on,I.off,I.next,I.bw,I.f,I.sc,I.wk,I.rc,I.how,m.bt,m.balls,m.n]=JSON.parse(s);I.cur=q;I.last=last;[p.r,q.w,q.run,p.conf,q.conf]=k}throw Error('never happened')};
+[I.s,I.w,I.b,I.on,I.off,I.next,I.bw,I.f,I.sc,I.wk,I.rc,I.how,m.bt,m.balls,m.n,I.ex,I.ro]=JSON.parse(s);I.cur=q;I.last=last;[p.r,q.w,q.run,p.conf,q.conf]=k}throw Error('never happened')};
 const tot=o=>Object.values(o).reduce((a,b)=>a+b,0);
 
 test('every format: runs, wickets, balls and margins add up',()=>{for(const c of[0,1,HUN,ODI_,TEST_]){fresh_(c,1);for(let k=0;k<(c==TEST_?25:12);k++){const m=quick(k%CLUBS.length,(k+3)%CLUBS.length);S.sq.flat().forEach(p=>p.fit=100);
-m.in.forEach((I,i)=>{must(tot(I.sc)==I.s&&tot(I.rc)==I.s,'runs');must(tot(I.wk)==I.w&&Object.keys(I.how||{}).length==I.w,'wickets');must(tot(I.bw)==I.b&&tot(I.f)==I.b,'balls');must(I.w<=10&&I.b<=F_().lim,'length');must(Object.values(I.bw).every(b=>b<=F_().max),'bowler limit')});
+m.in.forEach((I,i)=>{must(tot(I.sc)+(I.ex||0)==I.s&&tot(I.rc)==I.s,'runs');must(tot(I.wk)+(I.ro||0)==I.w&&Object.keys(I.how||{}).length==I.w,'wickets');must(tot(I.bw)==I.b&&tot(I.f)==I.b,'balls');must(I.w<=10&&I.b<=F_().lim,'length');must(Object.values(I.bw).every(b=>b<=F_().max),'bowler limit')});
 if(m.T){const s=t=>sumT(m,t),[a,b]=m.ids;if(m.win!=null){must(s(m.win)>s(otherT(m,m.win)),'winner behind');if(/runs? /.test(m.res))must(m.res.includes(' '+Math.abs(s(a)-s(b))+' run'),'margin '+m.res)}}
 else{const[A,B]=m.in;must(A.w==10||A.b==F_().lim,'first innings stopped early');must(B.s>A.s||B.w==10||B.b==F_().lim,'chase stopped early');must(B.s<=A.s+6,'chase went on')}}}});
 
