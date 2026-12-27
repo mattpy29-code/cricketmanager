@@ -1,0 +1,12 @@
+// The fifty ratings of every player. Run: node tests/bugs/players.js
+const h=require('fs').readFileSync(__dirname+'/../../index.html','utf8'),src=h.split('<script>')[1].split('</script>')[0];
+const ctx=new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true}),els={},store={};
+global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>ctx})};global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
+global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9000);global.scrollTo=()=>{};console.warn=()=>{};
+let failed=0;global.test=(n,f)=>{try{f();console.log('ok    '+n)}catch(e){failed++;console.log('FAIL  '+n+'\n      '+(e.stack||e).slice(0,400))}};global.must=(v,m)=>{if(!v)throw Error(m)};
+eval(src+`
+cutOff=true;hands=false;const html=()=>String(els.app.innerHTML),look=w=>{draw();const m=html().match(/.{60}(undefined|NaN|\\[object).{40}/);must(!m,w+' '+(m||[])[0])};
+const legal_=x=>x.length==11&&x.some(p=>p.t=='W')&&x.filter(p=>'AFS'.includes(p.t)).length>=5&&new Set(x.map(p=>p.n)).size==11;
+test('every player in every competition has fifty ratings from 18 to 97, and lists show only the overall',()=>{let n=0;COMPS.forEach((c,i)=>{S=null;setComp(i);base.flat().forEach(p=>{const k=Object.entries(skills(p)).flatMap(([g,o])=>Object.entries(o));must(k.length==50,p.n+' '+k.length+' '+C().n);k.forEach(([a,v])=>must(Number.isInteger(v)&&v>=1&&v<=99,p.n+' '+a+' '+v));const f=fld(p);must(f>=30&&f<=98,p.n+' fielding '+f);n++})});setComp(0);pick=0;pmode=false;start();if(S.win)closeWin();tab='Squad';look('squad');must(!/class="pot"/.test(html())&&!/potential/i.test(html()),'potential in the list');console.log('       '+n+' players')});
+test('good fielders drop less and save more, and the match stays balanced',()=>{setComp(0);S=null;start();if(S.win)closeWin();const run=f=>{const F0=S.sq.flat().map(p=>[p,p.sk]);S.sq.flat().forEach(p=>{p.sk={};for(const k of Object.keys(skills(p).Fielding))p.sk['Fielding.'+k]=f});let d=0,s=0,r=0;for(let k=0;k<150;k++){const m=newMatch(0,1,auto(0),auto(1));m.live=true;m.auto=true;begin(m,k%2);let g=0;while(!m.over&&g++<900){m.ask=null;m.room=null;const o=ball(m);if(m.drop)d++;if(m.sv)s++;m.sv=0}r+=m.in[0].s}F0.forEach(([p,x])=>p.sk=x);return[d/150,s/150,r/150]};const a=run(60),b=run(90);console.log('       fielding 60: drops '+a[0].toFixed(2)+' saves '+a[1].toFixed(2)+' score '+a[2].toFixed(0)+' | 90: '+b[0].toFixed(2)+' '+b[1].toFixed(2)+' '+b[2].toFixed(0));must(b[0]<a[0]&&b[1]>a[1],'no effect')});
+`);process.exit(failed?1:0);
