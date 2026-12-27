@@ -175,7 +175,7 @@ def more(J):
         if l['k']=='ENG1O':l['src']='';l['t']=e[0]['t']+e[1]['t'];l['rounds']=9;l['m'],l['d'],l['k'],l['same']=7,24,'ENGO',1
     L[:]=[l for l in L if l['k']!='ENG2O']
     print('no rating:',sorted(set(miss)))
-    s=open(p).read();i=s.index('/*END LEAGUES*/');s=s[:i]+"// Women's leagues and domestic sides. Added after the internationals so older saves keep their place\nconst LEAGUES2="+J(L)+';\n'+s[i:];open(p,'w').write(s)
+    s=open(p).read();i=s.index('/*END LEAGUES*/');s=s[:i]+"// Women's leagues and domestic sides. Added after the internationals so older saves keep their place\nconst LEAGUES2="+J(L)+';\n// birth dates the player data does not have (data/born.txt)\nconst BORN='+J(dict(l.strip().split('|') for l in open(os.path.join(H,'born.txt')) if '|' in l))+';\n'+s[i:];open(p,'w').write(s)
 def main():
     p=os.path.join(H,'..','index.html');s=open(p).read();blk=s[s.index('/*PLAYERS*/'):s.index('/*END PLAYERS*/')]
     db={}
