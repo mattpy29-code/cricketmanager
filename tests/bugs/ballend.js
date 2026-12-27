@@ -21,7 +21,7 @@ const flat=p=>[Math.sin(p[2]),Math.cos(p[2]),p[3].pose.hip,...p[3].pose.chest,..
 const same=(a,b,why)=>{must(dist(a.o.eye,b.o.eye)<1e-6&&dist(a.o.at,b.o.at)<1e-6&&a.o.fov==b.o.fov,why+': camera');must(a.P.length==b.P.length,why+': people');a.P.forEach((p,i)=>{const q=b.P[i];must(Math.hypot(p[0]-q[0],p[1]-q[1])<.01&&p[3].cell===q[3].cell&&flat(p).every((v,j)=>Math.abs(v-flat(q)[j])<1e-6),why+': person '+i)})};
 const tally={};
 // plays n balls and looks at every moment of what follows each
-function walk(n,after){for(let i=0;i<n;i++){if(M.over||M.n&&M.in[1].b>200)fresh_(i%2?0:3,i%2);if(M.ask)askT(true);M.room=null;M.rv=null;replays=i%3==0;play();live_();if(!TL){if(!M.room&&!M.ask)throw Error('nothing follows '+kindOf());continue}after(TL,kindOf());TL=null;Q=[]}}
+function walk(n,after){for(let i=0;i<n;i++){if(M.over||M.n&&M.in[1].b>200)fresh_(i%2?0:3,i%2);if(M.ask)askT(true);M.room=null;M.rv=null;replays=i%3==0;play();live_();if(!TL){if(!M.room&&!M.ask)throw Error('nothing follows '+M.com);continue}after(TL,kindOf());TL=null;Q=[]}}
 let kinds={};
 test('every ball ends in the bowler\\'s hand, along a path without jumps, and nobody teleports',()=>{fresh_();walk(1500,(T,k)=>{kinds[k]=(kinds[k]||0)+1;const end=T.la+T.lb;let was=null;must(end<4,'too long: '+end+' for '+k);
 for(let s=0;s<=end+.02;s+=.02){const F=tlAt(T,s);if(!F.ball){must(T.six&&F.a,'no ball at '+s+' in '+k)}
