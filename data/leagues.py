@@ -110,6 +110,37 @@ def roles():
                 made.setdefault(q,(t,b+(h if b>40 else 0),w+(h if w>40 else 0)));row.append(q)
         out[cur].append([n,c,row])
     return out,made
+# women's one-day domestic: name, country, rounds, finals, month, day
+W2={'WAUS':['Australia',12,2,9,24],'WENG':['England',16,3,4,22],'WNZ':['New Zealand',10,2,11,20],'WIND':['India',6,4,12,12],'WPAK':['Pakistan',8,2,11,14],'WSA':['South Africa',10,2,10,10],'WWI':['West Indies',5,2,1,18],'WSL':['Sri Lanka',6,2,3,10],'WBAN':['Bangladesh',6,2,2,10],'WUSA':['United States',6,2,8,20]}
+WTIER={'B':(68,20),'W':(66,20),'A':(64,64),'F':(20,69),'S':(20,69)}
+def women2(rate):
+    """women2.txt: a rating from the women's table where there is one, otherwise a typical one for the role"""
+    import random
+    L=[];cur=None;rnd=random.Random(5);FN='Aditi,Bella,Chaya,Dilini,Esha,Farzana,Gayani,Hiruni,Isha,Jaya,Kavya,Lamia,Mithila,Nadia,Oshani,Priti,Rumana,Sadia,Tahmina,Yasodha'.split(',');LN='Abeyratne,Banu,Cooray,Dilshan,Ekanayake,Ferdousi,Gomes,Herath,Islam,Jahan,Karim,Liyanage,Munasinghe,Nahar,Parvin,Rashid,Sarkar,Tennakoon,Uddin,Wickrama'.split(',');seen=set()
+    for l in open(os.path.join(H,'women2.txt')):
+        l=l.strip()
+        if not l or l[0]=='#':continue
+        if l[0]=='[':
+            k,n=l[1:].split('] ');c=W2[k];cur=dict(k=k,n=n,f='OD',home=c[0],os=11,osq=99,rounds=c[1],fin=c[2],m=c[3],d=c[4],gap=4,y=2026 if c[3]>8 else 2027,w=1,dom=1,src='',t=[]);L.append(cur);continue
+        if l[0]=='=':cur['src']=l[1:];continue
+        n,col,pl=[x.strip() for x in l.split('|')];row=[]
+        for g in pl.split(';'):
+            t,names=g.split(':')
+            for q in names.split(','):
+                q=q.strip();r=rate.get(q)
+                if not r:b,w=WTIER[t];h=sum(map(ord,q))%7-3;r=(t,b+(h if b>40 else 0),w+(h if w>40 else 0))
+                row.append(f"{q} {r[0]}{r[1]}/{r[2]}")
+        for r in 'WBBBBBAAFFFSSB':
+            if len(row)>=14:break
+            if sum(x.split(' ')[-1][0]==r for x in row)>={'W':1,'B':6,'A':3,'F':3,'S':2}[r]:continue
+            while True:
+                q=rnd.choice(FN)+' '+rnd.choice(LN)
+                if q not in seen:break
+            seen.add(q);b,w=WTIER[r];row.append(f"{q}^ {r}{b-rnd.randint(0,5) if b>40 else 20}/{w-rnd.randint(0,5) if w>40 else 20}")
+        bw=sum(x.split(' ')[-1][0] in'AFS' for x in row)
+        if bw<5 or not any(x.split(' ')[-1][0]=='W' for x in row):print('check',cur['k'],n,'bowl',bw,len(row))
+        cur['t'].append([n,col,','.join(row)])
+    return L
 def more(J):
     """women's leagues and domestic sides, added after the men's T20 leagues are in the page"""
     p=os.path.join(H,'..','index.html');rate=table(extra.W);miss=[];L=[];w=squads('women.txt')
@@ -174,6 +205,7 @@ def more(J):
     for l in L:
         if l['k']=='ENG1O':l['src']='';l['t']=e[0]['t']+e[1]['t'];l['rounds']=9;l['m'],l['d'],l['k'],l['same']=7,24,'ENGO',1
     L[:]=[l for l in L if l['k']!='ENG2O']
+    L+=women2(rate)
     print('no rating:',sorted(set(miss)))
     s=open(p).read();i=s.index('/*END LEAGUES*/');s=s[:i]+"// Women's leagues and domestic sides. Added after the internationals so older saves keep their place\nconst LEAGUES2="+J(L)+';\n// birth dates the player data does not have (data/born.txt)\nconst BORN='+J(dict(l.strip().split('|') for l in open(os.path.join(H,'born.txt')) if '|' in l))+';\n'+s[i:];open(p,'w').write(s)
 def main():

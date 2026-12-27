@@ -4,8 +4,8 @@ let pw;try{pw=require('playwright')}catch(e){console.log('skipped: Playwright is
 let failed=0;const must=(v,m)=>{if(!v)throw Error(m)};
 (async()=>{const b=await pw.chromium.launch(),url='file://'+require('path').resolve(__dirname,'../../index.html');
 const test=async(name,fn,size=[1366,768])=>{const c=await b.newContext({viewport:{width:size[0],height:size[1]}}),p=await c.newPage(),errs=[];p.setDefaultTimeout(4000);p.on('pageerror',e=>errs.push(e.message));await p.route(/fonts\.g|tv-assets/,r=>r.abort());
-await p.addInitScript(()=>{let x=12345;Math.random=()=>(x=(x*1664525+1013904223)%4294967296)/4294967296});
-try{await p.goto(url);await fn(p);must(!errs.length,'page error: '+errs[0]);console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+String(e.message).split('\n')[0])}await c.close()};
+await p.addInitScript(()=>{try{localStorage.setItem('bbm1view','ground')}catch(e){}let x=12345;Math.random=()=>(x=(x*1664525+1013904223)%4294967296)/4294967296});
+try{await p.goto(url);await p.evaluate(()=>{menuV='car';draw()});await fn(p);must(!errs.length,'page error: '+errs[0]);console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+String(e.message).split('\n')[0])}await c.close()};
 // a new career in competition c, past the signing window
 const go=(p,c=0,o='')=>p.evaluate(`{S=null;M=null;MK=[];setComp(${c});pick=2;pmode=amode=false;multi=false;squads='real';cutOff=true;${o};start();if(S.win&&!window.keepWin)closeWin();scrollTo(0,0)}`);
 const btn=(p,t)=>p.locator('button',{hasText:t}).first();
@@ -53,5 +53,5 @@ await p.evaluate(()=>{switchTo(0);tab='Calendar';calM=mine_().find(f=>f.h==8||f.
 
 await test('Test squad screen: switching to a team that has no national squad goes Home',async p=>{await go(p,await p.evaluate(()=>COMPS.length-2),"newTeam();MK[0].n='Kings';mkI=-1;multi=true;manage=[2,100]");await p.evaluate(()=>{if(natOf(S.me)=='')switchTo(2);openSel()});await btn(p,'Kings').click();must(!/Everyone from  ?with/.test(await text(p)),'offers a squad for no country');must(await btn(p,'Play match').count(),'not on the Home screen')});
 
-await test('a save that cannot be read leads to the menu, not a blank page',async p=>{await go(p);await p.evaluate(()=>{const k=localStorage.getItem('bbm1last'),x=JSON.parse(localStorage.getItem(k));delete x.sq;localStorage.setItem(k,JSON.stringify(x))});await p.reload();must(/NEW CAREER/i.test(await text(p)),'blank page');await btn(p,'Continue').click();must(/could not be opened/.test(await text(p)),'Continue says nothing');await btn(p,'Start career').click();must(await p.evaluate(()=>!!S),'cannot start again')});
+await test('a save that cannot be read leads to the menu, not a blank page',async p=>{await go(p);await p.evaluate(()=>{const k=localStorage.getItem('bbm1last'),x=JSON.parse(localStorage.getItem(k));delete x.sq;localStorage.setItem(k,JSON.stringify(x))});await p.reload();must(/IMMORTALS/i.test(await text(p)),'blank page');await btn(p,'Continue').click();must(/could not be opened/.test(await text(p)),'Continue says nothing');await p.evaluate(()=>{menuV='car';draw()});await btn(p,'Start career').click();must(await p.evaluate(()=>!!S),'cannot start again')});
 await b.close();console.log(failed?failed+' failed':'all passed');process.exit(failed?1:0)})();

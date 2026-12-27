@@ -1,4 +1,4 @@
-# Cricket Manager
+# Cricket Immortals 27
 
 A browser cricket management and player career game. Unofficial fan project.
 
