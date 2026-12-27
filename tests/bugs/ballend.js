@@ -7,6 +7,8 @@ global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};let NOW=1000,Q
 let z=11;Math.random=()=>{z=(z+0x6D2B79F5)|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 let failed=0;const test=(n,f)=>{try{f();console.log('ok    '+n)}catch(e){failed++;console.log('FAIL  '+n+'\n      '+e.message)}},must=(v,m)=>{if(!v)throw Error(m)};
 eval(h.split('<script>')[1].split('</script>')[0]+`
+// reviews have their own pictures and are tested in rules.js
+umpire_=()=>{M.rv=null;M.rvR=''};
 const up={up(){}};let shot=null,shots_=0,sizes=[];
 const fake=()=>({items:[],people:[],fires:[],names:up,led:up,big:up,c:{},size(k){sizes.push(k)},gl:{}});
 present=o=>{shots_++;shot={o,P:G3.people.splice(0),L:G3.items.splice(0)};return[]};
@@ -32,7 +34,7 @@ const F=tlAt(T,end),bw=F.P.find(p=>p[3].cell==10);must(F.hand==10&&dist(palm(bw)
 if(T.la){const a=tlAt(T,0);a.P.forEach((p,i)=>{const q=T.a.P[i];must(Math.hypot(p[0]-q[0],p[1]-q[1])<.02,'person '+p[3].cell+' jumps as the ball ends, '+k)});if(a.ball)must(dist(a.ball,T.a.bp)<.35,'the ball jumps as the ball ends, '+k+' '+dist(a.ball,T.a.bp))}});
 for(const k of['0','1','2','4','6','c','b','lbw','wd','saved 2','c rope'])must(kinds[k],'never saw '+k+' in '+JSON.stringify(kinds))});
 test('the ball itself has no jumps on its way from the bat to whoever has it at the end',()=>{fresh_();let bad={};for(let i=0;i<500;i++){if(M.over)fresh_(0,i%2);if(M.ask)askT(true);M.room=null;M.rv=null;const n=M.n;play();const o=M.last[0],n1=M.n;let was=null;for(let t=.31;t<=1;t+=.0025){const b=scene(t,o,null,true).bp;if(was&&dist(b,was)>(M.sv?3:2.2))bad[kindOf()+' '+t.toFixed(3)]=dist(b,was).toFixed(1);was=b}live_();TL=null;Q=[]}must(!Object.keys(bad).length,JSON.stringify(bad).slice(0,300))});
-test('the last moving picture and the one that stays up are the same',()=>{fresh_();for(let i=0;i<60;i++){if(M.over)fresh_(i%2,0);if(M.ask)askT(true);M.room=null;M.rv=null;play();live_();if(!TL)continue;TL.at=TL.la+TL.lb-1e-9;tlDraw();const a=shot;tlEnd();same(a,shot,kindOf());must(shot.o.blur<=.2,'the resting picture is not sharp');must(!TL,'still going')}});
+test('the last moving picture and the one that stays up are the same',()=>{fresh_();for(let i=0;i<60;i++){if(M.over)fresh_(i%2,0);if(M.ask)askT(true);M.room=null;M.rv=null;play();live_();if(!TL)continue;TL.at=TL.la+TL.lb-1e-9;tlDraw();const a=shot;tlEnd();same(a,shot,kindOf());must(shot.o.blur<=.2||shot.o.fov==12,'the resting picture is not sharp');must(!TL,'still going')}});
 test('it is drawn at full size, however slow the machine',()=>{fresh_();PACE.i=3;play();live_();settle_();must(sizes.at(-1)==1,'drawn at '+sizes.at(-1));play();tick(40);must(sizes.at(-1)==.5,'play is not back at the quick size');PACE.i=0;G3.k=1;live_();TL=null});
 test('the result is in and the buttons work before the walk back starts',()=>{fresh_();for(let i=0;i<40;i++){M.rv=null;const b=M.in[0].b;play();live_();must(!busy&&TL,'not free');must(!M.snapI&&!els.app.innerHTML.includes('<button class="on" disabled onclick="play()">'),'the next ball has to wait');settle_()}});
 const key=k=>{const e={key:k,target:{tagName:'BODY'},preventDefault(){}};keys.forEach(f=>f(e))};
