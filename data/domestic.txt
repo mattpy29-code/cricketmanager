@@ -1,0 +1,20 @@
+# Domestic first-class and one-day sides. Same layout as squads.txt.
+[AUS]
+New South Wales | #5aa9e6 | Sean Abbott, Pat Cummins, Joel Davies, Ollie Davies, Ben Dwarshuis, Jack Edwards, Ryan Hadley, Liam Hatcher, Josh Hazlewood, Ryan Hicks, Bryce Jackson, Riley Kingsell, Sam Konstas, Nathan Lyon, Nic Maddinson, Jack Nisbet, Kurtis Patterson, Josh Philippe, Will Salzmann, Tanveer Sangha, Lachlan Shaw, Steve Smith, Mitchell Starc, Charlie Stobo, Adam Zampa, Charlie Anderson, Jake Scott, Harjas Singh
+Queensland | #7a1230 | Tom Balkin, Xavier Bartlett, Hugo Burdon, Jack Clayton, Cameron Gannon, Lachlan Hearne, Hayden Kerr, Marnus Labuschagne, Angus Lovell, Dylan McLachlan, Michael Neser, Jimmy Peirson, Matt Renshaw, Jem Ryan, Jack Sinfield, Mark Steketee, Tom Straker, Mitch Swepson, Callum Vidler, Hugh Weibgen, Tom Whitney, Jack Wildermuth, Oli Patterson
+South Australia | #c8102e | Wes Agar, Jordan Buckingham, Alex Carey, Brendan Doggett, Jake Fraser-McGurk, Matt Gilkes, Travis Head, Henry Hunt, Hanno Jacobs, Spencer Johnson, Jake Lehmann, Ben Manenti, Nathan McAndrew, Noah McFadyen, Nathan McSweeney, Harry Nielsen, Lloyd Pope, Henry Thornton, Campbell Thompson, Jason Sangha, Liam Scott, Mackenzie Harvey, Jerrssis Wadia, Jake Weatherald
+Tasmania | #0c6b3a | Marcus Bean, Gabe Bell, Jackson Bird, Iain Carlisle, Nikhil Chaudhary, Jake Doran, Nathan Ellis, Brad Hope, Caleb Jewell, Matt Kuhnemann, Raf MacMillan, Caelan Maladay, Ben McDermott, Riley Meredith, Lawrence Neil-Smith, Mitch Owen, Will Prestwidge, Nivethan Radhakrishnan, Jordan Silk, Billy Stanlake, Tim Ward, Beau Webster, Teague Wyllie, Aidan O’Connor
+Victoria | #1b2f6b | Austin Anlezark, Liam Blackford, Scott Boland, Dylan Brasher, Ashley Chandrasinghe, Harry Dixon, Sam Elliott, Peter Handscomb, Sam Harper, Marcus Harris, Campbell Kellaway, Blake Macdonald, Cam McClure, David Moody, Todd Murphy, Fergus O’Neill, Ollie Peake, Mitch Perry, Tyler Pearson, Tom Rogers, Will Sutherland, Doug Warren, Harry Hoekstra
+Western Australia | #e0a51b | Cameron Bancroft, Mahli Beardman, Hilton Cartwright, Cooper Connolly, Brody Couch, Joel Curtis, Kieran Elliott, Sam Fanning, Jayden Goodwin, Cameron Green, Aaron Hardie, Liam Haskett, Josh Inglis, Will Malajczuk, Lance Morris, Joel Paris, Jhye Richardson, Corey Rocchiccioli, Ashton Turner, Sam Whiteman, Albert Esterhuysen, Corey Wasley, Tom Murray
+[NZ]
+Auckland | #1763b6 | =SSM:Auckland Aces
+Canterbury | #c8102e | =SSM:Canterbury Kings
+Central Districts | #0c6b3a | =SSM:Central Stags
+Northern Districts | #e0761b | =SSM:Northern Brave
+Otago | #1f3f99 | =SSM:Otago Volts
+Wellington | #f0c419 | =SSM:Wellington Firebirds
+[SL]
+Colombo | #1f3f99 | Avishka Fernando, Ravindu Rasantha, Kavija Gamage, Dhananjaya Lakshan, Ranesh Silva, Charith Asalanka, Janith Liyanage, Sharujan Shanmuganathan, Dushan Hemantha, Kavishka Anjula, Prabath Jayasuriya, Nishan Peiris, Kasun Rajitha, Pramod Madushan, Nipun Premaratne, Chamod Battage, Nuwanidu Fernando, Tharindu Amarasinghe
+Dambulla | #e0761b | Lasith Croospulle, Nishan Madushka, Thanuka Dabare, Sahan Kosala, Dhananjaya de Silva, Akram Muthalib, Anjala Bandara, Vishad Randika, Raveen de Silva, Lahiru Samarakoon, Akila Dananjaya, Asitha Fernando, Vishwa Fernando, Mohamed Shiraz, Kavindu Pathiratne, Chamindu Wickramasinghe, Dasun Shanaka, Pavan Rathnayake, Sonal Dinusha
+Galle | #0c6b58 | Oshada Fernando, Sadeera Samarawickrama, Nipun Dhananjaya, Dinesh Chandimal, Niroshan Dickwella, Ahan Wickramasinghe, Pasindu Sooriyabandara, Ramesh Mendis, Muditha Lakshan, Dilum Sudeera, Vijayakanth Viyaskanth, Dilshan Madushanka, Isitha Wijesundara, Udith Madushan, Viran Chamuditha, Keshara Nuwantha, Milan Rathnayake
+Kandy | #7a1230 | Lahiru Udara, Navod Paranavithana, Pawantha Weerasinghe, Sohan de Livera, Ashen Bandara, Sahan Arachchige, Chamika Karunaratne, Wanuja Sahan, Jeffrey Vandersay, Tharindu Rathnayake, Lahiru Kumara, Shiran Fernando, Dulaj Samuditha, Shammu Ashan, Chamika Gunasekara, Kamil Mishara
