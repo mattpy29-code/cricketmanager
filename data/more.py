@@ -40,9 +40,10 @@ def main():
             teams[cur].append([n,c,','.join([W]+x_)]);continue
         row=[]
         for q in pl.split(','):
-            q=q.strip();o='*' if q[-1]=='*' else '';q=q.rstrip('*')
+            q=q.strip();o='*' if q[-1]=='*' else '';q=q.rstrip('*');q,_,role=q.partition('~')
             r=(wom if cur=='WNAT' else men).get(q) or rate.get(q) or (None if cur=='WNAT' else fc.get(q))
             if not r:miss.setdefault(cur,[]).append(q);continue
+            r=(role or r[0],)+r[1:]
             row.append(f"{q.replace(' (Pak)','')}{o} {r[0]}{r[1]}/{r[2]}")
         teams[cur].append([n,c,','.join(row)])
     for k,v in miss.items():print('no rating',k,', '.join(dict.fromkeys(v)))

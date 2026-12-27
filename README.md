@@ -155,3 +155,7 @@ them. Saves store the position in that list, so only add to the end.
   guesses. Sources: Wikipedia (International cricket in 2026-27 and in 2027), cricinfo.com results, theopenpress.in (table),
   thesportstak.com and dainikjagranmpcg.com (live scores). Tours after the 2027 Ashes are made by `testCal()`.
 - To refresh live Tests: add finished results to `PLAYED`, update `TAB1` and `TASOF`, and set `TLIVE` (empty list if none are on).
+
+## More competitions and nations
+`python3 data/leagues.py && python3 data/more.py` builds them. `data/more.txt` holds the squads and says where each list came from: ILT20 (Outlook India, Statz), CPL and European T20 Premier League (Wikipedia), Lanka Premier League (Wisden) and the ICC's lists for the 2026 men's and women's T20 World Cups. The T20 Blast, Syed Mushtaq Ali Trophy, National T20 Cup and CSA T20 Challenge use the domestic squads already in the game. Ratings for players new to the game are estimates (`data/more_ratings.txt`, `data/more_women.txt`).
+`data/looks.txt` holds general descriptions (hair, beard, complexion). No faces are copied.
