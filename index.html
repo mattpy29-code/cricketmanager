@@ -1696,7 +1696,8 @@ function tlAt(T,s){const inA=s<T.la,F=inA?T.a:T.b;let ball=null,hand=null;
 if(inA){const who=(c,q)=>tlA(T,T.a.P.find(p=>p[3].cell==c),q),P=T.a.P.map(p=>tlA(T,p,s));
 if(T.six);else if(T.a.hold==null&&s<T.tp)ball=T.a.bp;else if(T.o=='W'||T.rc==null||s<T.tr){hand=T.g;ball=palm(who(T.g,s));if(T.a.hold==null)ball=mix3(T.a.bp,ball,ease((s-T.tp)/.08))}
 else{const k=(s-T.tr)/T.du;if(k<1||T.fly!=null)ball=thrown(palm(who(T.g,T.tr)),T.fly!=null?[T.post[0],1.2,T.post[1]]:palm(who(T.rc,T.tr+T.du)),k,T.du);else{hand=T.rc;ball=palm(who(T.rc,s))}}
-const e=ease(s/.7);let at,fov;if(T.o=='W'){at=mix3(F.at,[T.H[0]*.8,.9,T.H[1]*.9],ease(s/1.3));fov=lerp(F.fov,Math.min(F.fov*1.15,11),ease(s/1.3))}
+const e=ease(s/.7);let at,fov;if(T.o=='W'&&T.k=='c'&&Math.hypot(F.eye[0]-T.H[0],F.eye[2]-T.H[1])<34){// close up on the rope: stay with him
+const c=who(T.g,s);at=mix3(F.at,[c[0],1.75,c[1]],e);fov=lerp(F.fov,Math.min(F.fov,13),e)}else if(T.o=='W'){at=mix3(F.at,[T.H[0]*.8,.9,T.H[1]*.9],ease(s/1.3));fov=lerp(F.fov,Math.min(F.fov*1.15,11),ease(s/1.3))}
 else if(T.six){at=F.at;fov=F.fov}else{const g=[T.spot[0],.9,T.spot[1]],near=Math.min(F.fov,Math.max(7.4,F.fov*.62));at=mix3(F.at,mix3(F.at,g,.85),e);fov=lerp(F.fov,near,e);if(T.rc!=null&&T.fly==null){const k=ease((s-T.tr+.06)/(T.du+.12));at=mix3(at,[T.post[0],1,T.post[1]],k);fov=lerp(fov,Math.min(near,8.4),k)}}
 return{a:1,P,L:F.L,ball,hand,eye:F.eye,at,fov,team:F.team}}
 s=Math.min(T.lb,s-T.la);const bw=T.b.P.find(p=>p[3].cell==10);T.mk=[bw[0],bw[1]];T.none=!!M.over;const src=T.six?T.b.P.find(p=>p[3].seed==.61&&p[3].cell==null):T.b.P.find(p=>p[3].cell==T.rel);T.src=[src[0],src[1]];
