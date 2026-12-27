@@ -5,7 +5,9 @@ Everyone in RATE below is my own estimate. Players I know little about sit near 
 Test ratings are separate estimates (TEST), so white-ball specialists are not good Test players just by name.
 """
 from adjust import adjust
-import json,os,re
+import json,os,re,subprocess,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import extra
 H=os.path.dirname(os.path.abspath(__file__))
 ALIAS={'Shaheen Afridi':'Shaheen Shah Afridi','Salman Agha':'Salman Ali Agha','Allah Ghazanfar':'AM Ghazanfar','Varun Chakravarthy':'Varun Chakaravarthy','Mitchell Owen':'Mitch Owen','Mohammad Wasim Jr':'Mohammad Wasim','Will O\u2019Rourke':'Will O\u2019Rourke'}
 # role and rating (batting/bowling): names
@@ -67,6 +69,113 @@ CFG={'IPL':['Indian Premier League','T20','India',4,8,14,4,3,20,4],'HUN':['The H
 # first year of each competition's next season
 YEAR={'SSM':2026,'BPL':2026}
 ORDER=['IPL','HUN','SSM','BPL','SA20','PSL','MLC','WIB']
+# women: name, format, home, overseas in side and squad, matches, finals, month, day, gap
+WCFG={'WBBL':["Women's Big Bash",'T20','Australia',3,5,10,4,11,9,3],'WPL':["Women's Premier League",'T20','India',4,7,8,3,1,14,3],'WHUN':["Women's Hundred",'H','England',4,6,8,3,7,21,3],'WCPL':['Women\'s Caribbean Premier League','T20','West Indies',4,7,6,2,8,20,3],'WSSM':["Women's Super Smash",'T20','New Zealand',2,3,10,3,12,26,3]}
+# domestic: country, first-class name, one-day name, days, matches, month, day
+DCFG={'AUS':['Australia','Sheffield Shield','One-Day Cup',4,10,10,4],'ENG1':['England','County Championship Division One','One-Day Cup',4,14,4,3],'ENG2':['England','County Championship Division Two','',4,14,4,3],
+'IND':['India','Ranji Trophy','Vijay Hazare Trophy',4,9,10,11],'PAK':['Pakistan','Quaid-e-Azam Trophy','Pakistan One-Day Cup',4,7,11,6],'SA':['South Africa','4-Day Series','One-Day Cup',4,7,10,30],
+'NZ':['New Zealand','Plunket Shield','Ford Trophy',4,10,11,5],'WI':['West Indies','West Indies Championship','Super50 Cup',4,10,4,12],'SL':['Sri Lanka','National Super League 4-Day','National Super League One-Day',4,6,3,6],
+'BAN':['Bangladesh','National Cricket League','National One-Day League',4,7,10,3],'USA':['United States','Minor League Cricket','',0,7,9,17]}
+def table(txt):
+    r={}
+    for l in txt.strip().split('\n'):
+        k,names=l.split(': ',1);t,q=k.split();b,w=map(int,q.split('/'))
+        for n in names.split(','):
+            tt=t
+            if n[-2]=='*':n,tt=n[:-2],n[-1]
+            assert n not in r,('rated twice',n);r[n]=(tt,b,b-6 if tt=='A' and t=='B' else w)
+    return r
+def squads(f):
+    out={};cur=None
+    for l in open(os.path.join(H,f)):
+        l=l.strip()
+        if not l or l[0]=='#':continue
+        if l[0]=='[':cur=l[1:-1];out[cur]=[];continue
+        n,c,pl=[x.strip() for x in l.split('|')];out[cur].append([n,c,[x.strip() for x in pl.split(',')]])
+    return out
+TIER={'B':((77,20),(72,20),(66,20)),'W':((76,20),(71,20),(65,20)),'A':((74,73),(68,69),(62,64)),'F':((25,79),(20,73),(17,67)),'S':((25,78),(20,72),(17,66))}
+def roles():
+    """domestic2.txt: squads with a role for everyone. Anyone without a rating anywhere else gets one from his role and tier"""
+    out={};made={};cur=None
+    for l in open(os.path.join(H,'domestic2.txt')):
+        l=l.strip()
+        if not l or l[0]=='#':continue
+        if l[0]=='[':cur=l[1:-1];out[cur]=[];continue
+        n,c,pl=[x.strip() for x in l.split('|')];row=[]
+        for g in pl.split(';'):
+            if ':' not in g:continue
+            t,names=g.split(':')
+            for q in names.split(','):
+                q=q.strip();k=0 if q[-1]=='+' else 2 if q[-1]=='-' else 1;q=q.rstrip('+-');b,w=TIER[t][k];h=sum(map(ord,q))%5-2
+                made.setdefault(q,(t,b+(h if b>40 else 0),w+(h if w>40 else 0)));row.append(q)
+        out[cur].append([n,c,row])
+    return out,made
+def more(J):
+    """women's leagues and domestic sides, added after the men's T20 leagues are in the page"""
+    p=os.path.join(H,'..','index.html');rate=table(extra.W);miss=[];L=[];w=squads('women.txt')
+    for k,c in WCFG.items():
+        T=[]
+        for n,col,pl in w[k]:
+            row=[]
+            for q in pl:
+                m=q.rstrip('*');r=rate.get(m)
+                if not r:miss.append(m);continue
+                row.append(f"{q} {r[0]}{r[1]}/{r[2]}")
+            T.append([n,col,','.join(row)]);bw=sum(x.split(' ')[-1][0] in'AFS' for x in row)
+            if bw<5 or not any(x.split(' ')[-1][0]=='W' for x in row) or sum('*' not in x for x in row)<11-c[3]:print('check',k,n,'bowl',bw,len(row))
+        L.append(dict(k=k,n=c[0],f=c[1],home=c[2],os=c[3],osq=c[4],rounds=c[5],fin=c[6],m=c[7],d=c[8],gap=c[9],y=2026 if k in('WBBL','WSSM') else 2027,w=1,t=T))
+    # domestic: known Test ratings first, then the first-class table, then worked out from the T20 rating by the page's own rates()
+    fc=table(extra.FC);test={}
+    for t in TEST:
+        for x in t[2].split(','):
+            m=re.match(r"(.+) ([BWAFS])(\d+)/(\d+)$",x);test[m[1]]=(m[2],int(m[3]),int(m[4]))
+    d=squads('domestic.txt');raw={}
+    guess,made=roles()
+    for k in guess:d[k]=guess[k]
+    for l in open(os.path.join(H,'squads.txt')):
+        if '|' in l and l[0]!='#':a=l.split('|');raw[a[0].strip()]=[x.strip() for x in a[2].split(',')]
+    need=set()
+    for k in d:
+        for t in d[k]:
+            if t[2] and t[2][0].startswith('='):t[2]=[x.replace(' (NZ)','') for x in raw[t[2][0].split(':')[1]]]
+            t[2]=[ALIAS.get(x,x) for x in t[2]];need|=set(t[2])
+    need=[n for n in need if n not in test and n not in fc]
+    js="""const h=require('fs').readFileSync(process.argv[1],'utf8');const ctx=new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true});const els={};global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>ctx})};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};global.performance={now:()=>0};console.warn=()=>{};eval(h.split('<script>')[1].split('</script>')[0]+';const D=db(),o={};for(const n of JSON.parse(process.argv[2]))if(D.T20[n]){const[b,w]=D.T20[n];o[n]=[D.t[n],...rates(n,{n,t:D.t[n],bat:b,bowl:w}).T]}process.stdout.write(JSON.stringify(o))')"""
+    got=json.loads(subprocess.run(['node','-e',js,p,json.dumps(need)],capture_output=True,text=True,check=True).stdout)
+    for k,c in DCFG.items():
+        T=[]
+        for n,col,pl in d[k]:
+            row=[]
+            for m in pl:
+                r=test.get(m) or fc.get(m) or got.get(m) or made.get(m)
+                if not r:miss.append(m);continue
+                row.append(f"{m} {r[0]}{r[1]}/{r[2]}")
+            bw=sum(x.split(' ')[-1][0] in'AFS' for x in row)
+            if k!='USA' and (bw<5 or not any(x.split(' ')[-1][0]=='W' for x in row) or len(row)<13):print('check',k,n,'bowl',bw,len(row))
+            T.append([n,col,','.join(row)])
+        if k=='USA':
+            # no published rosters for most sides: made-up players, marked ^, fill each one to 15
+            import random
+            rnd=random.Random(7);FN='Aarav,Blake,Cody,Dhruv,Elan,Farhan,Garrett,Hari,Imran,Jordan,Kunal,Landon,Mihir,Nolan,Omar,Pranav,Reid,Sahil,Trevor,Usman,Vikram,Wesley,Yash,Zach'.split(',');LN='Ashworth,Bhandari,Calloway,Desrosiers,Ellery,Fairbanks,Gokhale,Hollis,Iyengar,Jamison,Kothari,Lindqvist,Mathur,Nagpal,Oakley,Pendleton,Qureshi,Ramaswamy,Sandoval,Thakkar,Underhill,Venkat,Whitlock,Zaman'.split(',');seen=set()
+            for t in T:
+                row=[x for x in t[2].split(',') if x]
+                for r in 'WBBBBBAAAFFFSSF':
+                    if len(row)>=15:break
+                    if sum(x.split(' ')[-1][0]==r for x in row)>={'W':1,'B':5,'A':4,'F':4,'S':2}[r]:continue
+                    while True:
+                        n=rnd.choice(FN)+' '+rnd.choice(LN)
+                        if n not in seen:break
+                    seen.add(n);v=rnd.randint(60,70);row.append(f"{n}^ {r}{v if r in'BWA' else 20}/{v if r in'AFS' else 20}")
+                t[2]=','.join(row)
+            L.append(dict(k='USAT',n=c[1],f='T20',home=c[0],dom=1,os=11,osq=99,rounds=c[4],fin=4,m=c[5],d=c[6],gap=3,y=2027,fill=1,t=T));continue
+        L.append(dict(k=k+'F',n=c[1],f='FC',home=c[0],dom=1,days=c[3],os=11,osq=99,rounds=c[4],fin=2,m=c[5],d=c[6],gap=9,y=2026 if c[5]>8 else 2027,t=T))
+        L.append(dict(k=k+'O',n=c[2],f='OD',home=c[0],dom=1,os=11,osq=99,rounds=max(6,c[4]-3),fin=2,m=c[5],d=c[6]+2,gap=5,y=2026 if c[5]>8 else 2027,src=k+'F',t=[]))
+    e=[l for l in L if l['k'] in('ENG1F','ENG2F')]
+    for l in L:
+        if l['k']=='ENG1O':l['src']='';l['t']=e[0]['t']+e[1]['t'];l['rounds']=9;l['m'],l['d'],l['k'],l['same']=7,24,'ENGO',1
+    L[:]=[l for l in L if l['k']!='ENG2O']
+    print('no rating:',sorted(set(miss)))
+    s=open(p).read();i=s.index('/*END LEAGUES*/');s=s[:i]+"// Women's leagues and domestic sides. Added after the internationals so older saves keep their place\nconst LEAGUES2="+J(L)+';\n'+s[i:];open(p,'w').write(s)
 def main():
     p=os.path.join(H,'..','index.html');s=open(p).read();blk=s[s.index('/*PLAYERS*/'):s.index('/*END PLAYERS*/')]
     db={}
@@ -107,4 +216,5 @@ def main():
     a,b='/*LEAGUES*/\n','/*END LEAGUES*/'
     if a not in s:s=s.replace('/*END PLAYERS*/\n','/*END PLAYERS*/\n'+a+b+'\n',1)
     i=s.index(a)+len(a);s=s[:i]+js+s[s.index(b):];open(p,'w').write(s);print(len(js),'characters,',sum(len(t[2].split(',')) for l in L for t in l['t']),'squad places')
+    more(J)
 if __name__=='__main__':main()
