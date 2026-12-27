@@ -46,7 +46,9 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
   `?season=` returns a whole season. The table is worked out from the results, and ESPN's own points and run rate are used when they
   cover the same matches. `goReal` starts a career from a season that still has league matches to play. `takeTests` keeps
   `TCAL`, `TTAB` and `TLIVE` up to date from the World Test Championship, so they need no pasting. ESPN has no West Indies
-  Breakout League. International T20 and one-day leagues are made up for the game, so only their live matches are shown.
+  Breakout League. The women's Caribbean league, the South African, Pakistani, Sri Lankan and Bangladeshi leagues
+  missing from `SEAID` and Minor League Cricket were not found either. The Quaid-e-Azam Trophy gets a new number every season.
+  Leagues with groups or their own points show the official table (`seaOff`) and have no real-season career. International T20 and one-day leagues are made up for the game, so only their live matches are shown.
 - Leading players (`stats.json` on the `live` branch) are counted by `data/scores.mjs` from each scorecard.
 - The Hundred is counted in fives: ESPN's 16.4 is 84 balls.
 - Use `site.web.api.espn.com`: `site.api.espn.com` refuses requests from web pages. The feed is not an official,
