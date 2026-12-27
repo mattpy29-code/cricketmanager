@@ -5,14 +5,14 @@ Results: home score/wickets, away score/wickets, winner. Teams are listed home f
 import json,os
 T=dict(AS=0,BH=1,HH=2,MR=3,MS=4,PS=5,SS=6,ST=7)
 FIX="""1212 MR PS,1215 BH SS,1216 ST AS,1217 HH BH,1218 MS AS,1219 ST SS,1220 PS HH,1221 MS BH,1222 SS MR,1223 AS ST,1224 MR HH,1226 SS BH,1226 PS MS,1227 ST MR,1228 BH AS,1229 HH MS,1230 PS ST,1231 AS MS,0101 MR SS,0101 BH HH,0102 ST PS,0103 SS AS,0104 MS MR,0104 PS BH,0105 HH ST,0106 AS MR,0107 MS SS,0108 BH PS,0109 HH AS,0110 SS PS,0110 MR BH,0111 ST MS,0112 AS HH,0113 PS MR,0114 MS HH,0115 SS ST,0116 AS PS,0116 MR MS,0117 HH SS,0117 BH ST"""
-LIVE=dict(asOf='27 Dec 2026, about 11:50 am Perth time',date='1227',
- res=[[163,6,164,6,'PS'],[169,10,225,4,'SS'],[205,8,223,3,'AS'],[157,8,158,5,'BH'],[157,5,155,5,'MS'],[163,6,163,7,'ST'],[131,4,130,10,'PS'],[149,10,152,5,'BH'],[203,8,228,9,'MR'],[135,6,133,9,'AS'],[134,4,153,8,'MR'],[169,7,142,6,'SS'],[148,8,179,9,'MS']],
- # net run rates after match 13: ESPN and khelnow.com
- nrr=dict(AS=.553,BH=-.737,HH=-1.397,MR=.343,MS=.352,PS=.735,SS=.688,ST=-.653),
- runs={'Josh Philippe':204,'Jake Fraser-McGurk':179,'Shai Hope':136,'Mark Chapman':110,'Matt Short':107},
- wkts={'Lance Morris':11,'Haris Rauf':9,'Ben Dwarshuis':9,'Jack Edwards':8,'Thomas Rogers':0,'Tom Rogers':6,'Callum Vidler':6,'Spencer Johnson':6},
+LIVE=dict(asOf='27 Dec 2026, about 11:20 pm Perth time',date='1227',
+ res=[[163,6,164,6,'PS'],[169,10,225,4,'SS'],[205,8,223,3,'AS'],[157,8,158,5,'BH'],[157,5,155,5,'MS'],[163,6,163,7,'ST'],[131,4,130,10,'PS'],[149,10,152,5,'BH'],[203,8,228,9,'MR'],[135,6,133,9,'AS'],[134,4,153,8,'MR'],[169,7,142,6,'SS'],[148,8,179,9,'MS'],[176,7,141,10,'ST']],
+ # net run rates after match 14: ESPN
+ nrr=dict(AS=.553,BH=-.737,HH=-1.397,MR=-.217,MS=.352,PS=.735,SS=.688,ST=-.009),
+ runs={'Jake Fraser-McGurk':208,'Josh Philippe':204,'David Warner':142,'Shai Hope':136,'Michael Bracewell':114},
+ wkts={'Lance Morris':11,'Haris Rauf':9,'Ben Dwarshuis':9,'Jack Edwards':8,'Thomas Rogers':0,'Tom Rogers':7,'Trent Boult':6,'Daniel Sams':6,'Callum Vidler':6,'Spencer Johnson':6},
  # matches still to miss (estimates unless out for the season = 99), and why
- out={'Harjas Singh':[99,'Out for season'],'Henry Thornton':[3,'Knee'],'Thomas Kelly':[1,'Concussion'],'Marcus Stoinis':[99,'Out for season'],'Campbell Kellaway':[99,'Out for season'],'Mark Steketee':[99,'Out for season'],'Ryan Hadley':[99,'Out for season'],'Jason Behrendorff':[99,'Out for season'],'Ollie Peake':[2,'Ankle'],'Nathan Ellis':[2,'Side strain'],'Corey Rocchiccioli':[3,'Finger'],'Xavier Bartlett':[2,'Knee'],'Jafer Chohan':[6,'Facial fracture'],'Ollie Davies':[2,'Hamstring'],'Matt Kuhnemann':[1,'Hamstring'],'Caleb Jewell':[1,'Shoulder'],'Mitch Owen':[1,'Ankle'],'Riley Meredith':[1,'Back muscle'],'Will Salzmann':[1,'Hamstring'],'Tom Whitney':[1,'Quad'],'Brody Couch':[1,'Pectoral'],'Joel Paris':[1,'Hamstring'],'Sam Fanning':[1,'Hamstring']},
+ out={'Harjas Singh':[99,'Out for season'],'Henry Thornton':[3,'Knee'],'Thomas Kelly':[1,'Concussion'],'Marcus Stoinis':[99,'Out for season'],'Campbell Kellaway':[99,'Out for season'],'Mark Steketee':[99,'Out for season'],'Ryan Hadley':[99,'Out for season'],'Jason Behrendorff':[99,'Out for season'],'Ollie Peake':[1,'Ankle'],'Nathan Ellis':[2,'Side strain'],'Corey Rocchiccioli':[3,'Finger'],'Jafer Chohan':[6,'Facial fracture'],'Ollie Davies':[2,'Hamstring'],'Matt Kuhnemann':[1,'Hamstring'],'Caleb Jewell':[1,'Shoulder'],'Mitch Owen':[1,'Ankle'],'Riley Meredith':[1,'Back muscle'],'Will Salzmann':[1,'Hamstring'],'James Bazley':[1,'Groin'],'Usman Khawaja':[1,'Unavailable'],'Tom Whitney':[1,'Quad'],'Brody Couch':[1,'Pectoral'],'Joel Paris':[1,'Hamstring'],'Sam Fanning':[1,'Hamstring']},
  # a match in progress: fixture number, team batting, score, and tgt (the target) if it is the second innings. Set to None when nothing is on.
  now=None)
 # Test cricket: order of nations as in TEST in leagues.py. PLAYED and TABLE hold what has really happened.
