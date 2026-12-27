@@ -8,7 +8,7 @@ let sd=7;Math.random=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=
 let failed=0;global.test=(name,fn)=>{try{sd=7;fn();console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+e.message)}};
 global.must=(v,msg)=>{if(!v)throw Error(msg)};
 eval(h.split('<script>')[1].split('</script>')[0]+`
-const go_=(c,p=0,o={})=>{S=null;M=null;MK=o.MK||[];mkI=-1;mkC=null;setComp(c);pick=p;squads=o.auction?'auction':'real';pmode=!!(o.player||o.agent);amode=!!o.agent;preal=o.real||'';pname='Al';multi=!!o.multi;manage=o.multi||[];liveStart=!!o.live;cutOff=true;start();if(S.auc&&!o.open)autoAuction();if(S.win&&!o.open)closeWin();S.sack=false};
+const go_=(c,p=0,o={})=>{S=null;M=null;MK=o.MK||[];mkI=-1;mkC=null;setComp(c);pick=p;squads=o.auction?'auction':'real';pmode=!!(o.player||o.agent);amode=!!o.agent;preal=o.real||'';pname='Al';multi=!!o.multi;manage=o.multi||[];liveStart=!!o.live;cutOff=true;menuV='car';start();if(S.auc&&!o.open)autoAuction();if(S.win&&!o.open)closeWin();S.sack=false};
 const team_=(n,o={})=>{newTeam();const d=MK.pop();mkI=-1;return{...d,n,...o}},T_=COMPS.findIndex(c=>c.f=='T'),SS_=COMPS.findIndex(c=>c.n=='Super Smash');
 const twice_=()=>{const n=[...S.sq.flat(),...(S.free||[])].map(p=>p.n);return n.filter((x,i)=>n.indexOf(x)!=i)};
 // press the button with this label on the current page, the way a browser would
