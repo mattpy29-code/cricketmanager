@@ -42,6 +42,6 @@ career(0);S.sq.flat().forEach(p=>p.run=2);match(0);ok(M.x.flat().every(p=>!p.run
 {career(0);S.xi=best(S.me);const x=myXI(),wk=x.find(p=>p.t=='W'),alt=x.find(p=>p.t=='B'&&p!=x[0]);S.wkp=alt.n;S.db=x.filter(p=>p.t=='B'&&p!=alt)[0].n;S.df=S.sq[S.me].find(p=>!x.includes(p)&&!gone(p)).n;toMatch();begin(M,1);G3={items:[],people:[]};let l;const l0=letters;letters=v=>{l=v;throw Error('stop')};try{scene(0,0)}catch(e){if(e.message!='stop')console.log(e.stack.slice(0,300))}letters=l0;G3=null;
 ok(l&&l[9].n==alt.n,'the keeper you chose keeps wicket on TV',l&&l[9].n);ok(l&&l.some(p=>p.n==S.df)&&!l.slice(0,11).some(p=>p.n==S.db)&&new Set(l).size==13,'the designated fielder is in the field, the designated batter is not')}
 // ---- scenes
-{career(10);match(0);const w=shots();ok(/^Good morning/.test(w[0].say[1]),'a Test does not start in the evening',w[0].say[1]);
+{career(10);match(0);const w=shots();ok(/AllStar TV/.test(w[0].say[1])&&/^Good morning/.test(w[1].say[1])&&!/evening/.test(w[0].say[1]),'a Test does not start in the evening',w[1].say[1]);
 cutOff=false;const r=requestAnimationFrame;let steps=[];requestAnimationFrame=f=>steps.push(f);startCut();steps[0](100);const said=$('cap').innerHTML;setVoice();ok(els.app.innerHTML.includes(said)&&said.length>20,'the caption stays when commentary is switched during a scene',said);endCut();requestAnimationFrame=r;setVoice()}
 process.exit(bad_?1:0)`);
