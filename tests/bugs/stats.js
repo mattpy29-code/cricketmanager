@@ -1,0 +1,11 @@
+// Season figures, votes and awards. Run: node tests/bugs/stats.js
+const h=require('fs').readFileSync(__dirname+'/../../index.html','utf8'),src=h.split('<script>')[1].split('</script>')[0];
+const ctx=new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true}),els={},store={};
+global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>ctx})};global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
+global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9000);global.scrollTo=()=>{};console.warn=()=>{};
+let failed=0;global.test=(n,f)=>{try{f();console.log('ok    '+n)}catch(e){failed++;console.log('FAIL  '+n+'\n      '+(e.stack||e).slice(0,400))}};global.must=(v,m)=>{if(!v)throw Error(m)};
+eval(src+`
+cutOff=true;hands=false;const html=()=>String(els.app.innerHTML),look=w=>{draw();const m=html().match(/.{60}(undefined|NaN|\\[object).{40}/);must(!m,w+' '+(m||[])[0])};
+const legal_=x=>x.length==11&&x.some(p=>p.t=='W')&&x.filter(p=>'AFS'.includes(p.t)).length>=5&&new Set(x.map(p=>p.n)).size==11;
+test('figures add up in T20, 100-ball, one-day and Test cricket, and awards come once a season',()=>{for(const c of[0,COMPS.findIndex(c=>c.k=='HUN'),COMPS.findIndex(c=>c.f=='T'),COMPS.findIndex(c=>c.k=='WBBL')]){S=null;M=null;pmode=amode=false;setComp(c);pick=0;let n=0,runs=0;const a0=after;after=m=>{n++;for(const I of m.in)if(!I.so)for(const k in I.sc)runs+=I.sc[k];return a0(m)};start();S.sack=false;for(let y=0;y<2;y++){if(S.win)closeWin();S.sack=false;let g=0;simSeason();look(C().n);if(S.fired)break;must(S.champ!=null,'no champion');const st=Object.values(S.st);must(st.reduce((a,e)=>a+e.v,0)==n*6,'votes '+st.reduce((a,e)=>a+e.v,0)+' for '+n);must(st.reduce((a,e)=>a+e.r,0)==runs,'runs '+st.reduce((a,e)=>a+e.r,0)+' '+runs);tab='Stats';look('stats');must(/Awards night/.test(html())&&/Gold hat/.test(html()),'no awards');must(S.hall.length==y+1&&S.hall[0].x.length==11);must(S.pm);tab='Home';look('home');if(y==0)console.log('       '+C().n+': '+JSON.stringify(S.hall[0].v)+JSON.stringify(S.hall[0].r)+JSON.stringify(S.hall[0].w)+' save '+Math.round(JSON.stringify(S).length/1024)+' KB');n=runs=0;nextSeason();tab='Stats';look('new season')}after=a0}S=null});
+`);process.exit(failed?1:0);
