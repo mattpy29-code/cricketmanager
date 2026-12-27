@@ -31,7 +31,8 @@ STAT.SSM={y:2025,p:{'Tim Robinson':['Wellington',222,150,0,0,0],'A Bowler':['Ota
 // any match of a season can be opened
 {const m=REAL.SSM.l.find(m=>m.win>=0),v=seaFind(m.id);eq(v.ti,m.i,'found');lvStart(v,1);let g=0;while(!M.over&&g++<900){M.room=null;ball(M)}ok(/The real match/.test(lvOver()),'result');leaveScn(false)}
 // What's new
-ok(NEWS.every((n,i)=>!i||+n[0]<+NEWS[i-1][0])&&NEWS.every(n=>n[2].length),'newest first');S=null;newsOpen=true;draw();ok(els.app.innerHTML.includes(NEWS[0][2][0]),'log shown');newsOpen=false;draw();ok(els.app.innerHTML.includes("What's new"),'link shown');
+const ver=n=>n[0].split('.').reduce((a,x)=>a*1000+ +x,0);
+ok(NEWS.every((n,i)=>!i||ver(n)<ver(NEWS[i-1]))&&NEWS.every(n=>n[2].length),'newest first');S=null;newsOpen=true;draw();ok(els.app.innerHTML.includes(NEWS[0][2][0]),'log shown');newsOpen=false;draw();ok(els.app.innerHTML.includes("What's new"),'link shown');
 // Tests: results, table and a match in progress come from the feed, and a career can pick that match up
 (async()=>{const c=at_('T');setComp(c);const l=readSea(c,Q.T),real=getJ;getJ=async(u,k)=>{const id=/event=(\\d+)/.exec(u||'')?.[1];return id&&J.d[id]?copy(J.d[id]):null};await takeTests(c,l,Q.Tt);getJ=real;put_('T',l);
 eq(TTAB[1][0][4],112,'Australia points');ok(TCAL.filter(q=>q[3]!=null).length>=14,'results in');ok(TCAL.every((q,k)=>q[3]==null||q[3]==-1||q[3]==q[1]||q[3]==q[2]),'winners played');eq(TLIVE.m.length,2,'two Tests on');eq([TLIVE.m[0].s,TLIVE.m[0].w].join('/'),'81/3','score');S=null;draw();fine('Test start');
