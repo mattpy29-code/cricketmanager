@@ -9,6 +9,7 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 
 ## Test
 - `node tests/bugs/live.js`: joining real matches, from a saved copy of the feed (`tests/data/feed.json`).
+- `node tests/bugs/real.js`: real seasons and careers started from them, from saved results (`tests/data/seasons.json`).
 - `node tests/basics.js`: a second or two. Every screen, scores, saves, player models. Run it after any change.
 - `node tests/smoke.js`: longer. Plays whole seasons.
 
@@ -41,6 +42,13 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
   `joinLive` fetches that match's scorecard, `readDetail` reads it, `realInn` puts the real XIs, batters, bowlers and
   figures into the match. Without a scorecard it starts from the score alone and says so. Players the game has no ratings for
   get estimates and are named on screen.
+- Real seasons (`REAL`, `loadSea`, `readSea`, `seaTab`, `seaBox`): `SEAID` holds ESPN's number for each league. One request with
+  `?season=` returns a whole season. The table is worked out from the results, and ESPN's own points and run rate are used when they
+  cover the same matches. `goReal` starts a career from a season that still has league matches to play. `takeTests` keeps
+  `TCAL`, `TTAB` and `TLIVE` up to date from the World Test Championship, so they need no pasting. ESPN has no West Indies
+  Breakout League. International T20 and one-day leagues are made up for the game, so only their live matches are shown.
+- Leading players (`stats.json` on the `live` branch) are counted by `data/scores.mjs` from each scorecard.
+- The Hundred is counted in fives: ESPN's 16.4 is 84 balls.
 - Use `site.web.api.espn.com`: `site.api.espn.com` refuses requests from web pages. The feed is not an official,
   documented one, so it could change. If it cannot be reached the page uses the copy that `data/scores.mjs` puts in the `live`
   branch (GitHub Action, about every 10 minutes), and shows the time of that copy.
@@ -81,6 +89,11 @@ Create a team on the start screen: badge (shape, symbol, up to four letters), ki
 several teams at once. All typed names go through the word filter `bad()` in `index.html`. Both word lists are lightly
 scrambled so they are not readable in the source. Add good names it blocks, or bad ones it misses, to the tests.
 Leagues with an extra team use a generated fixture list, so the real fixtures and Live start need the usual eight clubs.
+
+## Every version
+Add an entry at the top of `NEWS` in `index.html` (What's new, linked from the foot of the start screen and the Options tab): the next
+number, the date and what a player will notice, in plain words. The website https://cricket-manager.benpy29.workers.dev serves
+`main`, so a push is live there within minutes: run the tests first.
 
 ## Refreshing the live data (optional now: results and scores come from the feed)
 1. Edit `LIVE` in `data/live.py`: add finished results in fixture order (home runs, wickets, away runs, wickets, winner),
