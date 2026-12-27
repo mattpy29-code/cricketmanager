@@ -17,7 +17,7 @@ const DIRS=[[/straight down the ground|past the bowler|dead straight|long-on/,a=
 for(const[c,games]of[[0,6],[3,6],[10,1],[11,1]])for(let g=0;g<games;g++){career(c,g%6);match(g%2);let k=0;while(!M.over&&k++<900){if(M.ask){askT(true);continue}M.room=null;const n=M.n,I=M.in[n],p=I.bat[I.on];M.plan=Math.floor(R()*5)-1;M.bp=Math.floor(R()*4);const team=CLUBS[I.t][0],foe_=CLUBS[field(M).t][0],plan=M.plan;shown=[];words=[];play();const q=M.now[2],run=M.last[0]=='W'?q.run-1:0;
 const T=M.talk.map(x=>x[1]).join(' '),at=C().n+' '+team+' '+I.s+'/'+I.w+' '+ovs(I.b)+': '+T,out=M.last[0]=='W',done=I.w>9||I.b>=F_().lim||M.over;
 if(/undefined|NaN|null|\\\$\\{|  /.test(T))wrong('hole',at);
-M.talk.slice(0,1).forEach(([,t])=>DIRS.forEach(([re,f])=>{if(!out&&re.test(t)&&!f(M.ang))wrong('dir',at+' '+M.ang)}));
+M.talk.slice(0,1).forEach(([,t])=>DIRS.forEach(([re,f])=>{if(!out&&re.test(t)&&!f(M.ang*(lhb(p)?-1:1)))wrong('dir',at+' '+M.ang)}));
 if(done&&/\\d+ needed|They should do this|take something special|last ball\\.|heart can't|on this\\.|They need|next pair|next ball|for either side|to lose now/.test(T))wrong('after',at);
 if(new RegExp('The breakthrough! '+team).test(T)||new RegExp(foe_+' win it|do nicely for '+foe_+'|matchup '+foe_).test(T))wrong('side',at);
 if(M.T&&/onight|\\bnight|lights|owerplay|at the death|eath overs|wide yorker/.test(T))wrong('test',at);
