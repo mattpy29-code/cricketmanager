@@ -103,6 +103,12 @@ number, the date and what a player will notice, in plain words. The website http
 2. Only enter scores found in a source. Leave out anything that cannot be confirmed.
 3. Run `python3 data/live.py`, `node tests/basics.js` and `node tests/smoke.js`, then commit `data/live.py` and `index.html`.
 
+Injuries outside the Big Bash are in `data/injuries.json`: name (as spelled in the game), date due back, what it is, and 1 if
+the date is an estimate. Remove players who are back. Run `python3 data/injuries.py` after editing. The website reads the file
+itself; the copy in `index.html` is for the Claude artifact. Only list injuries found in a news report.
+
+Player looks are in `data/looks.txt` and `data/looks_women.txt`; run `python3 data/looks.py` after editing.
+
 ## Competitions and formats
 Big Bash, International T20, IPL, The Hundred, Super Smash, Bangladesh Premier League, SA20, Pakistan Super League, Major
 League Cricket, West Indies Breakout League, Test Championship and one-day internationals. `COMPS` in `index.html` lists
