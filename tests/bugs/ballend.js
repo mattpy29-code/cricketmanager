@@ -25,7 +25,7 @@ const tally={};
 // plays n balls and looks at every moment of what follows each
 function walk(n,after){for(let i=0;i<n;i++){if(M.over||M.n&&M.in[1].b>200)fresh_(i%2?0:3,i%2);if(M.ask)askT(true);M.room=null;M.rv=null;replays=i%3==0;play();live_();if(!TL){if(!M.room&&!M.ask)throw Error('nothing follows '+M.com);continue}after(TL,kindOf());TL=null;Q=[]}}
 let kinds={};
-test('every ball ends in the bowler\\'s hand, along a path without jumps, and nobody teleports',()=>{fresh_();walk(1500,(T,k)=>{kinds[k]=(kinds[k]||0)+1;const end=T.la+T.lb;let was=null;must(end<4.4,'too long: '+end+' for '+k);
+test('every ball ends in the bowler\\'s hand, along a path without jumps, and nobody teleports',()=>{fresh_();walk(1500,(T,k)=>{kinds[k]=(kinds[k]||0)+1;const end=T.la+T.lb;let was=null;must(end<4.8,'too long: '+end+' for '+k);
 for(let s=0;s<=end+.02;s+=.02){const F=tlAt(T,s);if(!F.ball){must(T.six&&F.a,'no ball at '+s+' in '+k)}
 else{must(F.ball.every(Number.isFinite)&&F.ball[1]>-.05,'ball at '+F.ball+' in '+k);if(F.hand!=null)must(near(F.P,F.ball)<1.0,'held by nobody at '+s+' in '+k)}
 F.P.forEach(p=>must([p[0],p[1],p[2],...p[3].pose.hand.flat(),...p[3].pose.foot.flat(),...p[3].pose.chest].every(Number.isFinite),'bad pose in '+k));

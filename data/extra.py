@@ -35,6 +35,7 @@ F 18/69: Maggie Clark,Bonnie Berry,Catherine White,Latika Inamdar,Esmae MacGrego
 """
 # first-class ratings for people not in the Test squads
 FC="""
+B 76/20: Mohammad Naim
 B 77/20: Peter Handscomb,Marcus Harris,Henry Hunt,Kurtis Patterson,Oshada Fernando,Tim Ward,Rhys Mariu,Nathan McSweeney
 B 74/20: Cameron Bancroft,Sam Whiteman,Campbell Kellaway,Sam Konstas,Jason Sangha,Caleb Jewell,Teague Wyllie,Jayden Goodwin,Jordan Silk,Lahiru Udara*W,Nipun Dhananjaya,Curtis Heaphy,Nick Kelly,Joe Carter,Ollie Peake,Matt Renshaw,Troy Johnson,Nuwanidu Fernando,Ashen Bandara,Charith Asalanka
 B 71/20: Ashley Chandrasinghe,Ollie Davies,Nic Maddinson,Angus Lovell,Hugh Weibgen,Brad Hope*A,Jake Lehmann,Thomas Kelly,Dylan Brasher,Sam Fanning,Nishan Madushka*W,Pawantha Weerasinghe,Lasith Croospulle,Avishka Fernando,Kavija Gamage,Shammu Ashan,Henry Cooper,Jack Boyle,Jacob Cumming,Leo Carter,Dale Phillips,Sohan de Livera,Navod Paranavithana,Ravindu Rasantha,Janith Liyanage,Pavan Rathnayake
