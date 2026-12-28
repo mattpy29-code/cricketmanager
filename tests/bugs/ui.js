@@ -28,7 +28,7 @@ await p.evaluate(()=>{S=null;pmode=false;preal='';pick=100;draw()});await btn(p,
 
 await test('keyboard: the button you pressed keeps the focus when the screen redraws',async p=>{await go(p);await p.evaluate(()=>{tab='Squad';draw()});const f=()=>p.evaluate(()=>document.activeElement.textContent);const d=p.locator('button',{hasText:'▼'}).nth(2);await d.focus();await p.keyboard.press('Enter');must(await f()=='▼','focus lost after moving a batter');
 await p.evaluate(()=>{view='ground';toMatch();callToss(0);go(M.pick??0);M.room=null;draw()});await btn(p,'Bowl ball').focus();await p.keyboard.press('Enter');await p.waitForFunction(()=>!busy);must(await f()=='Bowl ball','focus lost after a ball: '+await f());
-await p.keyboard.press('Tab');must(await f()=='Sim over','Tab goes to '+await f())});
+await p.keyboard.press('Tab');must(await f()=='Sim an over','Tab goes to '+await f())});
 
 await test('keyboard: closing the player card goes back to the player you opened',async p=>{await go(p);await p.evaluate(()=>{tab='Squad';draw()});const x=p.locator('.pn').nth(3),n=await x.textContent();await x.focus();await p.keyboard.press('Enter');must(await p.locator('#pl').count(),'no card');for(let i=0;i<30;i++){await p.keyboard.press('Tab')}must(await p.evaluate(()=>!!document.activeElement.closest('#pl')),'Tab leaves the open card');await p.keyboard.press('Escape');must(await p.evaluate(()=>document.activeElement.textContent)==n,'focus lost')});
 
