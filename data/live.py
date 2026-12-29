@@ -10,8 +10,7 @@ LIVE=dict(asOf='28 Dec 2026, about 11:20 pm Perth time',date='1228',
  # net run rates: Heat and Strikers after match 15 from crictracker.com and bbl2027.com.in, the rest from ESPN after match 14 (they have not played since)
  nrr=dict(AS=.381,BH=-.550,HH=-1.397,MR=-.217,MS=.352,PS=.735,SS=.688,ST=-.009),
  runs={'Jake Fraser-McGurk':208,'Josh Philippe':204,'Mark Chapman':189,'Cameron Bancroft':150,'David Warner':142,'Shai Hope':136},
- # Haris Rauf took at least one more in match 15, but his full figures were not found, so he is still on his total after match 14
- wkts={'Lance Morris':11,'Haris Rauf':9,'Ben Dwarshuis':9,'Spencer Johnson':9,'Jack Edwards':8,'Thomas Rogers':0,'Tom Rogers':7,'Callum Vidler':7,'Trent Boult':6,'Daniel Sams':6},
+ wkts={'Lance Morris':11,'Haris Rauf':10,'Ben Dwarshuis':9,'Spencer Johnson':9,'Jack Edwards':8,'Thomas Rogers':0,'Tom Rogers':7,'Callum Vidler':7,'Trent Boult':6,'Daniel Sams':6},
  # matches still to miss (estimates unless out for the season = 99), and why
  out={'Harjas Singh':[99,'Out for season'],'Henry Thornton':[3,'Knee'],'Thomas Kelly':[1,'Concussion'],'Marcus Stoinis':[99,'Out for season'],'Campbell Kellaway':[99,'Out for season'],'Mark Steketee':[99,'Out for season'],'Ryan Hadley':[99,'Out for season'],'Jason Behrendorff':[99,'Out for season'],'Ollie Peake':[1,'Ankle'],'Sam Harper':[1,'Quad'],'Corey Rocchiccioli':[3,'Finger'],'Jafer Chohan':[6,'Facial fracture'],'Ollie Davies':[2,'Hamstring'],'Matt Kuhnemann':[1,'Hamstring'],'Caleb Jewell':[1,'Shoulder'],'Mitch Owen':[1,'Ankle'],'Riley Meredith':[1,'Back muscle'],'Will Salzmann':[1,'Hamstring'],'James Bazley':[1,'Groin'],'Usman Khawaja':[1,'Unavailable'],'Tom Whitney':[1,'Quad'],'Brody Couch':[1,'Pectoral'],'Joel Paris':[1,'Hamstring'],'Sam Fanning':[1,'Hamstring']},
  # a match in progress: fixture number, team batting, score, and tgt (the target) if it is the second innings. Set to None when nothing is on.
