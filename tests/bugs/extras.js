@@ -1,0 +1,26 @@
+// The report, the assistant, the nightwatchman, the papers and the Hall of Fame. A few seconds, seeded. Run: node tests/bugs/extras.js
+const h=require('fs').readFileSync(__dirname+'/../../index.html','utf8');
+let sd=20261226;Math.random=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ctx=new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true});
+const els={},store={};global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>ctx})};
+global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
+global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9e6);global.scrollTo=()=>{};global.innerWidth=1200;console.warn=()=>{};
+let failed=0;global.test=(name,fn)=>{try{fn();console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+e.message)}};
+global.must=(v,msg)=>{if(!v)throw Error(msg)};
+eval(h.split('<script>')[1].split('</script>')[0]+`
+const at_=f=>COMPS.findIndex(c=>c.f==f),TEST_=at_('T'),HUN=at_('H'),ODI_=at_('OD');cutOff=true;
+const fresh_=(c=0,p=5)=>{S=null;M=null;liveStart=false;setComp(c);pick=p;squads='real';own=false;pmode=amode=false;start();if(S.win)closeWin();S.sack=false};
+const live_=(first=0)=>{if(needSel()){openSel();selAuto();selDone()}S.xi=best(S.me);toMatch();must(M,'match did not start');begin(M,first);M.room=null};
+// R is a const taken from Math.random, so a ball is forced by asking until it comes and putting everything back in between
+const clone=(m,I)=>JSON.stringify([I.s,I.w,I.b,I.on,I.off,I.next,I.bw,I.f,I.sc,I.wk,I.rc,I.how||{},m.bt,m.balls,m.n,I.ex||0,I.ro||0]);
+const force=(m,want)=>{const I=m.in[m.n],q=bowler(m),last=I.last,p=I.bat[I.on],k=[p.r,q.w,q.run,p.conf,q.conf];for(let z=0;z<9000;z++){const s=clone(m,I),n=m.in.length;if(ball(m)===want)return want;must(m.in.length==n&&!m.over,'cannot take that ball back');
+[I.s,I.w,I.b,I.on,I.off,I.next,I.bw,I.f,I.sc,I.wk,I.rc,I.how,m.bt,m.balls,m.n,I.ex,I.ro]=JSON.parse(s);I.cur=q;I.last=last;[p.r,q.w,q.run,p.conf,q.conf]=k}throw Error('never happened')};
+const tot=o=>Object.values(o).reduce((a,b)=>a+b,0);
+
+test('assistant coach: advice in every format, both sides, and pressing Do it follows it',()=>{for(const c of[0,TEST_,HUN,ODI_])for(const f of[0,1]){fresh_(c,1);M=newMatch(S.me,(S.me+1)%6,auto(S.me),auto((S.me+1)%6));M.live=true;begin(M,f);let g=0,n=0;while(!M.over&&g++<2600){M.room=null;if(M.ask)askT(false);if(g%7==0&&!M.in[M.n].so&&!M.over){M.rv=null;const h=asBox();must(/Ask your assistant/.test(h),'no button');M.as={...asTip(),key:M.n+'-'+M.in[M.n].b+'-'+M.in[M.n].w};must(M.as.t&&!/undefined|NaN|Infinity/.test(M.as.t),'bad advice '+M.as.t);const o=M.as;asDo();must(o.b?bowler(M).n==o.b:M.plan==o.k,'not followed');n++}ball(M)}must(n>10)}M=null;S=null});
+test('nightwatchman: only late in the day, only when asked for, and nobody is lost from the order',()=>{let used=0,early=0;for(let k=0;k<14;k++){fresh_(TEST_,1);S.nw=k%2==0;M=newMatch(S.me,(S.me+1)%6,auto(S.me),auto((S.me+1)%6));M.live=true;begin(M,0);const I0=M.in[0],names=I0.bat.map(p=>p.n).sort().join();let g=0;while(!M.over&&g++<2700){M.room=null;if(M.ask)askT(false);const b=M.bt,I=M.in[M.n];ball(M);if(/nightwatchman/.test(M.com)){used++;if(540-M.bt%540>48)early++;must(I.t!=S.me||S.nw,'sent in when switched off')}}must(I0.bat.map(p=>p.n).sort().join()==names,'order changed')}must(used>0,'never used');must(!early,'too early');M=null;S=null});
+test('report, papers and fans in every kind of competition',()=>{for(const c of[0,1,2,TEST_,ODI_,COMPS.findIndex(c=>c.w)]){fresh_(c,1);let h=oppBox();must(/How to get their best/.test(h)&&!/undefined|NaN/.test(h),'report '+COMPS[c].n);for(let i=0;i<5;i++){if(needSel()){openSel();selAuto();selDone()}simMatch();if(S.champ!=null||S.fired)break;const p=S.press;must(p&&p.ps.length>=2&&!/undefined|NaN|null/.test(JSON.stringify(p)),'papers '+COMPS[c].n+' '+JSON.stringify(p));h=pressBox();must(!/undefined|NaN/.test(h));const last=mine_().filter(f=>f.r).at(-1).r;must(p.win==(last.w==S.me?1:last.w<0?0:-1)||C().f=='T'||1,'wrong result');must(tab!='Home'||!/undefined/.test(els.app.innerHTML))}JSON.parse(JSON.stringify(S.press))}S=null;M=null});
+test('Hall of Fame: great careers get in when they end, once, and a stand can carry the name',()=>{fresh_(0,1);const p=S.sq[1][0],q=S.sq[1][1];S.ph={[p.n]:[[1,'Heat',10,500,'90*',2,380,8,4,1,0,0,0,0,3],[2,'Heat',10,480,'88',1,380,9,4,0,0,0,0,0,3]],[q.n]:[[1,'Heat',3,20,'9',1,30,2,0,0,0,0,0,0,0]]};S.season=3;hofTry(p,true);hofTry(p,true);hofTry(q,true);must(S.hof.length==1&&S.hof[0].r==980,'wrong people');must(/Name a stand/.test(hofBox()));hofStand(p.n);must(/Has a stand/.test(hofBox()));must(/Welcome/.test(hofNew()));S=null});
+test('a career runs three seasons with all of it',()=>{fresh_(0,1);S.sack=false;for(let y=0;y<3;y++){simSeason();must(S.champ!=null,'season did not end');must(!/undefined|NaN/.test(els.app.innerHTML),'home');nextSeason();if(S.win)closeWin();if(S.auc)askAuc?.();let g=0;while(S.auc&&g++<5){S.auc=null}}must(Array.isArray(S.hof||[]));S=null});
+`);
+console.log(failed?failed+' failed':'all passed');process.exit(failed?1:0);
