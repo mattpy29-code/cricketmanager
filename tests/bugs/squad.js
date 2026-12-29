@@ -44,7 +44,7 @@ test('Test reserves and free agents recover and age like everyone else',()=>{go_
 test('names on the Test selection screen open a player card',()=>{go_(T_,0);const s=new Set(S.sq[0].map(p=>p.n)),p=natPool(0).find(p=>!s.has(p.n));must(findP(p.n),'no card for '+p.n)});
 
 test('overseas limit only from Hard up, and the salary cap follows the difficulty',()=>{const cap=[0,1,2,3].map(d=>{dif=d;go_(0,0,{open:1});S.dif=d;S.cap=0;contracts();return[S.cap,osMax()]});dif=1;must(cap[0][0]>cap[1][0]&&cap[1][0]>cap[2][0]&&cap[2][0]>cap[3][0],'caps '+cap);must(cap[0][1]==11&&cap[1][1]==11&&cap[2][1]==3&&cap[3][1]==3,'limits '+cap)});
-test('new under-20s arrive every season, none above 78',()=>{go_(0,0,{});simSeason();nextSeason();const y=S.free.filter(p=>p.nw==2);must(y.length==12,'only '+y.length);must(y.every(p=>ovr(p)<=78&&age(p)<20&&pot(p)>=ovr(p)),'wrong age or rating');must(S.news,'no news')});
+test('twelve young players arrive every season, real or made up, none above 78',()=>{go_(0,0,{});simSeason();nextSeason();const y=S.free.filter(p=>p.nw==2);must(y.length==12,'only '+y.length);must(y.every(p=>ovr(p)<=78&&age(p)<(p.fake?20:24)&&pot(p)>=ovr(p)),'wrong age or rating');must(y.some(p=>!p.fake),'none are real');must(S.news,'no news')});
 test('a made-up player takes the overall and potential you type',()=>{go_(0,0,{});for(const t of'BWAFS')for(const v of[40,66,81,95]){const x={n:'Z',t,bat:60,bowl:55,y:18};setOvr(x,v);must(ovr(x)==v,t+' '+v+' gave '+ovr(x));x.pot=90;must(pot(toPlayer(x))==Math.max(90,v),'potential')}});
 
 const rot_=t=>t.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97));
