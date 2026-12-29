@@ -37,7 +37,9 @@ F 18/69: Maggie Clark,Bonnie Berry,Catherine White,Latika Inamdar,Esmae MacGrego
 FC="""
 B 76/20: Mohammad Naim
 B 77/20: Peter Handscomb,Marcus Harris,Henry Hunt,Kurtis Patterson,Oshada Fernando,Tim Ward,Rhys Mariu,Nathan McSweeney
-B 74/20: Cameron Bancroft,Sam Whiteman,Campbell Kellaway,Sam Konstas,Jason Sangha,Caleb Jewell,Teague Wyllie,Jayden Goodwin,Jordan Silk,Lahiru Udara*W,Nipun Dhananjaya,Curtis Heaphy,Nick Kelly,Joe Carter,Ollie Peake,Matt Renshaw,Troy Johnson,Nuwanidu Fernando,Ashen Bandara,Charith Asalanka
+B 79/20: Matt Renshaw
+B 78/20: Cameron Bancroft,Sam Konstas
+B 74/20: Sam Whiteman,Campbell Kellaway,Jason Sangha,Caleb Jewell,Teague Wyllie,Jayden Goodwin,Jordan Silk,Lahiru Udara*W,Nipun Dhananjaya,Curtis Heaphy,Nick Kelly,Joe Carter,Ollie Peake,Troy Johnson,Nuwanidu Fernando,Ashen Bandara,Charith Asalanka
 B 71/20: Ashley Chandrasinghe,Ollie Davies,Nic Maddinson,Angus Lovell,Hugh Weibgen,Brad Hope*A,Jake Lehmann,Thomas Kelly,Dylan Brasher,Sam Fanning,Nishan Madushka*W,Pawantha Weerasinghe,Lasith Croospulle,Avishka Fernando,Kavija Gamage,Shammu Ashan,Henry Cooper,Jack Boyle,Jacob Cumming,Leo Carter,Dale Phillips,Sohan de Livera,Navod Paranavithana,Ravindu Rasantha,Janith Liyanage,Pavan Rathnayake
 B 66/20: Ryan Hicks*W,Nivethan Radhakrishnan*A,Caelan Maladay,Harry Dixon,Dylan McLachlan,Thanuka Dabare,Vishad Randika,Sharujan Shanmuganathan*W,Viran Chamuditha,Ahan Wickramasinghe,Noah McFadyen,Doug Warren,Tharindu Amarasinghe
 W 77/20: Jake Doran,Sadeera Samarawickrama
@@ -46,6 +48,7 @@ A 62/66: Lahiru Samarakoon,Kavindu Pathiratne,Muditha Lakshan,Wanuja Sahan,Akram
 F 25/80: Jackson Bird,Gabe Bell,Michael Neser,Fergus O\u2019Neill,Mark Steketee,Brendan Doggett,Nathan McAndrew,Vishwa Fernando,Kasun Rajitha
 F 22/75: Jordan Buckingham,Lawrence Neil-Smith,Charlie Stobo,Jack Nisbet,Liam Haskett,David Moody,Cam McClure,Tyler Pearson,Joel Paris,Liam Hatcher,Tom Straker,Wes Agar,Fraser Sheat,Brett Randell,Michael Rae,Kristian Clarke,Pramod Madushan,Mohamed Shiraz,Isitha Wijesundara
 F 15/70: Charlie Anderson,Bryce Jackson,Ryan Hadley,Campbell Thompson,Nipun Premaratne,Sahan Kosala,Udith Madushan,Shiran Fernando,Dulaj Samuditha,Chamika Gunasekara,Tom Murray
-S 25/78: Corey Rocchiccioli,Nishan Peiris,Akila Dananjaya,Jeffrey Vandersay,Tharindu Rathnayake,Ajaz Patel
+S 25/81: Corey Rocchiccioli
+S 25/78: Nishan Peiris,Akila Dananjaya,Jeffrey Vandersay,Tharindu Rathnayake,Ajaz Patel
 S 20/71: Jem Ryan,Jack Sinfield,Dilum Sudeera,Vijayakanth Viyaskanth,Kavishka Anjula,Keshara Nuwantha
 """
