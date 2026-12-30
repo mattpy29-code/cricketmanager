@@ -37,6 +37,16 @@ async function full(k,id,seasons){
         T.done.push(String(todo[i+x].id))})}
     out.push(T)}
   if(out.length)F[k]=out}
+// the last five elevens each side really picked, in batting order, so computer teams line up like the real ones
+const oldX=await maybe(`https://raw.githubusercontent.com/${REPO}/live/xi.json?${at}`)||{},X={};let leftX=260;
+async function elevens(k,id,ev){
+  const T=X[k]=oldX[k]||{},l=ev.filter(e=>e.competitions[0].status.type.state=='post').sort((x,y)=>Date.parse(y.date)-Date.parse(x.date)),n={},todo=[];
+  for(const e of l){const t=e.competitions[0].competitors.map(c=>NM(c.team.displayName));if(!t.some(x=>(n[x]||0)<5))continue;t.forEach(x=>n[x]=(n[x]||0)+1);if(!t.every(x=>(T[x]||[]).some(m=>m[0]==String(e.id))))todo.push(e)}
+  const now=todo.slice(0,Math.max(0,leftX));leftX-=now.length;
+  for(let i=0;i<now.length;i+=8){const js=await Promise.all(now.slice(i,i+8).map(e=>maybe(`${B}site/v2/sports/cricket/${id}/summary?event=${e.id}`)));
+    js.forEach((j,z)=>{for(const r of j?.rosters||[]){const pos=q=>{for(const L of q.linescores||[])for(const y of L.linescores||[])for(const c of y.statistics?.categories||[])for(const v of c.stats||[])if(v.name=='battingPosition'&&+v.value>0)return +v.value;return 20},
+      x=(r.roster||[]).filter(q=>q.starter!==false).map((q,i)=>[pos(q),i,q.athlete.displayName]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(x.length<11)continue;
+      const t=NM(r.team.displayName),e=now[i+z],M=T[t]=(T[t]||[]).filter(m=>m[0]!=String(e.id));M.push([String(e.id),Date.parse(e.date),x.map(q=>q[2]),x.filter(q=>q[0]<20).length]);M.sort((a,b)=>b[1]-a[1]);M.length=Math.min(M.length,5)}})}}
 for(const[k,id]of Object.entries(ID)){
   const S=y=>maybe(`${B}site/v2/sports/cricket/${id}/scoreboard?season=${y}`).then(j=>(j?.events||[]).filter(e=>e.competitions?.[0]?.competitors?.length==2));
   const open=l=>l.some(e=>e.competitions[0].status.type.state!='post');
@@ -46,6 +56,7 @@ for(const[k,id]of Object.entries(ID)){
     return{id:String(e.id),d:Date.parse(e.date),a:s.map(y=>y.team.displayName.replace(/ \((Men|Women)\)$| Women$/,'')),sc:s.map(y=>y.score||''),r:s.map(y=>{const q=(y.linescores||[]).filter(l=>l.isBatting).at(-1);return y.score&&q?[+q.runs||0,+q.wickets||0,bl(q.overs||0)]:null}),st:x.status.type.state,win:win(s),sum,ds:x.description||'',po:/final|qualif|eliminat|knock|challenger|play-?off/i.test(x.description||'')}}).sort((x,y)=>x.d-y.d);
   const t=await maybe(`${B}v2/sports/cricket/${id}/standings`);
   save('s_'+k,{l,t:t&&{children:(t.children||[]).map(g=>({name:g.name,standings:{entries:(g.standings?.entries||[]).map(e=>({team:{displayName:e.team.displayName},stats:e.stats.map(s=>({name:s.name,displayValue:s.displayValue}))}))}}))}});
+  try{await elevens(k,id,[...a,...b,...p])}catch(e){console.log('elevens',k,e.message)}
   if(k=='T')continue;
   await full(k,id,[a,b,p]);
   // runs, balls faced, wickets, balls bowled and runs given of every player, added match by match
@@ -59,3 +70,4 @@ for(const[k,id]of Object.entries(ID)){
   stats[k]=T}
 writeFileSync('out/stats.json',JSON.stringify(stats));
 writeFileSync('out/full.json',JSON.stringify(F));
+writeFileSync('out/xi.json',JSON.stringify({at,...X}));
