@@ -1,0 +1,19 @@
+// The Weekly event: stages, the prize card and coins. Run: node tests/bugs/weekly.js
+const h=require('fs').readFileSync(__dirname+'/../../index.html','utf8');
+let sd=20261226;Math.random=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ctx=new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true});
+const els={},store={};global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>ctx})};
+global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
+global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9e6);global.scrollTo=()=>{};global.innerWidth=1200;console.warn=()=>{};
+let failed=0;global.test=(name,fn)=>{try{fn();console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+e.message)}};
+global.must=(v,msg)=>{if(!v)throw Error(msg)};
+eval(h.split('<script>')[1].split('</script>')[0]+`
+const html_=()=>els.app.innerHTML,ok_=w=>must(!/undefined|NaN/.test(html_()),w+' bad text '+(html_().match(/.{40}(undefined|NaN).{30}/)||[])[0]);cutOff=true;rainOn=false;
+const fresh_=(c,p=6)=>{S=null;M=null;MK=[];liveStart=false;multi=false;setComp(c);pick=p;squads='real';pmode=amode=false;start();if(S.win)closeWin();if(S.auc)autoAuction();S.sack=false},season_=()=>{let g=0;while(S.champ==null&&!S.fired&&g++<90){if(needSel()){openSel();selAuto();selDone()}simMatch(1)}};
+global.requestAnimationFrame=()=>0;
+const over_=()=>{let g=0;while(!M.over&&g++<300){M.plan=3;M.rv=M.room=null;ball(M)}must(M.over,'does not end');M.rv=M.room=null;draw()};
+test('two years of weeks: always the same, known teams, clear goals',()=>{const names=new Set();for(let w=wkN();w<wkN()+104;w++){const W=wkOf(w);names.add(W.n);must(JSON.stringify(W)==JSON.stringify(wkOf(w)),'changes');W.st.forEach(s=>{must(s.me>=0&&s.opp>=0&&s.me!=s.opp&&s.d&&PITCH[s.pt]&&WX[s.wx],'stage '+JSON.stringify(s));must(!/undefined|NaN/.test(s.d),s.d);must(s.b<120,'balls')})}must(names.size==WKT.length,'themes '+names.size);must(wkDays(wkN())>=1&&wkDays(wkN())<=7,'days');must(wkN(4)==wkN(10)&&wkN(3)!=wkN(4)&&wkN(11)!=wkN(10),'weeks start on Monday')});
+test('how hard each stage is',()=>{let bad='';const w0=wkN(),seen=new Set();for(let w=w0;seen.size<WKT.length;w++){const W=wkOf(w);if(seen.has(W.n))continue;seen.add(W.n);const o=[];W.st.forEach((s,i)=>{let n=0;for(let k=0;k<30;k++){S=null;M=null;setComp(W.c);SCN[13]=s;playScn(13);over_();if(M.pass)n++;leaveScn(false)}o.push(Math.round(n/.3))});console.log('       '+W.n+': '+o.join(', ')+'% won when you let it play');if(!o.every(x=>x>3&&x<93))bad+=W.n+'. '}must(!bad,bad)});
+test('winning all three gives the coins and the card, once',()=>{WK_={};S=null;M=null;setComp(0);menuV='wk';draw();ok_();must(/Weekly event/.test(html_()),'screen');const w=wkN(),pr=wkPrize(w);must(pr&&pr!='Shane Warne','prize');wkGo(1);must(!M,'stage 2 opens too early');for(let i=0;i<3;i++){let g=0;while(!wkMe(w).s[i]&&g++<200){wkGo(i);draw();ok_();over_();ok_();leaveScn(false)}must(wkMe(w).s[i],'never won')}must(menuV=='wk'&&!S&&!M,'back');draw();ok_();must(/You have won this week/.test(html_())&&/Collect it/.test(html_()),'won');utOpen();ok_();must(U.first&&WK_[w].g==1,'waits for a team');utStart(U.first[0]);ok_();const c=U.cards.find(c=>c.k=='e');must(c&&c.n==pr&&utO(c)>=84,'card');must(U.coins>=9500,'coins '+U.coins);const n=U.cards.length;utOpen();must(U.cards.length==n,'given twice');utOn=false;wkGo(0);let g=0;while(!M.pass&&g++<200){if(M.over){leaveScn(false);wkGo(0)}over_()}leaveScn(false);must(!WK_[w].c,'coins again');draw();ok_()});
+test('the home screen shows it',()=>{S=null;M=null;menuV='home';draw();ok_();must(/Weekly event/.test(html_()),'tile')});
+console.log(failed?failed+' failed':'all passed');process.exitCode=failed?1:0`);

@@ -46,6 +46,7 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Commentary memory** (`memAdd`, `S.mem`, `S.memw`): the last four innings of players you meet in a career.
 - **Grounds** (`gd*`, `M.gd`): boundary length straight and square, wind, crowd. The shaders bend the stands, rope and boards with `shp`/`wk`. Sizes are estimates.
 - **Looks**: `lookOf` gives six letters: hair colour, hair, beard, complexion, extra (`LKX`), build (`BLD`). `headBits` draws the extras.
+- **Weekly event** (`WKT`, `wk*`, saved in `bbm1wk`): three stages seeded by the week number, a prize card (kind `e`). Coins and cards are handed over by `wkCollect` when Ultimate Team opens.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
