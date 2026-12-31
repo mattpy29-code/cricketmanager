@@ -199,3 +199,6 @@ World Cup (`wc*`, saved in `bbm1wcup`) uses the `WC20`, `WC50` and `WINT` squads
 
 ## Career story, kit designer, umpires
 `STY` lists the off-field events of a player career (`stDay` after each match, `stAns` for the choice, state in `S.pc.st`). A signed deal becomes the first offer at the end of the season; `S.pc.dr` leaves you out of one match. Nights out never come up for real players or anyone under 20. Drawn kits are `art` (16 by 20 letters into `KP`), `cap` and `pad` on a team's look; `styN` puts them into the `kits` picture and adds 16 for each slot to the shirt pattern. `rvPaint` runs a review: slow motion, the ball tracking or edge detection, then the umpire. The umpires (`UMN`) are invented and each has a habit that changes how often he is wrong.
+
+## Fielding and photo mode
+`fcPick` offers a catch, a drop or a ball in the gap to the player when they bowl with Play it yourself on. The match has already worked the ball out; `fcSet` puts the score right afterwards (`fcRuns`, `fcOut`, `unW`). `fcStep` holds the rules and `fcPaint` the picture. Photo mode (`ph*`) stops the ball, draws `scene` from any camera and saves a JPEG.
