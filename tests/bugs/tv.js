@@ -20,7 +20,7 @@ for(const[c,games]of[[0,6],[3,6],[10,1],[11,1]])for(let g=0;g<games;g++){career(
 const T=M.talk.map(x=>x[1]).join(' '),at=C().n+' '+team+' '+I.s+'/'+I.w+' '+ovs(I.b)+': '+T,out=M.last[0]=='W',done=I.w>9||I.b>=F_().lim||M.over;
 if(/undefined|NaN|null|\\\$\\{|  /.test(T))wrong('hole',at);
 M.talk.slice(0,1).forEach(([,t])=>DIRS.forEach(([re,f])=>{if(!out&&re.test(t)&&!f(M.ang*(lhb(p)?-1:1)))wrong('dir',at+' '+M.ang)}));
-if(done&&/\\d+ needed|They should do this|take something special|last ball\\.|heart can't|on this\\.|They need|next pair|next ball|for either side|to lose now/.test(T))wrong('after',at);
+if(done&&/\\d+ needed|They should do this|take something special|last ball\\.|heart can't|on this\\.|They need\\b|next pair|next ball|for either side|to lose now/.test(T))wrong('after',at);
 if(new RegExp('The breakthrough! '+team).test(T)||new RegExp(foe_+' win it|do nicely for '+foe_+'|matchup '+foe_).test(T))wrong('side',at);
 if(M.T&&/onight|\\bnight|lights|owerplay|at the death|eath overs|wide yorker/.test(T))wrong('test',at);
 if(F_().ov==5&&/an over\\.|an over from|overs gone/.test(T))wrong('hundred',at);

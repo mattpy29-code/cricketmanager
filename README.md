@@ -30,6 +30,11 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
   a daily refresh: a longer list changes which match falls on which day. The teams, target and result are real, the start score is not.
 - **Rivalries** (`riv...`), **personalities and moods** (`PSN`, `moodDay`) and **press conferences** (`PQ`). Personalities come from the
   player's name and are made up: they say nothing about the real person, and the game says so.
+- **Fantasy Big Bash** (`fScreen`, `fPts`): real players scored from real scorecards. The scores job writes `fan.json` to the `live` branch,
+  the page reads it, and `python3 data/full.py` bakes a copy (`FAN`) for people whose page cannot load it. Five computer managers (`FBOT`).
+- **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
+  `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
+- **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
 
 ## Data: what is real and what is estimated
 - Squads: from web listings, not checked against official club lists. National squads are from February 2026.
