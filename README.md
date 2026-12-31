@@ -196,3 +196,6 @@ World Cup (`wc*`, saved in `bbm1wcup`) uses the `WC20`, `WC50` and `WINT` squads
 
 ## Backyard grounds, two players, Dad
 `YGR` holds the four places (yard, beach, street, schoolyard) with their boundaries, windows, bounce and words. `YD.two` is the two-player game on one device: the bowler stops the marker, then the batter hits. `YDAD` holds Dad's lines (`dad(k)`), spoken with the third commentator's voice. Scenery is in `lzG` (`sA`, `sC`, `sD`) and the ground shader reads `yd` 3, 4 and 5.
+
+## Career story, kit designer, umpires
+`STY` lists the off-field events of a player career (`stDay` after each match, `stAns` for the choice, state in `S.pc.st`). A signed deal becomes the first offer at the end of the season; `S.pc.dr` leaves you out of one match. Nights out never come up for real players or anyone under 20. Drawn kits are `art` (16 by 20 letters into `KP`), `cap` and `pad` on a team's look; `styN` puts them into the `kits` picture and adds 16 for each slot to the shirt pattern. `rvPaint` runs a review: slow motion, the ball tracking or edge detection, then the umpire. The umpires (`UMN`) are invented and each has a habit that changes how often he is wrong.
