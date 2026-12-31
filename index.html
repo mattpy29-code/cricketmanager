@@ -1447,7 +1447,6 @@ NEWS.unshift(['5.3','31 Dec 2026',['A new look for every menu, with real picture
 NEWS.unshift(['5.4','31 Dec 2026',['Umpire career: every call is much tighter now']]);
 NEWS.unshift(['5.5','31 Dec 2026',['Ultimate Team: the Shane Warne card can no longer be won or bought. If you have it, you keep it']]);
 NEWS.unshift(['5.6','31 Dec 2026',['Playing it yourself: the camera is now behind the batter and the bowler, with a red ring on the ball. A button brings the TV camera back']]);
-NEWS.unshift(['5.6x','31 Dec 2026',[]]);
 let newsOpen=false;const newsLink=()=>`<p class="wn"><button onclick="newsOpen=true;draw();scrollTo(0,0)">What's new</button></p>`,newsScreen=()=>`<h1>What's new</h1>${NEWS.map(([v,d,l])=>`<div class="box"><h3>${v} <small>${d}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}${btn('Back','newsOpen=false;draw()',true)}`;
 // ---- the real season of each league in the game: every match, result and the table, from the same free feed
 const SEAID={BBL:8044,IPL:8048,HUN:19601,SSM:8654,BPL:8653,SA20:21275,PSL:8679,MLC:21266,T:19430,WBBL:21284,WPL:21282,WHUN:21376,WSSM:8819,AUSF:8043,AUSO:8626,ENG1F:8052,ENG2F:8204,ENGO:8335,INDF:8050,INDO:8890,PAKF:1561011,SAF:21185,NZF:8828,NZO:8880,WIF:8893,WIO:8813},SEACOMP=id=>{const k=Object.keys(SEAID).find(k=>SEAID[k]==id);return k?COMPS.findIndex((_,c)=>seaKey(c)==k):-1},REAL={},STAT={},seaKey=c=>{const x=COMPS[c],k=x.f=='T'?'T':x.nat?'':x.k||'BBL';return SEAID[k]?k:''};let seaAll=false,seaOpen=false;
