@@ -32,6 +32,10 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
   player's name and are made up: they say nothing about the real person, and the game says so.
 - **Fantasy Big Bash** (`fScreen`, `fPts`): real players scored from real scorecards. The scores job writes `fan.json` to the `live` branch,
   the page reads it, and `python3 data/full.py` bakes a copy (`FAN`) for people whose page cannot load it. Five computer managers (`FBOT`).
+- **Boxing Day at the MCG** (`bx...`), **career rival** (`rl...`, `S.pc.rl`) and the **history room** (`mu...`). The rival story and the crowds are made up.
+- **Mascots and songs** (`MSA`, `MSC`, `SGT`, `SGR`, `SGS`): only old tunes out of copyright are played by the game. Newer songs are links. A
+  player's own music file stays on their device.
+- **Auction with friends** (`af...`): the host's browser runs it, and each friend joins with a code.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
