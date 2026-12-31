@@ -202,3 +202,6 @@ World Cup (`wc*`, saved in `bbm1wcup`) uses the `WC20`, `WC50` and `WINT` squads
 
 ## Fielding and photo mode
 `fcPick` offers a catch, a drop or a ball in the gap to the player when they bowl with Play it yourself on. The match has already worked the ball out; `fcSet` puts the score right afterwards (`fcRuns`, `fcOut`, `unW`). `fcStep` holds the rules and `fcPaint` the picture. Photo mode (`ph*`) stops the ball, draws `scene` from any camera and saves a JPEG.
+
+## Umpire career, Legends league, Women's Ashes
+Umpire career (`uc*`, saved in `bbm1ump`): `ucNext` sets up a call, `ucScene` draws what the umpire sees, and the truth is shown with `trkPaint` or a close-up. Seven levels in `UML`. Legends league (`LGT`, competitions `LEG`, `LEGO`, `LEGF`, flag `leg`): eight sides, one for each era, 14 players each, no signings, and the legends are kept out of every other career's player pool. Ratings are this game's own. Women's Ashes (`wa*`, saved in `bbm1washes`): the published 2027 dates and grounds, 4 points for the Test and 2 for the rest, with players who tire. Sources: cricket.com.au, Sky Sports, ECB.
