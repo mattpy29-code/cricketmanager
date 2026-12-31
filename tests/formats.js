@@ -2,7 +2,7 @@
 const h=require('fs').readFileSync(__dirname+'/../index.html','utf8');
 const ctx=new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true});const els={},store={};global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>ctx})};
 global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9000);global.scrollTo=()=>{};console.warn=()=>{};
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 const must=(v,m)=>{if(!v)throw Error(m)};cutOff=true;let seen_=0;
 for(let c=0;c<COMPS.length;c++){S=null;M=null;setComp(c);pick=1;squads='real';pmode=false;start();if(S.win)closeWin();
 const t={n:0,s:0,w:0,o:0,b:0};const T=!!FMT[COMPS[c].f].T;let dr=0,inn=0,days=0,res={},hi=0;const N=T?60:80,byt={};

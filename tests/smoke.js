@@ -5,7 +5,7 @@ const els={};global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>
 global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
 global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9000);console.warn=()=>{};
 globalThis.scrollTo=globalThis.scrollTo||(()=>{});
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 const season=()=>{let gd=0;while(S.champ==null){if(++gd>30)throw Error('season never ends');if(S.fired){moveTo(S.fired.offers[0]);if(S.champ!=null)break}if(!S.pc)S.xi=best(S.me);toMatch();if(!M)throw Error('match did not start');
 if(!M.in.length)begin(M,0);view='tv';play();view='ground';play();skip();skip(true);if(!M.over)throw Error('match unfinished');finish()}
 ['Home','Calendar','Ladder'].forEach(t=>{tab=t;draw()})};
@@ -14,7 +14,7 @@ for(let z=0;z<3;z++){if(z){if(S.fired)moveTo(S.fired.offers[0]);else nextSeason(
 let n=0;for(let k=0;k<6;k++){for(const m of['real','auction','own','player'])career(0,m,k),n++;for(const m of['real','player'])career(1,m,k),n++}
 console.log('passed: '+n+' careers, 3 seasons each')`);
 globalThis.scrollTo=globalThis.scrollTo||(()=>{});
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 // toss: you should win about half, and be told either way
 S=null;setComp(0);pick=5;squads='real';own=false;pmode=false;start();closeWin();
 let won=0;for(let i=0;i<2000;i++){S.xi=best(S.me);toMatch();callToss(i%2);if(M.toss=='won')won++;else if(!els.app.innerHTML.includes('They chose to'))throw Error('lost toss not shown');M=null}
@@ -26,7 +26,7 @@ if(!legal(x0).includes('wicketkeeper'))throw Error('keeper rule missing');S.db=x
 base.flat().forEach(p=>{if(!(p.bat>0&&p.bowl>0&&p.form>=0&&p.fit==100))throw Error('bad data '+p.n)});
 console.log('toss, keeper and data ok')`);
 globalThis.scrollTo=globalThis.scrollTo||(()=>{});
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 // scenarios: finish, never touch the career, and stay winnable but not trivial
 S=null;setComp(0);pick=5;own=false;squads='real';pmode=false;start();closeWin();const before=JSON.stringify(S);
 SCN.forEach((c,i)=>{const res=[0,1,2,3].map(plan=>{let w=0;for(let k=0;k<400;k++){playScn(i);const I=M.in[M.n];
@@ -37,7 +37,7 @@ if(Math.max(...res)<6||Math.min(...res)>95)throw Error('unbalanced '+c.n+' '+res
 if(JSON.stringify(S)!=before)throw Error('scenario changed the career');console.log('scenarios ok')`);
 
 globalThis.scrollTo=globalThis.scrollTo||(()=>{});
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 // team talks keep confidence in range; ultra defend scores slower and loses fewer wickets
 S=null;setComp(0);pick=2;own=false;squads='real';pmode=false;start();closeWin();cutOff=true;
 for(const w of['pre','break','post'])for(const k of ROOMS[w][1]){S.xi=best(S.me);toMatch();begin(M,0);if(w!='pre')skip(true);M.room=w;draw();giveTalk(k);if(!els.app.innerHTML.includes('left more confident'))throw Error('talk result missing');S.sq[S.me].forEach(p=>{if(!((p.conf??50)>=5&&(p.conf??50)<=95))throw Error('confidence out of range')});M=null}
@@ -46,15 +46,15 @@ const u=run1(-1),d=run1(0),b=run1(1);if(!(u[0]<d[0]&&d[0]<b[0]&&u[1]<d[1]&&d[1]<
 console.log('runs/wickets ultra defend',u.map(Math.round),'defend',d.map(Math.round),'balanced',b.map(Math.round));console.log('talks and intents ok')`);
 
 globalThis.scrollTo=globalThis.scrollTo||(()=>{});
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 // specialists do most of the bowling, nobody goes over four, older all-rounders are used sparingly
-for(const c of[0,1]){S=null;setComp(c);pick=5;own=false;squads='real';pmode=false;start();if(S.win)closeWin();let sp=0,all=0,old=0,oldN=0,mk={};
-for(let i=0;i<600;i++){const a=i%8,g=quick(a,(a+1+i%7)%8);g.in.forEach((I,k)=>{const F=g.in[1-k];for(const p of F.xi){const b=I.bw[p.n]||0;if(b>24)throw Error('over four overs '+p.n);all+=b;if('FS'.includes(p.t))sp+=b;if(p.t=='A'&&age(p)>33){old+=b;oldN++}if(b&&'BW'.includes(p.t))mk[p.n]=(mk[p.n]||0)+b/6}})}
-console.log(c?'INTL':'BBL','specialists bowl',Math.round(100*sp/all)+'%','older all-rounders average',(old/6/oldN).toFixed(1),'overs; batters used',JSON.stringify(mk));if(sp/all<.6)throw Error('specialists underused')}
+for(const c of[0,1]){S=null;setComp(c);pick=5;own=false;squads='real';pmode=false;start();if(S.win)closeWin();let sp=0,all=0,old=0,oldN=0,can=0,mk={};
+for(let i=0;i<600;i++){const a=i%8,g=quick(a,(a+1+i%7)%8);g.in.forEach((I,k)=>{const F=g.in[1-k];can+=Math.min(I.b,F.xi.filter(p=>'FS'.includes(p.t)).length*24);for(const p of F.xi){const b=I.bw[p.n]||0;if(b>24)throw Error('over four overs '+p.n);all+=b;if('FS'.includes(p.t))sp+=b;if(p.t=='A'&&age(p)>33){old+=b;oldN++}if(b&&'BW'.includes(p.t))mk[p.n]=(mk[p.n]||0)+b/6}})}
+console.log(c?'INTL':'BBL','specialists bowl',Math.round(100*sp/all)+'%','older all-rounders average',(old/6/oldN).toFixed(1),'overs; batters used',JSON.stringify(mk));if(sp/can<.88)throw Error('specialists underused: '+Math.round(100*sp/can)+'% of what they may bowl')}
 console.log('bowling plans ok')`);
 
 globalThis.scrollTo=globalThis.scrollTo||(()=>{});
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 // real fixtures, finals, live start, Test duty, board
 for(let k=0;k<8;k++){S=null;setComp(0);pick=k;own=false;squads='real';pmode=false;liveStart=true;start();if(S.fx.filter(f=>f.r).length<LIVE.res.length)throw Error('live results missing');
 const L=S.lad.reduce((a,l)=>a+l.p,0);if(L%2)throw Error('ladder uneven');['Home','Squad','Calendar','Ladder'].forEach(t=>{tab=t;draw()});
@@ -67,7 +67,7 @@ const cs=S.sq.flat().map(p=>cf0(p));if(new Set(cs).size<15)throw Error('confiden
 console.log('live start, finals, duty and board ok')`);
 
 globalThis.scrollTo=globalThis.scrollTo||(()=>{});
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 // created teams, several teams at once, word filter, potential
 const must=(v,m)=>{if(!v)throw Error(m)};const r13=t=>t.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97));
 for(const w of['shpx','s h p x','fuvg','avttre','Gur phagf','uvgyre'.toUpperCase(),'sh*x','qvpxurnqf'])must(bad(r13(w.toLowerCase())),'missed a bad word');

@@ -34,6 +34,8 @@ STAT.SSM={y:2025,p:{'Tim Robinson':['Wellington',222,150,0,0,0],'A Bowler':['Ota
 const ver=n=>n[0].split('.').reduce((a,x)=>a*1000+ +x,0);
 ok(NEWS.every((n,i)=>!i||ver(n)<ver(NEWS[i-1]))&&NEWS.every(n=>n[2].length),'newest first');S=null;newsOpen=true;draw();ok(els.app.innerHTML.includes(NEWS[0][2][0]),'log shown');newsOpen=false;draw();ok(els.app.innerHTML.includes("What's new"),'link shown');
 // Tests: results, table and a match in progress come from the feed, and a career can pick that match up
+// the saved feed is from 26 December 2026: start from an empty table on that day, whatever index.html holds now
+Date.now=()=>Date.UTC(2026,11,26,14);TTAB[1]=TTAB[1].map(()=>[0,0,0,0,0]);TCAL.forEach(q=>{q[3]=null;q[4]=''});TLIVE.m=[];
 (async()=>{const c=at_('T');setComp(c);const l=readSea(c,Q.T),real=getJ;getJ=async(u,k)=>{const id=/event=(\\d+)/.exec(u||'')?.[1];return id&&J.d[id]?copy(J.d[id]):null};await takeTests(c,l,Q.Tt);getJ=real;put_('T',l);
 eq(TTAB[1][0][4],112,'Australia points');ok(TCAL.filter(q=>q[3]!=null).length>=14,'results in');ok(TCAL.every((q,k)=>q[3]==null||q[3]==-1||q[3]==q[1]||q[3]==q[2]),'winners played');eq(TLIVE.m.length,2,'two Tests on');eq([TLIVE.m[0].s,TLIVE.m[0].w].join('/'),'81/3','score');S=null;draw();fine('Test start');
 for(const side of[0,3]){pick=side;liveStart=true;start();S.sack=false;const f=nextFx();ok(liveOf(f),'next match is the live one');toMatch();ok(M&&M.in[0].s==81&&M.in[0].w==3,'career Test starts from the real score');eq(M.in[0].sc['Travis Head'],48,'real card');draw();fine('Test');let g=0;while(!M.over&&g++<9e3){if(M.ask)askT(true);M.room=null;ball(M)}ok(M.over,'Test ends');ok(!S.sq.flat().some(p=>p.real),'nothing left on the players');M=null;S=null}

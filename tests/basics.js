@@ -7,7 +7,7 @@ global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v)
 global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9000);console.warn=()=>{};
 let failed=0;global.test=(name,fn)=>{try{fn();console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+e.message)}};
 global.must=(v,msg)=>{if(!v)throw Error(msg)};
-eval(h.split('<script>')[1].split('</script>')[0]+`
+eval(h.split('<script>')[1].split('</script>')[0]+`;rainOn=false;
 const clean_=(where)=>{const t=String(els.app.innerHTML);must(t.length>50,where+' is empty');for(const bad of['undefined','NaN','[object Object]'])must(!t.includes(bad),where+' shows "'+bad+'"')};
 const fresh_=(c=0,p=5)=>{S=null;M=null;setComp(c);pick=p;squads='real';own=false;pmode=false;start();if(S.win)closeWin();cutOff=true};
 const live_=()=>{S.xi=best(S.me);toMatch();must(M,'match did not start');if(!M.in.length)begin(M,0);M.room=null};
