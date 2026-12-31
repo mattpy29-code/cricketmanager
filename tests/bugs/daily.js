@@ -1,0 +1,17 @@
+// The Daily challenge: the same for everybody, one go that counts, scores and comparing. Run: node tests/bugs/daily.js
+const h=require('fs').readFileSync(__dirname+'/../../index.html','utf8');
+let sd=20261226;Math.random=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ctx=new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true});
+const els={},store={};global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>ctx})};
+global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
+global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9e6);global.scrollTo=()=>{};global.innerWidth=1200;console.warn=()=>{};
+let failed=0;global.test=(name,fn)=>{try{fn();console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+e.message)}};
+global.must=(v,msg)=>{if(!v)throw Error(msg)};
+eval(h.split('<script>')[1].split('</script>')[0]+`
+const html_=()=>els.app.innerHTML,ok_=()=>must(!/undefined|NaN/.test(html_()),'bad text '+(html_().match(/.{40}(undefined|NaN).{30}/)||[])[0]);cutOff=true;
+const over_=(pl=3)=>{let g=0;while(!M.over&&g++<300){M.plan=pl;M.rv=M.room=null;ball(M)}must(M.over,'does not end');M.rv=M.room=null;draw()};
+test('a year of challenges: known teams, sensible numbers, always the same for a date',()=>{let last='';for(let n=dayN();n<dayN()+366;n++){const D=dayOf(n);must(D.c>=0&&D.me>=0&&D.opp>=0&&D.me!=D.opp,'teams '+JSON.stringify(D));must(D.need>5&&D.T-D.need>=30&&D.left>=18&&D.left<=36&&D.down>1&&D.down<8,'numbers '+JSON.stringify(D));must(JSON.stringify(D)==JSON.stringify(dayOf(n)),'not the same twice');const k=D.bt+D.T;must(k!=last,'two days running');last=k}});
+test('the first go counts, practice does not, and the career on the device is left alone',()=>{S=null;M=null;setComp(1);pick=3;menuV='day';draw();ok_();must(/Your first go is the one that counts/.test(html_()));dayGo();ok_();const n=dayN();must(DAYS_[n].p===0,'leaving early is free');must(M.in[1].b==120-dayOf(n).left,'start');draw();ok_();over_();ok_();const p=DAYS_[n].p;must(p>=0&&/points/.test(html_()),'no score');must(M.pass?p>=100:p<100,'score '+p);leaveScn(false);must(!S&&!M&&comp==1&&pick==3&&menuV=='day','not back where we were');draw();ok_();must(html_().includes('The teams, the target and the date are real')&&/finished on/.test(html_()),'real result');for(let i=0;i<12;i++){dayGo();over_();leaveScn(false)}must(DAYS_[n].p==p,'practice counted')});
+test('winning by more scores more, losing by less scores more',()=>{const n=dayN(),go=f=>{delete DAYS_[n];dayGo();const I=M.in[1];f(I);M.over=true;dayEnd();const p=M.scn.pts;leaveScn(false);return p},D=dayOf(n);if(D.bat){const w=b=>go(I=>{I.s=D.T;I.b=b;M.pass=true}),l=s=>go(I=>{I.s=D.T-s;I.b=120;M.pass=false});must(w(110)>w(118)&&w(119)>=100&&l(2)>l(20)&&l(1)<100)}else{const w=s=>go(I=>{I.s=D.T-1-s;I.b=120;M.pass=true}),l=b=>go(I=>{I.s=D.T;I.b=b;M.pass=false});must(w(10)>w(1)&&l(118)>l(105)&&l(120)<100)}});
+test('comparing with a friend',()=>{const n=dayN();DAYS_[n]={p:120,w:1,t:'x'};dayCmp(dayTxt(n).replace('120','90'));must(/You win by 30/.test(dayF));dayCmp(dayTxt(n).replace('120','130'));must(/beat you by 10/.test(dayF));dayCmp(dayTxt(n));must(/Level/.test(dayF));dayCmp('hello');must(/does not look/.test(dayF));DAYS_[n-1]={p:1,w:1,t:'x'};dayCmp(dayTxt(n-1));must(/another day/.test(dayF));must(dayStreak(n)==2,'run')});
+console.log(failed?failed+' failed':'all passed');process.exitCode=failed?1:0`);
