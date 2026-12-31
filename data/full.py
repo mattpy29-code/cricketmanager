@@ -17,3 +17,12 @@ for k,v in j.items():
 o='let RS='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n'
 a,b='/*RS*/\n','/*END RS*/';i=s.index(a)+len(a);s=s[:i]+o+s[s.index(b):]
 open(p,'w').write(s);print(n,'real season lines,',len(o)//1024,'KB')
+
+# Fantasy: the Big Bash fixture list with start times, and what every player did in each finished match
+show=lambda f:json.loads(subprocess.run(['git','-C',R,'show','origin/live:'+f],capture_output=True,text=True,check=True).stdout)
+try:
+    f,b=show('fan.json'),show('s_BBL.json');s=open(p).read();a,e='/*FAN*/\n','/*END FAN*/'
+    F={'at':f['at'],'s':[[x['id'],x['d'],*x['a'],1 if x['po'] else 0,x['st']] for x in b['l']],'m':{k:v['p'] for k,v in f['BBL']['m'].items()}}
+    assert len(F['s'])>=40 and len(F['m'])>=17,'too little'
+    i=s.index(a)+len(a);s=s[:i]+'let FAN='+json.dumps(F,ensure_ascii=False,separators=(',',':'))+';\n'+s[s.index(e):];open(p,'w').write(s);print(len(F['m']),'fantasy matches')
+except Exception as x:print('fantasy data left as it was:',x)
