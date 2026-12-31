@@ -42,6 +42,8 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Several saves** (`VLT`, `vNew`, `vTake`): umpire, sponsor and Ultimate Team. Other careers already had their own slots.
 - **Shots and contact**: `SPX`/`setSp` one-ball special shots, `ctMake` where on the bat it hit, `spFit` what each suits. **Practice with a coach** (`nc*`):
   `M.scn.nc`; `ncKeep`/`ncBack` put the innings back after every ball so a session never ends.
+- **Plans for each batter** (`PLK`, `bp*`, `S.bpl`): `bpMul` changes wickets and runs when the right bowler bowls to it. The other side does the same to you, at half strength.
+- **Commentary memory** (`memAdd`, `S.mem`, `S.memw`): the last four innings of players you meet in a career.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
