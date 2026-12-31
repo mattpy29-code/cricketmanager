@@ -23,6 +23,13 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - Tactical scenarios, difficulty levels, dressing room talks and player confidence
 - Skippable pre-match scenes and a three-person commentary team (invented names)
 - Ground view and a 3D TV camera (WebGL), commentary with optional voice
+- **Leaving a match**: `S.mm` in a career's save holds the match under way (`mmPack`, `mmOpen`). Players are stored as [team, name].
+- **Rain in short matches** (`rainSet`, `rainGo`, `rainTgt`): lost overs, moving targets and washouts. The target is the game's own sum
+  on a curve close to the Duckworth-Lewis tables, not the official method. Off switch in Settings.
+- **Daily challenge** (`dayOf`): picked by date from `DAYL`, a fixed list of real close chases made by `data/daily.py`. Do not run that in
+  a daily refresh: a longer list changes which match falls on which day. The teams, target and result are real, the start score is not.
+- **Rivalries** (`riv...`), **personalities and moods** (`PSN`, `moodDay`) and **press conferences** (`PQ`). Personalities come from the
+  player's name and are made up: they say nothing about the real person, and the game says so.
 
 ## Data: what is real and what is estimated
 - Squads: from web listings, not checked against official club lists. National squads are from February 2026.
