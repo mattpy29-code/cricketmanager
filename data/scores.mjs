@@ -47,6 +47,18 @@ async function elevens(k,id,ev){
     js.forEach((j,z)=>{for(const r of j?.rosters||[]){const pos=q=>{for(const L of q.linescores||[])for(const y of L.linescores||[])for(const c of y.statistics?.categories||[])for(const v of c.stats||[])if(v.name=='battingPosition'&&+v.value>0)return +v.value;return 20},
       x=(r.roster||[]).filter(q=>q.starter!==false).map((q,i)=>[pos(q),i,q.athlete.displayName]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(x.length<11)continue;
       const t=NM(r.team.displayName),e=now[i+z],M=T[t]=(T[t]||[]).filter(m=>m[0]!=String(e.id));M.push([String(e.id),Date.parse(e.date),x.map(q=>q[2]),x.filter(q=>q[0]<20).length]);M.sort((a,b)=>b[1]-a[1]);M.length=Math.min(M.length,5)}})}}
+// what every player did in each Big Bash match, for the game's Fantasy mode. n: every statistic name seen, so a change in the feed can be noticed
+const oldN=await maybe(`https://raw.githubusercontent.com/${REPO}/live/fan.json?${at}`)||{},N={at,v:1,n:oldN.v==1&&oldN.n||[]};
+async function fan(k,id,ev){
+  const l=ev.filter(e=>e.competitions[0].status.type.state=='post').sort((x,y)=>Date.parse(x.date)-Date.parse(y.date));if(!l.length)return;
+  const first=String(l[0].id),T=oldN.v==1&&oldN[k]?.first==first?oldN[k]:{first,m:{}},todo=l.filter(e=>!T.m[e.id]),seen=new Set(N.n);
+  for(let i=0;i<todo.length;i+=8){const js=await Promise.all(todo.slice(i,i+8).map(e=>maybe(`${B}site/v2/sports/cricket/${id}/summary?event=${e.id}`)));
+    js.forEach((j,x)=>{if(!j?.rosters?.length)return;const e=todo[i+x],P={},t=j.rosters.map(r=>NM(r.team.displayName));
+      j.rosters.forEach((r,ti)=>{for(const q of r.roster||[]){const o={};for(const L of q.linescores||[])for(const z of L.linescores||[])for(const c of z.statistics?.categories||[])for(const v of c.stats||[]){seen.add(v.name);if(Number.isFinite(+v.value))o[v.name]=(o[v.name]||0)+ +v.value}
+        // side, runs, balls faced, out, fours, sixes, wickets, balls bowled, runs given, maidens, catches, stumpings
+        if(q.starter===false&&!o.batted&&!o.balls&&!o.caught)continue;const n=k=>Math.round(o[k]||0);P[q.athlete.displayName]=[ti,n('runs'),n('ballsFaced'),n('outs')?1:0,n('fours'),n('sixes'),n('wickets'),n('balls'),n('conceded'),n('maidens'),n('caught'),n('stumped')]}});
+      if(Object.keys(P).length>20)T.m[e.id]={d:Date.parse(e.date),t,p:P}})}
+  N.n=[...seen].sort();N[k]=T}
 for(const[k,id]of Object.entries(ID)){
   const S=y=>maybe(`${B}site/v2/sports/cricket/${id}/scoreboard?season=${y}`).then(j=>(j?.events||[]).filter(e=>e.competitions?.[0]?.competitors?.length==2));
   const open=l=>l.some(e=>e.competitions[0].status.type.state!='post');
@@ -57,6 +69,7 @@ for(const[k,id]of Object.entries(ID)){
   const t=await maybe(`${B}v2/sports/cricket/${id}/standings`);
   save('s_'+k,{l,t:t&&{children:(t.children||[]).map(g=>({name:g.name,standings:{entries:(g.standings?.entries||[]).map(e=>({team:{displayName:e.team.displayName},stats:e.stats.map(s=>({name:s.name,displayValue:s.displayValue}))}))}}))}});
   try{await elevens(k,id,[...a,...b,...p])}catch(e){console.log('elevens',k,e.message)}
+  if(k=='BBL')try{await fan(k,id,ev)}catch(e){console.log('fantasy',e.message)}
   if(k=='T')continue;
   await full(k,id,[a,b,p]);
   // runs, balls faced, wickets, balls bowled and runs given of every player, added match by match
@@ -69,5 +82,6 @@ for(const[k,id]of Object.entries(ID)){
     T.done.push(m.id)}
   stats[k]=T}
 writeFileSync('out/stats.json',JSON.stringify(stats));
+writeFileSync('out/fan.json',JSON.stringify(N));
 writeFileSync('out/full.json',JSON.stringify(F));
 writeFileSync('out/xi.json',JSON.stringify({at,...X}));
