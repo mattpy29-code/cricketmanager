@@ -1447,6 +1447,7 @@ NEWS.unshift(['5.3','31 Dec 2026',['A new look for every menu, with real picture
 NEWS.unshift(['5.4','31 Dec 2026',['Umpire career: every call is much tighter now']]);
 NEWS.unshift(['5.5','31 Dec 2026',['Ultimate Team: the Shane Warne card can no longer be won or bought. If you have it, you keep it']]);
 NEWS.unshift(['5.6','31 Dec 2026',['Playing it yourself: the camera is now behind the batter and the bowler, with a red ring on the ball. A button brings the TV camera back']]);
+NEWS.unshift(['5.6x','31 Dec 2026',[]]);
 let newsOpen=false;const newsLink=()=>`<p class="wn"><button onclick="newsOpen=true;draw();scrollTo(0,0)">What's new</button></p>`,newsScreen=()=>`<h1>What's new</h1>${NEWS.map(([v,d,l])=>`<div class="box"><h3>${v} <small>${d}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}${btn('Back','newsOpen=false;draw()',true)}`;
 // ---- the real season of each league in the game: every match, result and the table, from the same free feed
 const SEAID={BBL:8044,IPL:8048,HUN:19601,SSM:8654,BPL:8653,SA20:21275,PSL:8679,MLC:21266,T:19430,WBBL:21284,WPL:21282,WHUN:21376,WSSM:8819,AUSF:8043,AUSO:8626,ENG1F:8052,ENG2F:8204,ENGO:8335,INDF:8050,INDO:8890,PAKF:1561011,SAF:21185,NZF:8828,NZO:8880,WIF:8893,WIO:8813},SEACOMP=id=>{const k=Object.keys(SEAID).find(k=>SEAID[k]==id);return k?COMPS.findIndex((_,c)=>seaKey(c)==k):-1},REAL={},STAT={},seaKey=c=>{const x=COMPS[c],k=x.f=='T'?'T':x.nat?'':x.k||'BBL';return SEAID[k]?k:''};let seaAll=false,seaOpen=false;
@@ -2545,7 +2546,7 @@ let hands=false,hD=3,hA=.02,hF=0,hH=0,HZ=null,aim={x:-.35,y:.55},hV='s';try{hand
 // when you play it yourself the camera stands behind you: behind the stumps when you bat, behind the bowler when you bowl. The old high one is a button away
 let camP=1;try{camP=localStorage.getItem('bbm1pcam')=='tv'?0:1}catch(e){}
 const hRole=()=>HZ?.role||M?.hz?.role||roleNow(),backCam=()=>!!(camP&&view=='tv'&&G3&&!M?.rep),bkB=()=>backCam()&&hRole()=='bat';
-function setCamP(){camP=camP?0:1;try{localStorage.setItem('bbm1pcam',camP?'me':'tv')}catch(e){}if(!busy){TL=null;paint(0,0);aimMark($('g'))}const e=$('hand');if(e)e.innerHTML=handBox();aimShow()}
+function setCamP(){camP=camP?0:1;try{localStorage.setItem('bbm1pcam',camP?'me':'tv')}catch(e){}if(!M)return;if(!busy){TL=null;paint(0,0);aimMark($('g'))}const e=$('hand');if(e)e.innerHTML=handBox();aimShow()}
 const camBtn=()=>view=='tv'&&G3?btn('Camera: '+(camP?'behind you':'TV'),'setCamP()',!!camP):'';
 // a ring that rides with the ball, so you can pick it up out of the hand
 function ballMark(c){const b=G3?.bpn,H=HZ;if(!c||!b||!H||view!='tv'||!VW||H.t<.3||H.t>(H.role=='bat'?.503:.5)||H.done&&H.role=='bat')return;const w=VW[3]*b[0]+VW[7]*b[1]+VW[11]*b[2]+VW[15];if(!(w>.3))return;const[X,Y]=toScr(b),g=c.getContext('2d'),k=c.width/800,r=clamp(26/w,0,1)*8+9,a=H.t*26;g.save();g.setTransform(k,0,0,k,0,0);g.lineCap='round';for(const[l,s]of[[6,'#07102bcc'],[3.4,'#ff3038']]){g.lineWidth=l;g.strokeStyle=s;for(const q of[0,3.1416]){g.beginPath();g.arc(X,Y,r,a+q+.35,a+q+2.75);g.stroke()}}g.restore()}
