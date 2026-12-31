@@ -36,6 +36,8 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Mascots and songs** (`MSA`, `MSC`, `SGT`, `SGR`, `SGS`): only old tunes out of copyright are played by the game. Newer songs are links. A
   player's own music file stays on their device.
 - **Auction with friends** (`af...`): the host's browser runs it, and each friend joins with a code.
+- **Umpire career** (`uc*`, whole matches `ucf*`): `M.uf` tells the match engine what the umpire decided before a ball is played.
+- **Ball tracking** (`trkGeo`): one flight with gravity and a bounce, before and after the pad. Home sections are in `HSEC`.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
