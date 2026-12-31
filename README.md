@@ -3,7 +3,7 @@
 A browser cricket management and player career game. Unofficial fan project.
 
 ## Play
-Open `index.html` in a desktop browser. No install or build step. Keep `tv-assets.js` in the same folder: without it the
+Open `index.html` in a desktop browser. No install or build step. Keep `tv-assets.js` and `ui-assets.js` (menu pictures) in the same folder: without it the
 game still works, but the TV camera shows simpler players and grass.
 To host it: repository Settings > Pages > Deploy from a branch > `main`, root folder.
 
@@ -38,6 +38,8 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Auction with friends** (`af...`): the host's browser runs it, and each friend joins with a code.
 - **Umpire career** (`uc*`, whole matches `ucf*`): `M.uf` tells the match engine what the umpire decided before a ball is played.
 - **Ball tracking** (`trkGeo`): one flight with gravity and a bounce, before and after the pad. Home sections are in `HSEC`.
+- **Menu pictures** (`ui-assets.js`, `uiArt`): made for this game from its own 3D scenes and models. The game works without the file, with plain icons.
+- **Several saves** (`VLT`, `vNew`, `vTake`): umpire, sponsor and Ultimate Team. Other careers already had their own slots.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
