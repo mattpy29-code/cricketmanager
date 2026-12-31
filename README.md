@@ -35,6 +35,14 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
+- **Deadline day** (`dlGo`, `dlStep`, `S.win.dl`) and **complaints** (`gvDay`, `gvFix`): pay, batting position, asking to leave.
+- **World rankings** (`wrDay`, `wrAll`, `S.wrk`): start from ratings, moved by every match in the career. They are this game's own sums.
+- **Your stadium** (`sdDo`, `sdDay`, `sdAt`, `S.cb.sd`): `init3` builds the ground in pieces (`rw` seats, `sS` suites, `sU` top, `sR` roof, `sL` lights,
+  `sT` trees) and `present` draws the ones you own at home matches.
+- **Backyard cricket and nets** (`yd...`, `ntPay`): one small ball simulation, `ydStep(dt)`, drawn with the TV camera's people and grass.
+- **Classic matches** (`CLS`, `clGo`): real scores, targets and teams. Ratings are estimates, and approximate batters' scores say so.
+- **The Ashes 2027** (`as...`, saved as `bbm1ashes`): real dates and grounds; the county warm-up is made up.
+- **Under-19 World Cup** (`u9...`, `S.u19`): once a season in a manager career. Players and results are made up.
 
 ## Data: what is real and what is estimated
 - Squads: from web listings, not checked against official club lists. National squads are from February 2026.
