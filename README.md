@@ -37,6 +37,8 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
 - **Deadline day** (`dlGo`, `dlStep`, `S.win.dl`) and **complaints** (`gvDay`, `gvFix`): pay, batting position, asking to leave.
 - **World rankings** (`wrDay`, `wrAll`, `S.wrk`): start from ratings, moved by every match in the career. They are this game's own sums.
+- **Rankings by OVR and by stats** (`RK`, `rkList`, `rkTeams`, `rkStats`): stats come from the real scorecards in `RS` (leagues and domestic only),
+  each competition measured against its own averages. Test countries use the real championship table.
 - **Your stadium** (`sdDo`, `sdDay`, `sdAt`, `S.cb.sd`): `init3` builds the ground in pieces (`rw` seats, `sS` suites, `sU` top, `sR` roof, `sL` lights,
   `sT` trees) and `present` draws the ones you own at home matches.
 - **Backyard cricket and nets** (`yd...`, `ntPay`): one small ball simulation, `ydStep(dt)`, drawn with the TV camera's people and grass.
