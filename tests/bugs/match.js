@@ -8,6 +8,8 @@ global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9e6);global.scr
 let failed=0;global.test=(name,fn)=>{try{fn();console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+e.message)}};
 global.must=(v,msg)=>{if(!v)throw Error(msg)};
 eval(h.split('<script>')[1].split('</script>')[0]+`
+rainOn=false; // rain has its own tests, in rain.js
+
 const at_=f=>COMPS.findIndex(c=>c.f==f),TEST_=at_('T'),HUN=at_('H'),ODI_=at_('OD');cutOff=true;
 const fresh_=(c=0,p=5)=>{S=null;M=null;liveStart=false;setComp(c);pick=p;squads='real';own=false;pmode=amode=false;start();if(S.win)closeWin();S.sack=false};
 const live_=(first=0)=>{if(needSel()){openSel();selAuto();selDone()}S.xi=best(S.me);toMatch();must(M,'match did not start');begin(M,first);M.room=null};

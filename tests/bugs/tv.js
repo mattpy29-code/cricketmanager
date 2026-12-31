@@ -6,6 +6,8 @@ global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};global.perform
 let z=11;Math.random=()=>{z=(z+0x6D2B79F5)|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 let bad_=0;const ok=(c,n,x='')=>{if(!c)bad_++;console.log((c?'ok    ':'FAIL  ')+n+(c?'':'  '+x))},tally={},wrong=(k,x)=>{(tally[k]=tally[k]||[]).push(x)},none=(k,n)=>ok(!tally[k],n,tally[k]&&tally[k].length+' times, such as: '+tally[k][0]);
 eval(h.split('<script>')[1].split('</script>')[0]+`
+rainOn=false; // rain has its own tests, in rain.js
+
 G3=null;view='tv';voice=true;
 const career=(c,p=0)=>{S=null;M=null;setComp(c);pick=p;own=false;squads='real';pmode=false;start();if(S.win)closeWin()},match=first=>{S.xi=best(S.me);toMatch();if(!M)throw Error('no match');begin(M,first);M.room=null};
 // ---- names and numbers
