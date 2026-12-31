@@ -190,3 +190,6 @@ them. Saves store the position in that list, so only add to the end.
 
 
 Real line-ups: `git fetch origin live && node data/elevens.js` copies who played and where they batted in the last five matches of every side into `RX`.
+
+## World Cup, Super Over challenge, comparison, awards night
+World Cup (`wc*`, saved in `bbm1wcup`) uses the `WC20`, `WC50` and `WINT` squads with groups drawn by the game. The Super Over challenge (`sv*`, best run in `bbm1so`) plays format `P1`, one over each, always played by hand. `cpScreen` compares two players; the head to head is a simulation from ratings and says so. `awShow` turns `S.hall[0]` into the 3D awards show. Classic matches: scores and results are from published reports; parts of the India 2016, Gujarat 2023 and Sixers and Gabba team sheets are not confirmed.
