@@ -62,6 +62,8 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Save file** (`fs*`): every `bbm` key in one packed text file, out and back in.
 - **Bowling online** (`nb*`, `M.nb`, `t:'bl'`): the bowler's ball goes to the batter first, then comes back with the shot (`x.hb`). `t:'hv'` says whether a side bowls by hand.
 - **Ultimate Team against a friend** (`utNet`, `t:'ut'`) and **live league matches** (`lv*`, `t:'rl'` passed on by the host).
+- **The other button pictures** (`UIA.*`): 46 scenes in `data/art/cases.c`, drawn by `data/art/buttons.c` (`./a.out 560 350 34 SCENE out.bin`, then `penthouse.py`).
+- **Sim** (`simWin`): one press past the signing window. Best players whose deals are up are kept, nobody new is signed.
 - **Manager mode picture** (`UIA.mgr`): made by `data/art/penthouse.c` (path tracer, `gcc -O3 -march=native -ffast-math -fopenmp penthouse.c -lm`, then `./a.out 1280 720 80 1 1 f.bin`) and cleaned up by `penthouse.py 1280 720 3 out.png f.bin`. The old picture is now `UIA.lgm`.
 - **Intro** (`introShow`, `intTick`, `intSnd`, `bbm1intro`): a full-screen overlay when the page opens. WebGL fire shader, 2D ball/stumps/words, music made with Web Audio after the first press. Any press skips, Escape and Skip too. Not shown for links with a `#`, under automation (`navigator.webdriver`) unless forced, or when switched off on the home screen. Reduced motion goes straight to the title. Test: `tests/bugs/intro.js`.
 - **Commentator career** (`cm*`, `bbm1comm`, `M.scn.cm`): the last four overs of a generated chase; after each ball pick one of three lines against the clock. Drawn by `cmPlay`.
