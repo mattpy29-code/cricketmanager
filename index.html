@@ -1468,6 +1468,7 @@ NEWS.unshift(['6.1','31 Dec 2026',['Ranked matches: win points, climb the table,
 NEWS.unshift(['6.2','31 Dec 2026',['Under the score you now see what both batters and the bowler did in their last game']]);
 NEWS.unshift(['6.3','31 Dec 2026',['Delete saves, on the home screen: clear any career or record. Ultimate Team can never be deleted']]);
 NEWS.unshift(['6.4','31 Dec 2026',['Touch controls: a thumb stick and big buttons, with the match filling your phone or tablet. Press Play with touch controls in a match']]);
+NEWS.unshift(['6.5','31 Dec 2026',['Trophies can never be deleted']]);
 let newsOpen=false;const newsLink=()=>`<p class="wn"><button onclick="newsOpen=true;draw();scrollTo(0,0)">What's new</button></p>`,newsScreen=()=>`<h1>What's new</h1>${NEWS.map(([v,d,l])=>`<div class="box"><h3>${v} <small>${d}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}${btn('Back','newsOpen=false;draw()',true)}`;
 // ---- the real season of each league in the game: every match, result and the table, from the same free feed
 const SEAID={BBL:8044,IPL:8048,HUN:19601,SSM:8654,BPL:8653,SA20:21275,PSL:8679,MLC:21266,T:19430,WBBL:21284,WPL:21282,WHUN:21376,WSSM:8819,AUSF:8043,AUSO:8626,ENG1F:8052,ENG2F:8204,ENGO:8335,INDF:8050,INDO:8890,PAKF:1561011,SAF:21185,NZF:8828,NZO:8880,WIF:8893,WIO:8813},SEACOMP=id=>{const k=Object.keys(SEAID).find(k=>SEAID[k]==id);return k?COMPS.findIndex((_,c)=>seaKey(c)==k):-1},REAL={},STAT={},seaKey=c=>{const x=COMPS[c],k=x.f=='T'?'T':x.nat?'':x.k||'BBL';return SEAID[k]?k:''};let seaAll=false,seaOpen=false;
@@ -4877,7 +4878,7 @@ const lgmOf=(p,bw)=>{if(!p||S?.scn||!S?.lg)return'';const e=S.lg[p.n];if(!e)retu
 lgmNow=()=>{const I=M?.in?.[M.n];if(!I||M.over||I.so)return[];const l=[[I.bat[I.on]],I.w<10?[I.bat[I.off]]:[],[I.cur||I.last,1]].map(([p,b])=>[p,lgmOf(p,b),b]).filter(x=>x[1]);return l.some(x=>x[1]!='none yet')?l:[]},
 lgmBox=()=>{const l=lgmNow();return l.length?`<p class="lgm"><b>Last game</b> ${l.map(([p,t])=>`<span>${esc(sur(p))} <b>${t}</b></span>`).join('')}</p>`:''};
 
-// ---- deleting saves. Everything can go except Ultimate Team, and the Weekly event, which holds prizes for it
+// ---- deleting saves. Everything can go except Ultimate Team, trophies, and the Weekly event, which holds prizes for it
 const rm_=k=>{try{localStorage.removeItem(k)}catch(e){}},dlN=(n,w)=>n?`${n} ${w}${n==1?'':'s'}`:'',
 dlList=()=>[...slots().map(x=>[x.p?x.p+', '+x.t:x.t,`${x.m}, ${x.c}, season ${x.s}`,()=>dropCareer(x.k)]),
 ...['um','sb'].map(m=>{const r=vRaw(m);return[VLT[m][0],r?vTxt(m,r):'',()=>{vLoad(m,null);if(m=='um'){ucSS();UC=null;rm_('bbm1ump')}}]}),
@@ -4894,12 +4895,11 @@ dlList=()=>[...slots().map(x=>[x.p?x.p+', '+x.t:x.t,`${x.m}, ${x.c}, season ${x.
 ['Classic matches',dlN(Object.keys(CLR).length,'match').replace('matchs','matches'),()=>{CLR={};rm_('bbm1cls')}],
 ['Challenges and situations',dlN(Object.keys(chBest).length+Object.keys(scnBest).length,'result'),()=>{chBest={};scnBest={};rm_('bbm1ch');rm_('bbm1scn')}],
 ['Kept highlights',dlN(HLS.k.length+HLS.r.length,'clip'),()=>{HLS={k:[],r:[]};rm_('bbm1hl')}],
-['Record book',Object.keys(RCB).length?'Saved':'',()=>{RCB={};rm_('bbm1rec')}],
-['Trophies',dlN(Object.keys(TPS.g).length,'trophy').replace('trophys','trophies'),()=>{TPS={g:{},m:{}};rm_('bbm1tp')}]].filter(x=>x[1]);
+['Record book',Object.keys(RCB).length?'Saved':'',()=>{RCB={};rm_('bbm1rec')}]].filter(x=>x[1]);
 let dlMsg='';
 function dlOne(i){if(M||busy)return;const x=dlList()[i];if(!x)return;sure(`Delete ${esc(x[0])} (${esc(x[1])})? You cannot get it back.`,'Delete',()=>{x[2]();dlMsg=`${x[0]} deleted.`;draw()})}
-function dlAll(){if(M||busy)return;sure('Delete everything except Ultimate Team? All your careers, records and trophies go, and you cannot get them back.','Delete it all',()=>{for(const x of dlList())x[2]();dlMsg='All gone. Your Ultimate Team is still here.';draw()})}
-const dlScreen=()=>{const l=dlList(),uts=[...(vRaw('ut')?[vTxt('ut',vRaw('ut'))]:[]),...vIdx().filter(e=>e.m=='ut').map(e=>e.t)];return`<p>${btn('Home',"menuV='home';dlMsg='';draw()")}</p><h1>Delete saves</h1>${dlMsg?`<p role="status"><b>${esc(dlMsg)}</b></p>`:''}<div class="box" style="--c:#ffc72c"><h2>Ultimate Team</h2>${uts.map(t=>`<p><b>${esc(t)}</b></p>`).join('')}<p>Ultimate Team is safe. It cannot be deleted.</p></div><div class="box"><h2>Everything else</h2>${l.map((x,i)=>`<p><b>${esc(x[0])}</b> <small>${esc(x[1])}</small> ${btn('Delete',`dlOne(${i})`)}</p>`).join('')||'<p>Nothing else is saved.</p>'}${l.length>1?`<p>${btn('Delete everything here','dlAll()')}</p>`:''}</div>`};
+function dlAll(){if(M||busy)return;sure('Delete everything except Ultimate Team and your trophies? All your careers and records go, and you cannot get them back.','Delete it all',()=>{for(const x of dlList())x[2]();dlMsg='All gone. Your Ultimate Team and trophies are still here.';draw()})}
+const dlScreen=()=>{const l=dlList(),uts=[...(vRaw('ut')?[vTxt('ut',vRaw('ut'))]:[]),...vIdx().filter(e=>e.m=='ut').map(e=>e.t)];return`<p>${btn('Home',"menuV='home';dlMsg='';draw()")}</p><h1>Delete saves</h1>${dlMsg?`<p role="status"><b>${esc(dlMsg)}</b></p>`:''}<div class="box" style="--c:#ffc72c"><h2>Ultimate Team</h2>${uts.map(t=>`<p><b>${esc(t)}</b></p>`).join('')}<p>Ultimate Team is safe. It cannot be deleted.</p></div><div class="box" style="--c:#ffc72c"><h2>Trophies</h2><p>${(n=>n?`You have ${n}. `:'')(Object.keys(TPS.g).length)}Trophies are yours for good. They cannot be deleted.</p></div><div class="box"><h2>Everything else</h2>${l.map((x,i)=>`<p><b>${esc(x[0])}</b> <small>${esc(x[1])}</small> ${btn('Delete',`dlOne(${i})`)}</p>`).join('')||'<p>Nothing else is saved.</p>'}${l.length>1?`<p>${btn('Delete everything here','dlAll()')}</p>`:''}</div>`};
 
 // ---- touch controls: the match fills the screen, a stick under the left thumb and buttons under the right.
 // The layer lives outside #app, so a redraw never takes a button away from under a finger
