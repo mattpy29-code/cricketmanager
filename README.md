@@ -53,6 +53,8 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Last game** (`lgm*`, `S.lg`): what both batters and the bowler did in their last match, under the score and under the TV score bar.
 - **Delete saves** (`dlList`, `menuV='del'`): one list of saved games and careers. Ultimate Team, trophies, records, rankings and the Weekly event are never in it, and `vDrop` refuses an Ultimate Team save.
 - **Touch controls** (`tc*`, `#tc`, `body.tcf`, `bbm1tc`): the match fills the screen with a stick and buttons, for batting, bowling, running and fielding. `tcLive` says when; `tcMode` picks the buttons. The page comes back by itself for reviews, breaks and results.
+- **Bowling by hand** (`pwr`, `BPW`, `su*`, `M.su`): a press in the run-up adds pace or rip, a delivery in the green lets it go. `suNow` scores the surprise after a run of similar balls.
+- **Saved fields and traps** (`CF.sv`, `cfEye`, `cfTrap`): a batter picks a gap to aim at. Closing it after that makes a wicket more likely.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
