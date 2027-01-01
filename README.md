@@ -50,6 +50,7 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Ranked** (`rk*`, `RNK`, `RKD`, saved in `bbm1rk`): points like chess. 40 made-up computer players, friends by code, and in the Claude version a shared list and table (`RKL`: `ranks`, `lobby`).
 - **Bat together and ranked online** (`mt*`, `co*`, `M.scn.hd`): the host sends both elevens (`t:'mt'`). A ball hit by hand is sent as it leaves the bat (`netHit`, `nxOk`, `M.nx`), so both devices still work out the same match.
 - **League with mates** (`lg*`, `AF.lg`, saved in `bbm1afl` on the host): real clubs over the auction's connections. Swaps, own matches (`lgPlay`, `t:'res'`), seasons one after another.
+- **Last game** (`lgm*`, `S.lg`): what both batters and the bowler did in their last match, under the score and under the TV score bar.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
