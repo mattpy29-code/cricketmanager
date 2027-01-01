@@ -58,6 +58,8 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Kids you let go** (`ga*`, `S.got`): join a rival, train, and come into its squad. In a national competition only if `gaDual` gives them a second country. `pj*`: two kids you coach yourself.
 - **Dressing room** (`fdDay`, `S.fo`, `S.rq`, `TKP`, `tkOne`): players falling out, asking for more, and how each kind takes a talk. All invented.
 - **Tours** (`tr*`, `TR_`, saved in `bbm1tour`): any country in any other, two warm-ups and a series, with a crowd, strange pitches and something to do between matches.
+- **Season film** (`fl*`, `FLM`, saved in `bbm1film`): up to nine of your own moments a season, played through the Highlights player with cards between.
+- **Save file** (`fs*`): every `bbm` key in one packed text file, out and back in.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
