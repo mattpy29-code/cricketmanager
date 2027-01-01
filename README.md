@@ -52,6 +52,7 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **League with mates** (`lg*`, `AF.lg`, saved in `bbm1afl` on the host): real clubs over the auction's connections. Swaps, own matches (`lgPlay`, `t:'res'`), seasons one after another.
 - **Last game** (`lgm*`, `S.lg`): what both batters and the bowler did in their last match, under the score and under the TV score bar.
 - **Delete saves** (`dlList`, `menuV='del'`): one list of everything saved. Ultimate Team and the Weekly event are never in it, and `vDrop` refuses an Ultimate Team save.
+- **Touch controls** (`tc*`, `#tc`, `body.tcf`, `bbm1tc`): the match fills the screen with a stick and buttons, for batting, bowling, running and fielding. `tcLive` says when; `tcMode` picks the buttons. The page comes back by itself for reviews, breaks and results.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
