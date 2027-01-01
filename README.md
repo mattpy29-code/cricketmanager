@@ -55,6 +55,9 @@ To host it: repository Settings > Pages > Deploy from a branch > `main`, root fo
 - **Touch controls** (`tc*`, `#tc`, `body.tcf`, `bbm1tc`): the match fills the screen with a stick and buttons, for batting, bowling, running and fielding. `tcLive` says when; `tcMode` picks the buttons. The page comes back by itself for reviews, breaks and results.
 - **Bowling by hand** (`pwr`, `BPW`, `su*`, `M.su`): a press in the run-up adds pace or rip, a delivery in the green lets it go. `suNow` scores the surprise after a run of similar balls.
 - **Saved fields and traps** (`CF.sv`, `cfEye`, `cfTrap`): a batter picks a gap to aim at. Closing it after that makes a wicket more likely.
+- **Kids you let go** (`ga*`, `S.got`): join a rival, train, and come into its squad. In a national competition only if `gaDual` gives them a second country. `pj*`: two kids you coach yourself.
+- **Dressing room** (`fdDay`, `S.fo`, `S.rq`, `TKP`, `tkOne`): players falling out, asking for more, and how each kind takes a talk. All invented.
+- **Tours** (`tr*`, `TR_`, saved in `bbm1tour`): any country in any other, two warm-ups and a series, with a crowd, strange pitches and something to do between matches.
 - **Trophies** (`TP`, `tpMatch`, `tpCareer`, `tpCheck`), **record book** (`RCB`, `rcMatch`, `rcCareer`) and **highlights** (`HLS`, `hlGrab`,
   `hlWith`) are kept on the device, not in a career. A highlight keeps the state of one ball and draws it again, so it is about 4 KB.
 - **A word in the middle** (`slSay`, `slTheirs`): once an over. Lines belong to roles, never to a named real person.
