@@ -155,6 +155,7 @@ button.on{background:var(--acc);color:#10100a;border-color:var(--acc)}button.on:
 .hst button{grid-column:span 3;min-height:178px;padding:13px 14px;justify-content:flex-start;border:1px solid #ffffff80;border-radius:9px;background:#080a22;transition:border-color .12s}
 .hst button:before{background:linear-gradient(100deg,#070a24f7 12%,#070a24c4 44%,#070a2400 78%),var(--art,none) right center/cover no-repeat}
 .hst.big1 button:nth-child(1){grid-column:span 6;grid-row:span 2;min-height:365px}.hst.big1 button:nth-child(1):before{background:linear-gradient(100deg,#070a24ee 6%,#070a2499 36%,#070a2400 66%),var(--art,none) 70% center/cover no-repeat}
+#hs0 .hst.big1 button:nth-child(1):before{background:linear-gradient(100deg,#070a24ee 2%,#070a2488 24%,#070a2400 46%),var(--art,none) 50% 27%/cover no-repeat}#hs0 .hst.big1 button:nth-child(1) small{max-width:31%}
 .hst.big1 button:nth-child(1) b{font-size:clamp(26px,3.3vw,38px)}.hst.big1 button:nth-child(1) small{font-size:15px;max-width:44%}
 .hst button:hover:not(:disabled),.hst button:focus-visible{background:#080a22;transform:none;filter:none;border-color:var(--acc)}
 .hst b{font:600 21px/1.08 var(--hd);text-shadow:none;max-width:76%}.hst b i{display:block;font-style:normal}
@@ -1475,6 +1476,7 @@ NEWS.unshift(['6.8','31 Dec 2026',['On tour: take your country anywhere, with wa
 NEWS.unshift(['6.9','31 Dec 2026',['Season film: your best moments of the season, one after another','Keep a copy: save everything, Ultimate Team too, to one file and load it on any device']]);
 NEWS.unshift(['7.0','31 Dec 2026',['Online: one of you bats and the other bowls, both by hand','Ultimate Team against a friend: your cards against theirs','League with mates: drawn against a mate? Play it live']]);
 NEWS.unshift(['7.1','31 Dec 2026',['The game opens with an intro: fire, a ball coming at you, and the stumps going. Press anything to start it and press again to skip','You can watch it again or switch it off from the home screen','Fixed: the score vanished while you ran in to bowl against a friend online']]);
+NEWS.unshift(['7.2','31 Dec 2026',['New picture for Manager mode: a manager and a player talking terms in a penthouse']]);
 let newsOpen=false;const newsLink=()=>`<p class="wn"><button onclick="newsOpen=true;draw();scrollTo(0,0)">What's new</button></p>`,newsScreen=()=>`<h1>What's new</h1>${NEWS.map(([v,d,l])=>`<div class="box"><h3>${v} <small>${d}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}${btn('Back','newsOpen=false;draw()',true)}`;
 // ---- the real season of each league in the game: every match, result and the table, from the same free feed
 const SEAID={BBL:8044,IPL:8048,HUN:19601,SSM:8654,BPL:8653,SA20:21275,PSL:8679,MLC:21266,T:19430,WBBL:21284,WPL:21282,WHUN:21376,WSSM:8819,AUSF:8043,AUSO:8626,ENG1F:8052,ENG2F:8204,ENGO:8335,INDF:8050,INDO:8890,PAKF:1561011,SAF:21185,NZF:8828,NZO:8880,WIF:8893,WIO:8813},SEACOMP=id=>{const k=Object.keys(SEAID).find(k=>SEAID[k]==id);return k?COMPS.findIndex((_,c)=>seaKey(c)==k):-1},REAL={},STAT={},seaKey=c=>{const x=COMPS[c],k=x.f=='T'?'T':x.nat?'':x.k||'BBL';return SEAID[k]?k:''};let seaAll=false,seaOpen=false;
