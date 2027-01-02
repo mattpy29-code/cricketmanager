@@ -1,0 +1,18 @@
+// Form swings ratings hard, and simulating goes straight through. Run: node tests/bugs/hotform.js
+const h=require('fs').readFileSync(__dirname+'/../../index.html','utf8');
+let sd=20261226;Math.random=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ctx=new Proxy({},{get:()=>()=>({addColorStop(){}}),set:()=>true});
+const els={},store={};global.document={getElementById:i=>els[i]||(els[i]={getContext:()=>ctx})};
+global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
+global.performance={now:()=>0};global.requestAnimationFrame=f=>f(9e6);global.scrollTo=()=>{};global.innerWidth=1200;console.warn=()=>{};
+let failed=0;global.test=(name,fn)=>{try{fn();console.log('ok    '+name)}catch(e){failed++;console.log('FAIL  '+name+'\n      '+e.message)}};
+global.must=(v,msg)=>{if(!v)throw Error(msg)};
+eval(h.split('<script>')[1].split('</script>')[0]+`
+const html_=()=>els.app.innerHTML,ok_=w=>must(!/undefined|NaN/.test(html_()),w+' bad text '+(html_().match(/.{40}(undefined|NaN).{30}/)||[])[0]);cutOff=true;rainOn=false;
+const fresh_=(c,p=6)=>{S=null;M=null;MK=[];liveStart=false;multi=false;setComp(c);pick=p;squads='real';pmode=amode=false;start();if(S.win)closeWin();if(S.auc)autoAuction();S.sack=false},season_=()=>{let g=0;while(S.champ==null&&!S.fired&&g++<90){if(needSel()){openSel();selAuto();selDone()}simMatch(1)}};
+global.requestAnimationFrame=()=>0;
+const two=(o,t,g)=>{let a=0;for(let i=0;i<200;i++){const p={n:'Zed Tester',t,bat:t=='B'?o:20,bowl:t=='B'?15:o,form:50};for(let j=0;j<2;j++)rateMove({in:[{t:0,xi:[p],sc:{[p.n]:t=='B'?g:0},f:{[p.n]:30},how:g<9&&t=='B'?{[p.n]:{k:'b'}}:{},wk:{},bw:{},rc:{}},{t:1,xi:[],sc:{},f:{},wk:{[p.n]:t=='B'?0:g},bw:{[p.n]:t=='B'?0:24},rc:{[p.n]:t=='B'?0:28}}]});a+=ovr(p)}return a/200};
+test('two good games take a 65 to about 77, and stars move less',()=>{fresh_(0,1);const a=two(65,'B',55),b=two(65,'F',3),c=two(80,'B',55),d=two(90,'B',55),e=two(90,'B',3),f=two(65,'B',3);console.log('       65 bat '+a.toFixed(1)+', 65 bowl '+b.toFixed(1)+', 80 '+c.toFixed(1)+', 90 '+d.toFixed(1)+'; two bad: 90 '+e.toFixed(1)+', 65 '+f.toFixed(1));must(a>75.5&&a<79,'bat '+a);must(b>75&&b<79.5,'bowl '+b);must(c>84&&c<88,'80 '+c);must(d<93&&e<88&&f<65,'others')});
+test('a season swings ratings, stays in bounds, and mostly goes back after',()=>{for(const c of[0,COMPS.findIndex(c=>c.f=='T'&&c.nat),COMPS.findIndex(c=>c.k=='WBBL')]){fresh_(c,1);const av=()=>{const l=S.sq.flat().map(ovr);return l.reduce((a,b)=>a+b)/l.length},a0=av();for(let y=0;y<4;y++){const b=new Map(S.sq.flat().map(p=>[p,ovr(p)-(p.dr||0)]));season_();S.fired=null;const L=S.sq.flat();if(!y)console.log('       '+C().n+': '+L.filter(p=>p.dr>5).length+' up by more than five, '+L.filter(p=>p.dr<-3).length+' down, best '+Math.max(...L.map(p=>p.dr||0))+', average '+a0.toFixed(1)+' to '+av().toFixed(1));must(L.every(p=>p.dr==null||p.dr<=18&&p.dr>=-17),'bounds');must(L.some(p=>p.dr>6),'nobody hot');tab='Squad';draw();ok_('squad');nextSeason();if(S.win)closeWin()}const e=av();console.log('       four seasons on '+e.toFixed(1));must(Math.abs(e-a0)<4.5,'inflation '+a0+' '+e)}});
+test('simulating goes straight through',()=>{fresh_(0,2);tab='Calendar';const d=S.fx.filter(f=>!f.r)[9].d;calSim(d);must(!S.fx.some(f=>!f.r&&f.d<d&&(f.h==S.me||f.a==S.me)),'stopped early');must(!cSim,'still ticking');advance();must(!adv,'day by day');draw();must(html_().includes('Simulate the season'),'button');simAll();must(S.champ!=null||S.fired,'season not finished');ok_('end')});
+console.log(failed?failed+' failed':'all passed');process.exitCode=failed?1:0`);
